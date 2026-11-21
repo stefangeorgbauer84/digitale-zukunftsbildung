@@ -372,15 +372,15 @@ export default function LernzielePage() {
             <div className="flex justify-center gap-8 md:gap-14 flex-wrap mb-10">
               <div className="text-center">
                 <p className="font-heading text-3xl md:text-4xl font-800 text-white">{gesamtModule}</p>
-                <p className="font-body text-xs uppercase tracking-widest text-white/50 mt-1">Lernmodule</p>
+                <p className="font-body text-xs uppercase tracking-widest text-white/75 mt-1">Lerneinheiten (Kurz &amp; Vertiefung)</p>
               </div>
               <div className="text-center">
                 <p className="font-heading text-3xl md:text-4xl font-800 text-white">{simulationen.length + 1}</p>
-                <p className="font-body text-xs uppercase tracking-widest text-white/50 mt-1">Simulationen</p>
+                <p className="font-body text-xs uppercase tracking-widest text-white/75 mt-1">Simulationen im Detail</p>
               </div>
               <div className="text-center">
                 <p className="font-heading text-3xl md:text-4xl font-800 text-white">{gesamtSimZiele + bankZiele.length}+</p>
-                <p className="font-body text-xs uppercase tracking-widest text-white/50 mt-1">Lernziele in Simulationen</p>
+                <p className="font-body text-xs uppercase tracking-widest text-white/75 mt-1">Lernziele in Simulationen</p>
               </div>
             </div>
 
@@ -471,8 +471,9 @@ export default function LernzielePage() {
                 Die Simulationen
               </h2>
               <p className="font-body text-gray-600 max-w-2xl mx-auto leading-relaxed">
-                Statt nur zu lesen, entscheiden Jugendliche selbst: in 17 Simulationen mit
-                jeweils eigenen Lernzielen für Jugendliche und für Lehrpersonen.
+                Statt nur zu lesen, entscheiden Jugendliche selbst: in insgesamt 17 Simulationen auf der
+                Plattform ({simulationen.length + 1} davon hier im Detail mit eigenen Lernzielen für
+                Jugendliche und für Lehrpersonen).
               </p>
             </div>
 

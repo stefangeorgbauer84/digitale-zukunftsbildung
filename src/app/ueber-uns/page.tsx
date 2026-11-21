@@ -105,6 +105,7 @@ export default function UeberUns() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       <SiteNav />
 
+      <main id="main-content">
       {/* ── Hero mit MEGA Award Foto ─────────────────────── */}
       <section className="relative overflow-hidden min-h-[75vh] flex flex-col justify-end">
         {/* Hintergrundfoto */}
@@ -113,6 +114,7 @@ export default function UeberUns() {
             src="/fotos/Top%203%20MEGA%20Bildungsstiftung.jpg"
             alt="Skills-UP! Top-3 MEGA Bildungsmillion 2025"
             fill
+            sizes="100vw"
             className="object-cover object-center"
             priority
           />
@@ -137,7 +139,7 @@ export default function UeberUns() {
 
           <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
             Wir machen Jugendliche<br />
-            <span className="text-primary-light">fit fürs echte Leben.</span>
+            <span className="text-[#e4d4ff]">fit fürs echte Leben.</span>
           </h1>
           <p className="text-white/75 font-body text-xl max-w-2xl leading-relaxed">
             Skills-UP! hat bereits 1.830 junge Menschen erreicht: 443 Lehrlinge direkt, 1.387 Lizenzen über den Marktplatz Lernapps. Gegründet 2021, ausgezeichnet 2025.
@@ -223,9 +225,7 @@ export default function UeberUns() {
             ))}
           </div>
           <p className="text-center text-xs font-body text-text-muted mt-5">
-            Alle Zahlen verifiziert, Stand Juni 2026. Herleitung und aktuelle Plattformzahlen im{' '}
-            <Link href="/wirkungsmessung" className="font-700 underline underline-offset-2 text-primary-dark hover:opacity-80">Wirkungsbericht</Link>.
-            {' '}Der Verein ist außerdem Partner im Erasmus+ Projekt{' '}
+            Alle Zahlen verifiziert, Stand Juni 2026. Der Verein ist außerdem Partner im Erasmus+ Projekt{' '}
             <Link href="/aktuelles/l2bgreen-lernplattform-oeffentlich" className="font-700 underline underline-offset-2 text-primary-dark hover:opacity-80">L2BGreen</Link>.
           </p>
         </div>
@@ -532,7 +532,7 @@ export default function UeberUns() {
             <p className="text-white/70 font-body text-lg mb-8">
               Wir richten uns nach Ihrem Schuljahr. Schicken Sie uns eine kurze Nachricht. Wir melden uns innerhalb von 24 Stunden.
             </p>
-            <p className="text-white/40 text-xs font-body mb-6">Skills-UP! wird vom gemeinnützigen Verein zur Entwicklung der digitalen Zukunftsbildung betrieben. Sitz in Wien.</p>
+            <p className="text-white/75 text-xs font-body mb-6">Skills-UP! wird vom gemeinnützigen Verein zur Entwicklung der digitalen Zukunftsbildung betrieben. Sitz in Wien.</p>
             <Link href="/#kontakt"
               className="inline-flex items-center gap-2 bg-white text-primary-dark font-body font-700 px-8 py-4 rounded-xl hover:bg-gray-50 transition-all hover:scale-105 active:scale-95 shadow-xl">
               Gespräch anfragen
@@ -541,6 +541,7 @@ export default function UeberUns() {
           </div>
         </div>
       </section>
+      </main>
 
       <SiteFooter />
     </div>

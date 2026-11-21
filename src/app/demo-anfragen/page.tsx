@@ -95,7 +95,7 @@ export default function DemoAnfragenPage() {
                     </div>
                     <div>
                       <p className="font-heading font-700 text-white text-sm mb-0.5">{item.title}</p>
-                      <p className="font-body text-white/50 text-xs leading-relaxed">{item.text}</p>
+                      <p className="font-body text-white/75 text-xs leading-relaxed">{item.text}</p>
                     </div>
                   </div>
                 ))}

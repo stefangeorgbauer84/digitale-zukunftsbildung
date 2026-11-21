@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'Wie ist das Programm didaktisch aufgebaut?',
-    a: 'Skills-UP! kombiniert Microlearning (kurze Lerneinheiten), jugendnahe Peer-Videos, Gamification (Punkte, Quizzes, Badges) und ein Lehrkräfte-Dashboard. Jedes der 12+ Module gibt es in einer Kurzversion (15 Minuten) und einer Langversion (50 Minuten), flexibel für jede Unterrichtssituation.',
+    a: 'Skills-UP! kombiniert Microlearning (kurze Lerneinheiten), jugendnahe Peer-Videos, Gamification (Punkte, Quizzes, Badges) und ein Lehrkräfte-Dashboard. Jedes der 15 Module gibt es in einer Kurzversion (15 Minuten) und einer Langversion (50 Minuten), flexibel für jede Unterrichtssituation.',
   },
   {
     q: 'Ist Skills-UP! ausgezeichnet oder zertifiziert?',

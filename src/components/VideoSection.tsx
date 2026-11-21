@@ -95,6 +95,7 @@ export default function VideoSection({ variant = 'light', farbe = '#4a2d8a' }: V
                   src={`https://img.youtube.com/vi/${VIDEO_ID}/maxresdefault.jpg`}
                   alt="Skills-UP! Video Vorschau"
                   fill
+                  sizes="(min-width: 1024px) 960px, 100vw"
                   className="object-cover transition-transform duration-700 group-hover/btn:scale-105"
                   unoptimized
                 />
@@ -189,7 +190,7 @@ export default function VideoSection({ variant = 'light', farbe = '#4a2d8a' }: V
         {/* Below video trust chips */}
         <div className="flex flex-wrap justify-center gap-3 mt-8">
           {[
-            '12+ Module fertig aufbereitet',
+            '15 Module fertig aufbereitet',
             '17 Simulationen',
             'Setup in 5 Minuten',
             'Kein IT-Aufwand',

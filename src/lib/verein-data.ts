@@ -3,6 +3,7 @@
 export const VEREIN = {
   name: 'Verein zur Entwicklung der digitalen Zukunftsbildung',
   kurzname: 'Digitale Zukunftsbildung',
+  email: 'info@digitale-zukunftsbildung.eu',
   zvr: '1093499022',
   sitz: 'Wien',
   entstehung: '13.12.2021',

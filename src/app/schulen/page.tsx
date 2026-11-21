@@ -233,6 +233,7 @@ export default function SchulenUebersicht() {
       />
       <SiteNav />
 
+      <main id="main-content">
       {/* Hero */}
       <section className="relative overflow-hidden pt-32 pb-0"
         style={{ background: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 50%, #1a5c4e 100%)' }}>
@@ -251,12 +252,12 @@ export default function SchulenUebersicht() {
           </div>
           <h1 className="font-heading text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
             Finanzbildung für<br />
-            <span className="text-primary-light">jede Schulform in Österreich.</span>
+            <span className="text-[#e4d4ff]">jede Schulform in Österreich.</span>
           </h1>
-          <p className="text-white/70 font-body text-xl max-w-2xl mx-auto mb-6 leading-relaxed">
+          <p className="text-white/85 font-body text-xl max-w-2xl mx-auto mb-6 leading-relaxed">
             Skills-UP! unterstützt Schulen dabei, Jugendliche ab 15 Jahren auf reale Finanzentscheidungen vorzubereiten. Praxisnah, digital und sofort einsetzbar.
           </p>
-          <p className="text-white/50 font-body text-base max-w-xl mx-auto mb-12">
+          <p className="text-white/80 font-body text-base max-w-xl mx-auto mb-12">
             Ob AHS, HAK, HTL, HLW, BAfEP, BASOP, Tourismusschule, PTS oder Berufsschule, für jede Zielgruppe gibt es passende Inhalte.
           </p>
 
@@ -505,6 +506,7 @@ export default function SchulenUebersicht() {
           </p>
         </div>
       </section>
+      </main>
 
       <SiteFooter />
     </div>

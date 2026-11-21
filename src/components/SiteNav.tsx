@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
 const links = [
@@ -16,14 +17,28 @@ const links = [
 ]
 
 export default function SiteNav({ dark = false }: { dark?: boolean }) {
+  const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
+
+  const isActive = (href: string) =>
+    !href.startsWith('/#') && (pathname === href || pathname.startsWith(`${href}/`))
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
+  }, [])
+
+  // Close mobile menu when viewport widens to desktop
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setOpen(false)
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
   }, [])
 
   // Focus trap for mobile menu
@@ -75,24 +90,32 @@ export default function SiteNav({ dark = false }: { dark?: boolean }) {
           </div>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-1 whitespace-nowrap" aria-label="Hauptnavigation">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`px-4 py-2 rounded-xl text-sm font-body font-600 transition-colors ${
-                solid
-                  ? 'text-text-secondary hover:text-primary-dark hover:bg-primary-50'
-                  : 'text-white/80 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              {l.label}
-            </Link>
-          ))}
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 whitespace-nowrap" aria-label="Hauptnavigation">
+          {links.map((l) => {
+            const active = isActive(l.href)
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={active ? 'page' : undefined}
+                className={`px-2.5 xl:px-4 py-2 rounded-xl text-sm font-body font-600 transition-colors ${
+                  solid
+                    ? active
+                      ? 'text-primary-dark bg-primary-50 font-700'
+                      : 'text-text-secondary hover:text-primary-dark hover:bg-primary-50'
+                    : active
+                      ? 'text-white bg-white/15 font-700'
+                      : 'text-white/80 hover:text-white hover:bg-white/10'
+                }`}
+              >
+                {l.label}
+              </Link>
+            )
+          })}
         </nav>
 
         <button
-          className={`xl:hidden p-3 rounded-xl transition-colors ${solid ? 'text-text-secondary hover:bg-primary-50' : 'text-white hover:bg-white/10'}`}
+          className={`lg:hidden p-3 rounded-xl transition-colors ${solid ? 'text-text-secondary hover:bg-primary-50' : 'text-white hover:bg-white/10'}`}
           onClick={() => setOpen(!open)}
           aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
           aria-expanded={open}
@@ -112,22 +135,28 @@ export default function SiteNav({ dark = false }: { dark?: boolean }) {
         <div
           id="mobile-menu"
           ref={menuRef}
-          className="xl:hidden bg-white border-t border-gray-200 px-4 pt-4 pb-4 shadow-lg"
+          className="lg:hidden bg-white border-t border-gray-200 px-4 pt-4 pb-4 shadow-lg"
           role="dialog"
           aria-label="Navigation"
           aria-modal="true"
         >
           <nav aria-label="Mobile Navigation">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="block py-3 text-sm font-body font-600 text-text-secondary hover:text-primary-dark border-b border-gray-100 last:border-0"
-              >
-                {l.label}
-              </Link>
-            ))}
+            {links.map((l) => {
+              const active = isActive(l.href)
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`block py-3 text-sm font-body border-b border-gray-100 last:border-0 ${
+                    active ? 'font-700 text-primary-dark' : 'font-600 text-text-secondary hover:text-primary-dark'
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              )
+            })}
           </nav>
         </div>
       )}

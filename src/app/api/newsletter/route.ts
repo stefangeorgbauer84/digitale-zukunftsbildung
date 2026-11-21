@@ -11,7 +11,10 @@ export async function POST(req: NextRequest) {
   }
 
   if (isRateLimited(getClientIp(req))) {
-    return NextResponse.json({ error: 'Zu viele Anfragen' }, { status: 429 })
+    return NextResponse.json(
+      { error: 'Zu viele Anfragen' },
+      { status: 429, headers: { 'Retry-After': '600' } }
+    )
   }
 
   let body: unknown
@@ -28,12 +31,15 @@ export async function POST(req: NextRequest) {
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY)
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'Skills-UP! Website <info@digitale-zukunftsbildung.eu>',
       to: [process.env.CONTACT_EMAIL ?? 'info@digitale-zukunftsbildung.eu'],
       subject: `Neue Newsletter-Anmeldung: ${email}`,
       text: `Neue Anmeldung für das Lehrplanmapping:\n\nE-Mail: ${email}\n\nDiese Person möchte das kostenlose Lehrplanmapping-PDF erhalten.`,
     })
+    if (error) {
+      return NextResponse.json({ error: 'Fehler beim Senden' }, { status: 502 })
+    }
     return NextResponse.json({ ok: true })
   } catch {
     return NextResponse.json({ error: 'Fehler beim Senden' }, { status: 500 })

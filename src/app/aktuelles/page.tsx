@@ -31,16 +31,6 @@ const posts = [
     highlight: false,
   },
   {
-    slug: 'wirkungsbericht-skills-up',
-    href: '/wirkungsmessung',
-    date: 'November 2026',
-    category: 'Wirkung',
-    title: 'Was Skills-UP! bewirkt: unser Wirkungsbericht ist öffentlich.',
-    excerpt: 'Der Bericht zeigt, wie Skills-UP! wirken soll, wie stark die Plattform wächst und was die Nutzungsdaten bisher zeigen.',
-    readingTime: 'Zum Bericht',
-    highlight: false,
-  },
-  {
     slug: 'finanzbildung-pflichtfach-2027',
     date: 'März 2025',
     category: 'Bildungspolitik',
@@ -107,8 +97,8 @@ export default function AktuellesPage() {
                         style={{ background: '#f3f1f9', color: '#4a2d8a' }}>
                         {post.category}
                       </span>
-                      <span className="text-xs font-body text-gray-400">{post.date}</span>
-                      <span className="text-xs font-body text-gray-400">· {post.readingTime}</span>
+                      <span className="text-xs font-body text-gray-600">{post.date}</span>
+                      <span className="text-xs font-body text-gray-600">· {post.readingTime}</span>
                     </div>
                     <h2 className="font-heading text-2xl md:text-3xl font-bold mb-3 leading-tight" style={{ color: '#1a1040' }}>
                       {post.title}

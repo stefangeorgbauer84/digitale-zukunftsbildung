@@ -220,7 +220,7 @@ export default function HomePage() {
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+43-650-215-8715',
-      email: 'marina@digitale-zukunftsbildung.eu',
+      email: 'info@digitale-zukunftsbildung.eu',
       contactType: 'customer service',
       availableLanguage: 'de',
     },
@@ -374,7 +374,7 @@ export default function HomePage() {
 
           <h1 id="hero-heading" className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 leading-tight">
             Finanzbildung für Ihre Klasse.<br />
-            <span className="text-primary-light">Fertig. Sofort.</span>
+            <span className="text-[#e4d4ff]">Fertig. Sofort.</span>
           </h1>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-3">
@@ -446,9 +446,9 @@ export default function HomePage() {
           </div>
 
           {/* Trust signals */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-white/55 text-sm font-body">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-white/75 text-sm font-body">
             {[
-              '12+ interaktive Module',
+              '15 interaktive Module',
               '17 Simulationen',
               'Lehrplankonform',
               'DSGVO-konform aus Österreich',
@@ -615,10 +615,6 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <p className="text-center font-body text-sm text-text-secondary mt-8">
-            Was Skills-UP! bewirkt und wie wir es messen, steht im{' '}
-            <Link href="/wirkungsmessung" className="font-700 underline underline-offset-2 text-primary-dark hover:opacity-80">Wirkungsbericht</Link>.
-          </p>
         </div>
       </section>
 
@@ -951,6 +947,7 @@ export default function HomePage() {
                     src="/fotos/skillsUP-10.jpg"
                     alt="Dr. Stefan Bauer, Gründer Skills-UP!"
                     fill
+                    sizes="(min-width: 768px) 256px, 208px"
                     className="object-cover object-top"
                   />
                 </div>
@@ -1044,6 +1041,7 @@ export default function HomePage() {
                     src="/fotos/skillsUP-8.jpg"
                     alt="Marina Winkler, MA, Vereinsleitung Skills-UP!"
                     fill
+                    sizes="(min-width: 768px) 256px, 208px"
                     className="object-cover object-top"
                   />
                 </div>
@@ -1305,12 +1303,12 @@ export default function HomePage() {
               teaser: 'Das Erasmus+ Projekt mit unserem Verein als Partner öffnet seine Lernumgebung, mit Business Cases und dem KI-Lernassistenten Gaia.',
             },
             {
-              href: '/wirkungsmessung',
-              tag: 'Wirkung',
+              href: '/aktuelles/finanzbildung-kosten-schule',
+              tag: 'Kosten & Förderung',
               tagColor: '#A84E12',
-              date: 'November 2026',
-              title: 'Was Skills-UP! bewirkt: der Wirkungsbericht ist öffentlich',
-              teaser: 'Der Bericht zeigt, wie Skills-UP! wirken soll, wie stark die Plattform wächst und was die Nutzungsdaten bisher zeigen.',
+              date: 'Juni 2025',
+              title: 'Was kostet Skills-UP! für Schulen? Modelle und Förderungen',
+              teaser: 'Transparente Übersicht zu kostenlosem Einstieg, Marktplatz Lernapps und Fördermöglichkeiten für österreichische Schulen.',
             },
             {
               href: '/aktuelles/finanzbildung-pflichtfach-2027',
@@ -1344,19 +1342,6 @@ export default function HomePage() {
               </div>
             </Link>
           ))}
-        </div>
-
-        <div className="mt-8 p-6 rounded-2xl flex flex-col sm:flex-row items-center gap-4 justify-between"
-          style={{ background: 'linear-gradient(135deg, #f3f1f9 0%, #e6f4f1 100%)', border: '1px solid rgba(74,45,138,0.1)' }}>
-          <div>
-            <p className="font-heading font-bold text-base" style={{ color: '#1a1040' }}>Wirkungsbericht Skills-UP!</p>
-            <p className="font-body text-sm text-gray-600 mt-0.5">Wirkungslogik, Ergebnisse und Kennzahlen je Quartal, frei zugänglich.</p>
-          </div>
-          <Link href="/wirkungsmessung"
-            className="shrink-0 font-body text-sm font-bold px-5 py-2.5 rounded-xl text-white transition-all hover:opacity-90"
-            style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
-            Zum Wirkungsbericht
-          </Link>
         </div>
       </section>
 

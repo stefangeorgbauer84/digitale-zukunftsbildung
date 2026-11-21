@@ -29,20 +29,21 @@ export default function Impressum() {
     <div className="min-h-screen bg-white overflow-x-hidden">
       <SiteNav />
 
+      <main id="main-content">
       {/* Hero */}
       <section className="relative overflow-hidden pt-32 pb-16 px-6"
         style={{ background: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 60%, #1a5c4e 100%)' }}>
         <div className="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] rounded-full animate-float-orb pointer-events-none"
           style={{ background: 'radial-gradient(circle, rgba(155,126,212,0.25) 0%, transparent 70%)' }} />
         <div className="max-w-3xl mx-auto relative z-10">
-          <p className="text-white/50 text-xs font-body font-700 uppercase tracking-widest mb-3">Rechtliches</p>
+          <p className="text-white/80 text-xs font-body font-700 uppercase tracking-widest mb-3">Rechtliches</p>
           <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-4">Impressum</h1>
-          <p className="text-white/60 font-body text-base">
+          <p className="text-white/80 font-body text-base">
             Verein zur Entwicklung der digitalen Zukunftsbildung · Wien, Österreich
           </p>
           <div className="flex gap-4 mt-6">
             <a href="#datenschutz"
-              className="text-white/70 hover:text-white text-sm font-body font-600 flex items-center gap-1.5 transition-colors">
+              className="text-white/85 hover:text-white text-sm font-body font-600 flex items-center gap-1.5 transition-colors">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="6 9 12 15 18 9"/>
               </svg>
@@ -93,8 +94,8 @@ export default function Impressum() {
             </p>
             <p>
               E-Mail:{' '}
-              <a href="mailto:marina@digitale-zukunftsbildung.eu" className="hover:underline" style={{ color: '#4a2d8a' }}>
-                marina@digitale-zukunftsbildung.eu
+              <a href={`mailto:${VEREIN.email}`} className="hover:underline" style={{ color: '#4a2d8a' }}>
+                {VEREIN.email}
               </a>
             </p>
             <p>
@@ -166,7 +167,7 @@ export default function Impressum() {
                 Verein zur Entwicklung der digitalen Zukunftsbildung<br />
                 {VEREIN.adresse.zeile}, {VEREIN.adresse.land}<br />
                 ZVR-Zahl: {VEREIN.zvr}<br />
-                E-Mail: marina@digitale-zukunftsbildung.eu
+                E-Mail: {VEREIN.email}
               </p>
             </Sub>
 
@@ -176,8 +177,8 @@ export default function Impressum() {
                 freiwillig mitteilst: Name, E-Mail-Adresse und Nachrichteninhalt. Diese Daten werden
                 ausschließlich zur Beantwortung deiner Anfrage verwendet. Die Daten werden nach Abschluss
                 der Bearbeitung innerhalb von 30 Tagen aus den Systemen unseres E-Mail-Dienstleisters gelöscht.
-                Anfragen auf Löschung nach Art. 17 DSGVO können jederzeit per E-Mail an
-                marina@digitale-zukunftsbildung.eu gestellt werden.
+                Anfragen auf Löschung nach Art. 17 DSGVO können jederzeit per E-Mail an{' '}
+                {VEREIN.email} gestellt werden.
               </p>
             </Sub>
 
@@ -221,9 +222,10 @@ export default function Impressum() {
                 Vercel bildet stattdessen eine täglich wechselnde, nicht rückrechenbare Prüfsumme.
                 Eine Wiedererkennung über mehrere Tage oder über andere Websites hinweg findet nicht
                 statt, ein Nutzungsprofil wird nicht gebildet. Die Verarbeitung erfolgt im Rahmen des
-                oben verlinkten Auftragsverarbeitungsvertrags mit Vercel.
+                oben verlinkten Auftragsverarbeitungsvertrags mit Vercel. Rechtsgrundlage: Art. 6 Abs. 1
+                lit. f DSGVO (berechtigtes Interesse an der technischen Optimierung, Sicherheit und
+                nutzerfreundlichen Gestaltung der Website ohne Cookies und ohne Personenprofile).
               </p>
-              {/* TODO Stefan: Rechtsgrundlage-Satz: siehe Notiz in der Session. Nicht deployen, solange dieser Kommentar steht. */}
             </Sub>
 
             <Sub title="YouTube-Videos">
@@ -267,8 +269,8 @@ export default function Impressum() {
                 Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der
                 Verarbeitung deiner personenbezogenen Daten sowie das Recht auf Datenübertragbarkeit.
                 Anfragen bitte per E-Mail an:{' '}
-                <a href="mailto:marina@digitale-zukunftsbildung.eu" className="hover:underline"
-                  style={{ color: '#4a2d8a' }}>marina@digitale-zukunftsbildung.eu</a>
+                <a href={`mailto:${VEREIN.email}`} className="hover:underline"
+                  style={{ color: '#4a2d8a' }}>{VEREIN.email}</a>
               </p>
               <p className="mt-2">
                 Beschwerden kannst du an die österreichische Datenschutzbehörde richten:{' '}
@@ -290,6 +292,7 @@ export default function Impressum() {
           </Link>
         </div>
       </div>
+      </main>
 
       <SiteFooter />
     </div>

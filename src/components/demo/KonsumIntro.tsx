@@ -65,14 +65,14 @@ export function KonsumIntro({ onStart, onBack }: Props) {
           <h1 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-1">
             Konsumfallen-Parcours
           </h1>
-          <p className="text-white/60 text-sm font-medium">
+          <p className="text-white/85 text-sm font-medium">
             10 Szenarien · Echte Fallen · Echter Lerneffekt
           </p>
         </div>
 
         {/* Statistik */}
         <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 mb-5 w-full">
-          <p className="text-white/40 text-xs uppercase tracking-wider mb-3 font-sans">
+          <p className="text-white/80 text-xs uppercase tracking-wider mb-3 font-sans">
             Wusstest du schon?
           </p>
           <div className="grid grid-cols-3 gap-3">
@@ -90,7 +90,7 @@ export function KonsumIntro({ onStart, onBack }: Props) {
 
         {/* Was erwartet dich */}
         <div className="bg-white rounded-2xl shadow-md p-4 mb-4 w-full">
-          <p className="text-gray-400 text-xs uppercase tracking-wider mb-3 font-sans">
+          <p className="text-gray-600 text-xs uppercase tracking-wider mb-3 font-sans font-semibold">
             Was dich erwartet
           </p>
           <div className="grid grid-cols-2 gap-2.5">
@@ -119,7 +119,7 @@ export function KonsumIntro({ onStart, onBack }: Props) {
 
         {/* Selbsteinschätzung */}
         <div className="bg-white rounded-2xl shadow-md p-4 mb-4 w-full">
-          <p className="text-gray-400 text-xs uppercase tracking-wider mb-1 font-sans">
+          <p className="text-gray-600 text-xs uppercase tracking-wider mb-1 font-sans font-semibold">
             Wie gut erkennst du Fallen?
           </p>
           <p className="text-gray-600 text-sm mb-3">Schätze dich ein, bevor du startest:</p>
@@ -209,7 +209,7 @@ export function KonsumIntro({ onStart, onBack }: Props) {
 
         {/* Spielregeln */}
         <div className="bg-[#fdf0e6] border border-[#D87228]/25 rounded-xl p-3.5 mb-5 w-full">
-          <p className="text-[#D87228] font-semibold text-xs mb-2">Spielregeln</p>
+          <p className="text-status-orange font-semibold text-xs mb-2">Spielregeln</p>
           <ul className="space-y-1">
             {[
               'Du siehst eine realistische Situation (App/Website-Mockup)',
@@ -217,8 +217,8 @@ export function KonsumIntro({ onStart, onBack }: Props) {
               'Nach jeder Entscheidung erfährst du, was die Falle war',
               'Finale Auswertung: Wie viel Geld hast du gespart oder verloren?',
             ].map((rule, i) => (
-              <li key={i} className="flex items-start gap-2 text-gray-600 text-xs">
-                <span className="w-4 h-4 rounded-full bg-[#D87228] text-white text-[10px] flex items-center justify-center shrink-0 font-bold">
+              <li key={i} className="flex items-start gap-2 text-gray-700 text-xs">
+                <span className="w-4 h-4 rounded-full bg-status-orange text-white text-[10px] flex items-center justify-center shrink-0 font-bold">
                   {i + 1}
                 </span>
                 {rule}
@@ -235,7 +235,7 @@ export function KonsumIntro({ onStart, onBack }: Props) {
           <ShoppingCart size={18} />
           Parcours starten: 10 Fallen warten
         </button>
-        <p className="text-white/50 text-xs mt-2 text-center">
+        <p className="text-gray-600 text-xs mt-2 text-center">
           Ca. 10 Minuten · Kein echtes Geld · Nur zu Lernzwecken
         </p>
       </div>
@@ -247,7 +247,7 @@ function StatBubble({ value, label }: { value: string; label: string }) {
   return (
     <div className="text-center">
       <p className="text-white font-bold text-lg leading-none mb-1">{value}</p>
-      <p className="text-white/50 text-[10px] leading-tight">{label}</p>
+      <p className="text-white/80 text-[10px] leading-tight">{label}</p>
     </div>
   )
 }
@@ -259,7 +259,7 @@ function InfoCard({ icon, title, desc }: { icon: React.ReactNode; title: string;
         {icon}
         <span className="text-gray-800 font-semibold text-xs">{title}</span>
       </div>
-      <p className="text-gray-400 text-[11px] leading-snug">{desc}</p>
+      <p className="text-gray-600 text-[11px] leading-snug">{desc}</p>
     </div>
   )
 }

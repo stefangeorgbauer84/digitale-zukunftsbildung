@@ -19,7 +19,8 @@ const videos: ModulVideo[] = [
     label: 'Aus dem Modul: Phishing & Finanzbetrug',
     beschreibung: 'Woran du Fälschungen heute nicht mehr erkennst. Und warum auch die Nummer deiner Mutter nichts beweist.',
     embed: 'https://iframe.mediadelivery.net/embed/722507/2cac44fc-1bfb-4f6e-9978-06b565fb1bc4',
-    thumb: 'https://vz-b03180be-aa5.b-cdn.net/2cac44fc-1bfb-4f6e-9978-06b565fb1bc4/thumbnail.jpg',
+    // Bunny-CDN liefert für private Libraries 403/ORB auf thumbnail.jpg -> lokales Vorschaubild
+    thumb: '/fotos/Einblick%20ins%20Programm%201.png',
   },
   {
     guid: '46e991c1-ab24-491b-a38d-f22435207b24',
@@ -27,7 +28,7 @@ const videos: ModulVideo[] = [
     label: 'Aus dem Modul: Investieren',
     beschreibung: 'Mini-Anteil an einem Unternehmen gegen einen Korb aus über tausend Firmen. Und warum ein Sparplan schon ab 25 Euro läuft.',
     embed: 'https://iframe.mediadelivery.net/embed/722507/46e991c1-ab24-491b-a38d-f22435207b24',
-    thumb: 'https://vz-b03180be-aa5.b-cdn.net/46e991c1-ab24-491b-a38d-f22435207b24/thumbnail.jpg',
+    thumb: '/fotos/Einblick%20ins%20Programm%202.png',
   },
   {
     guid: '3c7e5d59-531e-497f-b808-1b98466bd434',
@@ -35,7 +36,7 @@ const videos: ModulVideo[] = [
     label: 'Aus dem Modul: Altersvorsorge',
     beschreibung: 'Broker, Welt-Index, 25 Euro, Dauerauftrag. Mehr braucht ein Sparplan nicht.',
     embed: 'https://iframe.mediadelivery.net/embed/722507/3c7e5d59-531e-497f-b808-1b98466bd434',
-    thumb: 'https://vz-b03180be-aa5.b-cdn.net/3c7e5d59-531e-497f-b808-1b98466bd434/thumbnail.jpg',
+    thumb: '/fotos/Einblick%20ins%20Programm%203.png',
   },
 ]
 
@@ -45,7 +46,7 @@ const videoJsonLd = (v: ModulVideo) => ({
   '@type': 'VideoObject',
   name: v.titel,
   description: v.beschreibung,
-  thumbnailUrl: v.thumb,
+  thumbnailUrl: `https://www.digitale-zukunftsbildung.eu${v.thumb}`,
   uploadDate: '2026-08-29',
   embedUrl: v.embed,
   publisher: {
@@ -134,12 +135,11 @@ export default function ModulVideos() {
                     className="group absolute inset-0 w-full h-full block focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-medium/60"
                     aria-label={`Video abspielen: ${v.titel}`}
                   >
-                    {/* Next-Image-Optimizer fetcht serverseitig ohne Referer und bekommt vom Bunny-CDN 403 → unoptimized */}
                     <Image
                       src={v.thumb}
                       alt={`Vorschaubild: ${v.titel}`}
                       fill
-                      unoptimized
+                      sizes="(min-width: 768px) 33vw, 100vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />

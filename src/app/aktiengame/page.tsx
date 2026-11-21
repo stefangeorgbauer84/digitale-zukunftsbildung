@@ -71,7 +71,7 @@ export default function AktienGamePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <SiteNav />
-    <main style={{ paddingTop: '4rem' }}>
+    <main id="main-content" style={{ paddingTop: '4rem' }}>
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary-dark via-primary-medium to-[#2A8A76] min-h-[60vh] flex items-center">
         <div className="absolute top-20 right-20 w-64 h-64 bg-white/10 rounded-full animate-float-orb blur-3xl" />

@@ -70,11 +70,12 @@ export default function NewsletterSignup() {
                 <input
                   id="newsletter-email"
                   type="email"
+                  autoComplete="email"
                   required
                   placeholder="deine@schule.at"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="flex-1 px-4 py-3 rounded-xl text-sm font-body bg-white/10 border border-white/20 text-white placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-white/30"
+                  className="flex-1 px-4 py-3 rounded-xl text-sm font-body bg-white/10 border border-white/20 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-white/30"
                 />
                 <button
                   type="submit"
@@ -96,10 +97,10 @@ export default function NewsletterSignup() {
                   onChange={(e) => setConsent(e.target.checked)}
                   className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 accent-primary-light cursor-pointer"
                 />
-                <label htmlFor="newsletter-consent" className="text-xs font-body leading-relaxed text-white/50 cursor-pointer">
+                <label htmlFor="newsletter-consent" className="text-xs font-body leading-relaxed text-white/75 cursor-pointer">
                   Ich habe die{' '}
                   <a href="/impressum#datenschutz" target="_blank" rel="noopener noreferrer"
-                    className="underline hover:text-white/80">
+                    className="underline hover:text-white">
                     Datenschutzerklärung
                   </a>{' '}
                   gelesen und stimme zu, dass meine E-Mail-Adresse zur Zusendung des PDFs verarbeitet wird.
@@ -114,7 +115,7 @@ export default function NewsletterSignup() {
             </p>
           )}
 
-          <p className="text-white/25 text-xs font-body mt-4">
+          <p className="text-white/65 text-xs font-body mt-4">
             Kein Spam. Nur das PDF. Abmeldung jederzeit möglich.
           </p>
         </div>

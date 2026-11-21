@@ -11,7 +11,10 @@ export async function POST(req: NextRequest) {
   }
 
   if (isRateLimited(getClientIp(req))) {
-    return NextResponse.json({ error: 'Zu viele Anfragen. Bitte kurz warten.' }, { status: 429 })
+    return NextResponse.json(
+      { error: 'Zu viele Anfragen. Bitte kurz warten.' },
+      { status: 429, headers: { 'Retry-After': '600' } }
+    )
   }
 
   let body: unknown
@@ -45,12 +48,13 @@ export async function POST(req: NextRequest) {
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY)
+    const safeSubjectName = name.replace(/[\r\n]+/g, ' ').trim()
 
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'Website <info@digitale-zukunftsbildung.eu>',
       to: [process.env.CONTACT_EMAIL ?? 'info@digitale-zukunftsbildung.eu'],
       replyTo: [email],
-      subject: `Neue Kontaktanfrage von ${name}`,
+      subject: `Neue Kontaktanfrage von ${safeSubjectName}`,
       text: `Name: ${name}\nE-Mail: ${email}\n\nNachricht:\n${message}`,
       html: `
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
@@ -59,6 +63,10 @@ export async function POST(req: NextRequest) {
         <p>${escapeHtml(message).replace(/\n/g, '<br />')}</p>
       `,
     })
+
+    if (error) {
+      return NextResponse.json({ error: 'E-Mail konnte nicht gesendet werden' }, { status: 502 })
+    }
 
     return NextResponse.json({ ok: true })
   } catch {

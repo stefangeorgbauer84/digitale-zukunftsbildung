@@ -3,11 +3,11 @@ import SchulPage from '@/components/SchulPage'
 
 export const metadata: Metadata = {
   title: 'Finanzbildung HAK & HAS Österreich | Skills-UP! – lehrplankonform ab 2027',
-  description: 'Skills-UP! für HAK & HAS: Finanzbildung als Ergänzung zu BW und RW. Lehrplankonform, ab 2027 Pflichtfach. 12+ Module, sofort einsetzbar.',
+  description: 'Skills-UP! für HAK & HAS: Finanzbildung als Ergänzung zu BW und RW. Lehrplankonform, ab 2027 Pflichtfach. 15 Module, sofort einsetzbar.',
   alternates: { canonical: 'https://www.digitale-zukunftsbildung.eu/schulen/hak' },
   openGraph: {
     title: 'Finanzbildung für HAK & HAS – Skills-UP! Österreich',
-    description: 'Lehrplankonformes Finanzbildungsprogramm für HAK und HAS. Vorbereitung auf Finanzbildung als Pflichtfach ab 2027. 12+ Module, sofort einsetzbar.',
+    description: 'Lehrplankonformes Finanzbildungsprogramm für HAK und HAS. Vorbereitung auf Finanzbildung als Pflichtfach ab 2027. 15 Module, sofort einsetzbar.',
     url: 'https://www.digitale-zukunftsbildung.eu/schulen/hak',
     images: ['/fotos/skillsUP-1.jpg'],
   },

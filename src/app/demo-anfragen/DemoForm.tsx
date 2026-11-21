@@ -89,10 +89,11 @@ export default function DemoForm() {
 
       {/* Schultyp */}
       <div>
-        <label className="block text-xs font-body font-700 text-white/60 uppercase tracking-widest mb-2">
-          Schultyp <span className="font-400 normal-case tracking-normal opacity-60">(optional)</span>
+        <label htmlFor="demo-schultyp" className="block text-xs font-body font-700 text-white/80 uppercase tracking-widest mb-2">
+          Schultyp <span className="font-400 normal-case tracking-normal opacity-80">(optional)</span>
         </label>
         <select
+          id="demo-schultyp"
           value={schultyp}
           onChange={(e) => setSchultyp(e.target.value)}
           className={inputClass}
@@ -107,11 +108,13 @@ export default function DemoForm() {
 
       {/* Name */}
       <div>
-        <label className="block text-xs font-body font-700 text-white/60 uppercase tracking-widest mb-2">
+        <label htmlFor="demo-name" className="block text-xs font-body font-700 text-white/80 uppercase tracking-widest mb-2">
           Dein Name *
         </label>
         <input
+          id="demo-name"
           type="text"
+          autoComplete="name"
           required
           placeholder="Mag. Muster"
           value={name}
@@ -122,11 +125,13 @@ export default function DemoForm() {
 
       {/* Email */}
       <div>
-        <label className="block text-xs font-body font-700 text-white/60 uppercase tracking-widest mb-2">
+        <label htmlFor="demo-email" className="block text-xs font-body font-700 text-white/80 uppercase tracking-widest mb-2">
           E-Mail-Adresse *
         </label>
         <input
+          id="demo-email"
           type="email"
+          autoComplete="email"
           required
           placeholder="marina@meineschule.at"
           value={email}
@@ -137,10 +142,11 @@ export default function DemoForm() {
 
       {/* Nachricht */}
       <div>
-        <label className="block text-xs font-body font-700 text-white/60 uppercase tracking-widest mb-2">
-          Kurze Nachricht <span className="font-400 normal-case tracking-normal opacity-60">(optional)</span>
+        <label htmlFor="demo-nachricht" className="block text-xs font-body font-700 text-white/80 uppercase tracking-widest mb-2">
+          Kurze Nachricht <span className="font-400 normal-case tracking-normal opacity-80">(optional)</span>
         </label>
         <textarea
+          id="demo-nachricht"
           rows={3}
           placeholder="z.B. Anzahl der Klassen, gewünschter Starttermin, Fragen zum Programm…"
           value={nachricht}
@@ -158,9 +164,9 @@ export default function DemoForm() {
           onChange={(e) => setConsent(e.target.checked)}
           className="mt-0.5 shrink-0 w-4 h-4 accent-purple-400"
         />
-        <span className="text-xs font-body text-white/50 leading-relaxed group-hover:text-white/70 transition-colors">
+        <span className="text-xs font-body text-white/75 leading-relaxed group-hover:text-white transition-colors">
           Ich stimme zu, dass meine Daten zur Beantwortung dieser Demo-Anfrage gespeichert und verarbeitet werden.{' '}
-          <a href="/impressum#datenschutz" className="underline hover:text-white/80 transition-colors">Datenschutzerklärung</a>
+          <a href="/impressum#datenschutz" className="underline hover:text-white transition-colors">Datenschutzerklärung</a>
         </span>
       </label>
 

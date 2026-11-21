@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import SiteNav from '@/components/SiteNav'
+import SiteFooter from '@/components/SiteFooter'
 import KonsumfallenDemoClient from '@/components/demo/KonsumfallenDemoClient'
 import ModulVideos from '@/components/ModulVideos'
 import BunnyVideoSektion, { type BunnyVideo } from '@/components/BunnyVideoSektion'
@@ -21,6 +23,8 @@ export const metadata: Metadata = {
 export default function DemoPage() {
   return (
     <>
+      <SiteNav />
+      <main id="main-content" className="pt-16">
       <KonsumfallenDemoClient />
 
       {/* Originalvideos aus den Lernmodulen (Bunny Stream, Two-Click) */}
@@ -102,6 +106,8 @@ export default function DemoPage() {
           poster: '/willkommen/vertrieb.jpg',
         } satisfies BunnyVideo]}
       />
+      </main>
+      <SiteFooter />
     </>
   )
 }

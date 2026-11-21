@@ -50,20 +50,20 @@ export default function ContactForm({ light = false }: { light?: boolean }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <p className={`text-xs font-body mb-2 ${light ? 'text-white/50' : 'text-text-muted'}`}>
+      <p className={`text-xs font-body mb-2 ${light ? 'text-white/75' : 'text-text-muted'}`}>
         Alle Felder sind Pflichtfelder.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="name" className={labelCls}>Name{requiredMark}</label>
-          <input id="name" type="text" required value={form.name}
+          <input id="name" type="text" autoComplete="name" required value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             className={inputCls} placeholder="Dein Name" />
         </div>
         <div>
           <label htmlFor="email" className={labelCls}>E-Mail{requiredMark}</label>
-          <input id="email" type="email" required value={form.email}
+          <input id="email" type="email" autoComplete="email" required value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             className={inputCls} placeholder="deine@email.at" />
         </div>

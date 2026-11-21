@@ -33,6 +33,7 @@ const securityHeaders = [
 ]
 
 const nextConfig = {
+  outputFileTracingRoot: __dirname,
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
@@ -48,8 +49,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // Der Beitrag war kurz live; Aktuelles verlinkt jetzt direkt auf den Bericht.
-      { source: '/aktuelles/wirkungsbericht-skills-up', destination: '/wirkungsmessung', permanent: true },
+      // Solange /wirkungsmessung passwortgeschützt ist, nicht dorthin weiterleiten (sonst 401).
+      { source: '/aktuelles/wirkungsbericht-skills-up', destination: '/aktuelles', permanent: false },
       {
         // Vercel-Deployment-URL ist sonst als Duplikat der Domain indexierbar
         source: '/:path*',

@@ -68,7 +68,7 @@ export default function InflationUnterrichtsmaterial() {
         <section className="pt-32 pb-16 px-6" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
           <div className="max-w-3xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 text-xs font-body text-white/40">
+              <ol className="flex items-center gap-2 text-xs font-body text-white/75">
                 <li><Link href="/" className="hover:text-white/70 transition-colors">Home</Link></li>
                 <li aria-hidden="true">/</li>
                 <li><Link href="/blog" className="hover:text-white/70 transition-colors">Materialien &amp; Tipps</Link></li>

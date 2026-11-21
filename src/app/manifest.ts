@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Skills-UP! – Finanzbildung für Schulen',
     short_name: 'Skills-UP!',
     description:
-      'Finanzbildungsprogramm für 15- bis 20-Jährige an österreichischen Schulen. 12+ Module, 10+ Praxissimulationen, lehrplankonform.',
+      'Finanzbildungsprogramm für 15- bis 20-Jährige an österreichischen Schulen. 15 Module, 17 Simulationen, lehrplankonform.',
     start_url: '/',
     display: 'standalone',
     background_color: '#2d1b69',

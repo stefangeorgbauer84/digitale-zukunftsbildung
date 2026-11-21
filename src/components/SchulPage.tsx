@@ -147,6 +147,7 @@ export default function SchulPage({
       )}
       <SiteNav />
 
+      <main id="main-content">
       {/* ── Hero ───────────────────────────────────────────── */}
       <section className="relative overflow-hidden pt-32 pb-0" style={{ background: gradient }}>
         <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full animate-float-orb pointer-events-none"
@@ -300,6 +301,7 @@ export default function SchulPage({
                       src={lehrerFoto}
                       alt={lehrerZitat.person}
                       fill
+                      sizes="(min-width: 768px) 300px, 100vw"
                       className="object-cover object-top"
                     />
                   )}
@@ -481,7 +483,7 @@ export default function SchulPage({
                 </svg>
               </div>
               <div>
-                <p className="font-heading font-700 text-base mb-2" style={{ color: '#1a1040' }}>12+ fertige Module</p>
+                <p className="font-heading font-700 text-base mb-2" style={{ color: '#1a1040' }}>15 fertige Module</p>
                 <p className="font-body text-sm text-text-muted leading-relaxed">
                   Jedes Modul ist eine komplett ausgearbeitete Unterrichtseinheit: Lernziele, Aufgaben, Reflexionsfragen und Hinweise für Lehrkräfte sind dabei. Kurzversion (15 Min) oder Langversion (50 Min), je nach Stunde.
                 </p>
@@ -1342,14 +1344,15 @@ export default function SchulPage({
                     src="/fotos/skillsUP-10.jpg"
                     alt="Dr. Stefan Bauer, Gründer Skills-UP!"
                     fill
+                    sizes="(min-width: 768px) 224px, 192px"
                     className="object-cover object-top"
                   />
                 </div>
               </div>
               <div className="text-center md:text-left">
                 <p className="font-heading font-700 text-white text-base leading-tight">Dr. Stefan Bauer</p>
-                <p className="font-body text-white/60 text-xs mt-0.5">Stellvertretender Vorsitz &amp; Vorstand</p>
-                <p className="font-body text-white/40 text-xs">Verein digitale Zukunftsbildung</p>
+                <p className="font-body text-white/75 text-xs mt-0.5">Stellvertretender Vorsitz &amp; Vorstand</p>
+                <p className="font-body text-white/70 text-xs">Verein digitale Zukunftsbildung</p>
               </div>
             </div>
 
@@ -1357,7 +1360,7 @@ export default function SchulPage({
             <div>
               <div className="flex items-center gap-2 mb-6">
                 <Image src="/fotos/Logo.png" alt="Skills-UP!" width={32} height={32} className="rounded-lg opacity-80" />
-                <span className="text-xs font-body font-700 uppercase tracking-widest text-white/40">Qualitätsversprechen</span>
+                <span className="text-xs font-body font-700 uppercase tracking-widest text-white/75">Qualitätsversprechen</span>
               </div>
               <svg width="44" height="33" viewBox="0 0 48 36" fill="none" className="mb-5 opacity-30">
                 <path d="M0 36V21.6C0 9.6 6.4 2.4 19.2 0l2.4 4.8C14.4 6.4 10.4 10.4 10.4 16.8H19.2V36H0ZM28.8 36V21.6C28.8 9.6 35.2 2.4 48 0l2.4 4.8C43.2 6.4 39.2 10.4 39.2 16.8H48V36H28.8Z" fill="white"/>
@@ -1409,13 +1412,13 @@ export default function SchulPage({
                 <div className="absolute inset-0 rounded-2xl blur-2xl scale-110 pointer-events-none"
                   style={{ background: 'radial-gradient(circle, rgba(42,138,118,0.4) 0%, transparent 70%)' }} />
                 <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border-2 border-white/15 shadow-xl">
-                  <Image src="/fotos/skillsUP-8.jpg" alt="Marina Winkler, MA" fill className="object-cover object-top" />
+                  <Image src="/fotos/skillsUP-8.jpg" alt="Marina Winkler, MA" fill sizes="(min-width: 768px) 192px, 160px" className="object-cover object-top" />
                 </div>
               </div>
               <div className="text-center md:text-right">
                 <p className="font-heading font-700 text-white text-sm leading-tight">Marina Winkler, MA</p>
-                <p className="font-body text-white/55 text-xs mt-0.5">Vereinsleitung &amp; Kursleitung</p>
-                <p className="font-body text-white/35 text-xs">Ehemalige Lehrerin</p>
+                <p className="font-body text-white/75 text-xs mt-0.5">Vereinsleitung &amp; Kursleitung</p>
+                <p className="font-body text-white/70 text-xs">Ehemalige Lehrerin</p>
               </div>
             </div>
           </div>
@@ -1634,6 +1637,7 @@ export default function SchulPage({
           </div>
         </div>
       </section>
+      </main>
 
       <SiteFooter />
     </div>

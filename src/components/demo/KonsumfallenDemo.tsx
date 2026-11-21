@@ -9,16 +9,17 @@ import { konsumReducer, INITIAL_KONSUM_STATE, type KonsumState } from '@/lib/kon
 const STORAGE_KEY = 'skillsup_konsumfallen_demo_v1'
 
 export function KonsumfallenDemo() {
-  const [state, dispatch] = useReducer(konsumReducer, INITIAL_KONSUM_STATE, () => {
+  const [state, dispatch] = useReducer(konsumReducer, INITIAL_KONSUM_STATE)
+
+  useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
       if (raw) {
         const saved = JSON.parse(raw) as KonsumState
-        if (saved.phase === 'parcours') return { ...INITIAL_KONSUM_STATE, phase: 'parcours' as const }
+        if (saved.phase === 'parcours') dispatch({ type: 'START' })
       }
     } catch {}
-    return INITIAL_KONSUM_STATE
-  })
+  }, [])
 
   useEffect(() => {
     try {

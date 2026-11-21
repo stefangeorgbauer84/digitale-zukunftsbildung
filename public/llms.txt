@@ -2,7 +2,7 @@
 
 > Skills-UP! ist ein fertiges Unterrichtsprogramm für Finanzbildung, entwickelt für Jugendliche ab 15 Jahren an österreichischen Schulen. Betrieben vom gemeinnützigen Verein zur Entwicklung der digitalen Zukunftsbildung, Sitz in Wien.
 
-Skills-UP! bietet 12 lehrplankonforme Module, über 10 interaktive Praxissimulationen und ein Lehrkräfte-Dashboard. Das Programm ist browser-basiert, DSGVO-konform und ohne IT-Aufwand sofort einsetzbar. Es richtet sich an Lehrkräfte der AHS-Oberstufe, HAK, HTL, HLW, BAfEP, BASOP, PTS und Berufsschulen.
+Skills-UP! bietet 15 lehrplankonforme Module (jeweils als 15-Minuten-Kurzversion und 50-Minuten-Vertiefung), 17 interaktive Praxissimulationen und ein Lehrkräfte-Dashboard. Das Programm ist browser-basiert, DSGVO-konform und ohne IT-Aufwand sofort einsetzbar. Es richtet sich an Lehrkräfte der AHS-Oberstufe, HAK/HAS, HTL, HLW, BAfEP/BASOP, Tourismusschulen, PTS und Berufsschulen sowie an Ausbildungsbetriebe.
 
 ## Auszeichnungen & Zertifizierungen
 
@@ -11,32 +11,41 @@ Skills-UP! bietet 12 lehrplankonforme Module, über 10 interaktive Praxissimulat
 - Gütesiegel für Qualitäts-Lern-Apps (pädagogisch und technisch geprüft)
 - Pädagogisch validiert durch die Hochschule Burgenland
 
-## Gründerinnen und Gründer
+## Vorstand
 
-- **Marina Winkler, MA** – Vereinsleiterin und pädagogische Leiterin, ehemalige Lehrerin
-- **Dr. Stefan Bauer** – Vorstand, Finanzexperte
+- **Marina Winkler, MA** – Obfrau & pädagogische Leiterin, ehemalige Lehrerin
+- **Dr. Stefan Bauer** – Obfrau-Stellvertreter & Vorstand (Finanzbildung & Unternehmensfinanzen)
 
 ## Schultypen
 
+- [Alle Schultypen im Überblick](https://www.digitale-zukunftsbildung.eu/schulen)
 - [AHS-Oberstufe](https://www.digitale-zukunftsbildung.eu/schulen/ahs) – GWK, PuG, Mathematik, Wahlpflichtfach
 - [HAK & HAS](https://www.digitale-zukunftsbildung.eu/schulen/hak) – Betriebswirtschaft, Rechnungswesen, Volkswirtschaft
 - [HTL](https://www.digitale-zukunftsbildung.eu/schulen/htl) – Allgemeinbildung, Mathematik, Projektunterricht
 - [HLW & Fachschulen](https://www.digitale-zukunftsbildung.eu/schulen/hlw) – Ernährung, Gesundheit, Konsum, Lebensführung
 - [BAfEP & BASOP](https://www.digitale-zukunftsbildung.eu/schulen/bafep) – Pädagogik, Psychologie, Hort und Kindergarten
+- [Tourismusschulen](https://www.digitale-zukunftsbildung.eu/schulen/tourismus) – Betriebs- und Volkswirtschaft, Praxis, Entrepreneurship
 - [PTS](https://www.digitale-zukunftsbildung.eu/schulen/pts) – Berufsorientierung, Lebenskunde, Soziales Lernen
 - [Berufsschule](https://www.digitale-zukunftsbildung.eu/schulen/berufsschule) – Politische Bildung, Lebenskunde, Projektunterricht
 
+## Zentrale Seiten & Kostenlose Demos
+
+- [Lehrplanmapping](https://www.digitale-zukunftsbildung.eu/lehrplan-mapping) – Zuordnung der Module zu österreichischen Lehrplänen
+- [Alle Lernziele](https://www.digitale-zukunftsbildung.eu/lernziele) – Vollständiges Lernziel-Verzeichnis für Module und Simulationen
+- [Gratis Demo: Konsumfallen-Parcours](https://www.digitale-zukunftsbildung.eu/demo) – Sofort ohne Anmeldung spielbar
+- [Aktiengame](https://www.digitale-zukunftsbildung.eu/aktiengame) – Browserbasiertes Börsenplanspiel für den Unterricht
+- [FAQ für Lehrkräfte](https://www.digitale-zukunftsbildung.eu/faq) – 100 Antworten zu Einsatz, IT, DSGVO und Kosten
+- [Demo anfragen](https://www.digitale-zukunftsbildung.eu/demo-anfragen) – Kostenloser Testzugang für Schulen und Lehrbetriebe
+
 ## Inhalte & Module
 
-Themen: Gehalt & Lohnzettel, Brutto-Netto, Budgetplanung, Sparen & Zinseszins, Ratenkauf & BNPL, Konsumfallen & FOMO, Schuldenprävention, Notgroschen, erste Wohnung, Krypto & Investieren, digitale Zahlungsmittel, Versicherungen, Gehaltsverhandlung, Steuern & Negativsteuer.
-
-Simulationen: Gehaltsverhandlung, Budgetplanung, Bank-Simulation, Konsumfallen-Parcours, erste Wohnung, Aktiendepot eröffnen.
+Themen: Finanzplanung, Gehalt & Einkommen (Lohnzettel, Brutto-Netto), Sparen & Zinseszins, Schuldenprävention, Steuern in Österreich, Versicherungen, Altersvorsorge, Sozialsystem, Nebenjob & Geringfügigkeit, Konsumfallen & Dark Patterns, Ratenkauf & BNPL, erste Wohnung, Krypto & Investieren, Phishing & Finanzbetrug, digitale Zahlungsmittel.
 
 ## Kontakt
 
 - Website: https://www.digitale-zukunftsbildung.eu
-- E-Mail: kontakt@digitale-zukunftsbildung.eu
-- Verein: Verein zur Entwicklung der digitalen Zukunftsbildung, Wien, Österreich
+- E-Mail: info@digitale-zukunftsbildung.eu
+- Verein: Verein zur Entwicklung der digitalen Zukunftsbildung, Maderstraße 1/2, 1040 Wien, Österreich (ZVR 1093499022)
 
 ## Sitemap
 

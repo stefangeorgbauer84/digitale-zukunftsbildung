@@ -77,7 +77,7 @@ export default function FaqPage() {
             style={{ background: 'radial-gradient(circle, rgba(155,126,212,0.3) 0%, transparent 70%)' }} />
           <div className="max-w-3xl mx-auto relative z-10">
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 text-xs font-body text-white/40">
+              <ol className="flex items-center gap-2 text-xs font-body text-white/75">
                 <li><Link href="/" className="hover:text-white/70 transition-colors">Home</Link></li>
                 <li aria-hidden="true">/</li>
                 <li className="text-white/60">FAQ Finanzbildung</li>
@@ -98,7 +98,7 @@ export default function FaqPage() {
             <p className="font-body text-white/70 text-xl leading-relaxed mb-4">
               Vom Lehrplan über Didaktik bis zu Krypto, Betrugsschutz und Materialien: Hier beantworten wir die häufigsten Fragen, die uns Lehrkräfte zur Finanzbildung an österreichischen Schulen stellen.
             </p>
-            <p className="font-body text-white/50 text-base leading-relaxed">
+            <p className="font-body text-white/80 text-base leading-relaxed">
               Kompakt, anbieterneutral und ohne Anlageberatung: zum Nachschlagen, Weiterleiten und direkt Einsetzen im Unterricht.
             </p>
           </div>
