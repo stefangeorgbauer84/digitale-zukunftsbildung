@@ -29,3 +29,7 @@ Die Website liefert weiterhin statische Bilddateien aus.
 ## Entscheidungsprotokoll
 
 Die Bilder behalten ihre Formate. Ein Wechsel zu WebP hätte neue Pfade oder einen zusätzlichen Auslieferungsschritt erfordert. Die vorhandenen URLs können dadurch direkt weiterverwendet werden.
+
+## Umsetzung
+
+Das README bündelt die Projektübersicht und die lokalen Befehle. Die Factory-Konfiguration enthält die im Issue bestätigten npm-Befehle. Für 31 Bilder wurde die Dateigröße durch Komprimierung und bei Bedarf durch geringere Auflösung reduziert.
