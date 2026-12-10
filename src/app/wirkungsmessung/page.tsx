@@ -6,7 +6,8 @@ import {
   BELEG, STAND, KETTE_LEISTUNG, KETTE_WIRKUNG, STAKEHOLDER, STAND_STIL, ZWECK, SCHRITTE, VERWENDUNG,
   MODELL, KETTEN_TABELLE, DIMENSION_FARBE, EBENEN, ZEITEN, WIRKUNGSBOX, OEKOLOGISCH_HINWEIS,
   KIRKPATRICK, MESSPLAN, GESCHICHTE, STIMMEN, QUELLEN, KENNZAHLEN, QUARTALE, GESAMT, Q_NAME, KPI_NAMEN,
-  BEGRIFFE, VEREIN, ZIELE_2027, AUSGANGSLAGE, fmt, wert, quartalName,
+  BEGRIFFE, VEREIN, ZIELE_2027, AUSGANGSLAGE, WIRKUNGSZIELE, WIRKUNGSZIELE_HINWEIS, AUSBLICK_MESSUNG, QUELLEN_ANLEHNUNG,
+  fmt, wert, quartalName,
   type Beleg, type KpiStatus, type KpiZelle,
 } from './daten'
 import { Chip, ErfahrungsVideo, GruppenKette, KapitelNav, KetteInteraktiv, KpiExplorer, PdfKnopf, StakeholderFilter, WirkungsboxFilter, type KettenStufe } from './interaktiv'
@@ -18,7 +19,7 @@ const URL = 'https://www.digitale-zukunftsbildung.eu/wirkungsmessung'
 
 export const metadata: Metadata = {
   title: 'Wirkungsbericht Skills-UP! | Digitale Zukunftsbildung',
-  description: 'Wirkungslogik, Ergebnisse und Kennzahlen von Skills-UP! nach den Modellen der WU Wien.',
+  description: 'Wirkungslogik, Ergebnisse und Kennzahlen von Skills-UP!.',
   alternates: { canonical: URL },
   robots: { index: false, follow: false },
   openGraph: {
@@ -199,6 +200,7 @@ const DRUCK_CSS = `
   .sm\\:grid-cols-2, .md\\:grid-cols-2, .lg\\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .md\\:grid-cols-3, .lg\\:grid-cols-3, .xl\\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .lg\\:grid-cols-4, .xl\\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .lg\\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
   .md\\:grid-cols-\\[9rem_minmax\\(0\\2c 1fr\\)\\] { grid-template-columns: 7rem minmax(0, 1fr) !important; }
   .lg\\:grid-cols-\\[minmax\\(0\\2c 7fr\\)_minmax\\(0\\2c 5fr\\)\\] { grid-template-columns: 7fr 5fr !important; }
   .md\\:grid-cols-\\[minmax\\(0\\2c 1fr\\)_minmax\\(0\\2c 2fr\\)\\] { grid-template-columns: 1fr 2fr !important; }
@@ -213,19 +215,15 @@ const DRUCK_CSS = `
 export default function WirkungsberichtPage() {
   const w = KETTE_WIRKUNG
   const stufen: KettenStufe[] = [
-    ...KETTE_LEISTUNG.map((g) => ({ id: g.id, titel: g.titel, frage: g.frage, ton: 'leistung' as const, punkte: g.punkte })),
+    ...KETTE_LEISTUNG.map((g) => ({ id: g.id, titel: g.titel, frage: g.frage, ton: g.id === 'input' ? 'input' as const : 'leistung' as const, punkte: g.punkte })),
     {
       id: 'brutto', titel: 'Bruttowirkung', frage: 'Was verändert sich (Outcome)?', ton: 'wirkung',
       punkte: [...w.bruttoIntendiert.punkte, ...w.bruttoUnintendiert.punkte.map((p) => ({ ...p, text: `Unintendiert: ${p.text}` }))],
     },
-    { id: 'deadweight', titel: 'Deadweight', frage: 'Was wäre ohnehin passiert?', ton: 'abzug', punkte: [], text: w.deadweight.text },
+    { id: 'deadweight', titel: w.deadweight.titel, frage: 'Was wäre ohnehin passiert?', ton: 'abzug', punkte: [], text: w.deadweight.text },
     { id: 'netto', titel: 'Nettowirkung', frage: 'Was geht auf Skills-UP! zurück (Impact)?', ton: 'netto', punkte: [], text: w.netto.text },
   ]
   const maxAktiv = Math.max(...QUARTALE.map((q) => wert(KPI_NAMEN.aktiv, q)))
-  const naechsteSchritte = [
-    ...MESSPLAN.filter((m) => m.beleg === 'geplant').map((m) => ({ titel: m.wirkung, text: `${m.methode}, ${m.zeitpunkt}.` })),
-    { titel: 'Saubere Nenner', text: 'Test- und Workshopkonten markieren, Schule als Auswahl statt Freitext.' },
-  ]
 
   return (
     <>
@@ -249,10 +247,7 @@ export default function WirkungsberichtPage() {
                   Wir wollen wissen, ob Skills-UP! junge Menschen im Umgang mit Geld tatsächlich stärkt. Dieser Bericht zeigt, wie
                   unsere Arbeit wirken soll, was wir bisher erreicht haben und wie wir es messen.
                 </p>
-                <p className="font-body text-base text-gray-900 mb-8">
-                  Aufgebaut nach den Modellen der Wirkungsanalyse des Kompetenzzentrums für Nonprofit-Organisationen und Social
-                  Entrepreneurship der WU Wien. Stand {STAND}.
-                </p>
+                <p className="font-body text-base text-gray-900 mb-8">Stand {STAND}.</p>
                 <div className="flex flex-wrap items-center gap-4">
                   <PdfKnopf />
                   <a href="#ansatz" className="print:hidden inline-flex items-center gap-2 text-sm font-body font-700 text-primary-dark hover:text-primary-medium">Zum Bericht</a>
@@ -276,12 +271,13 @@ export default function WirkungsberichtPage() {
             {/* Auf einen Blick */}
             <div className="mt-16">
               <h2 className="font-heading font-bold text-2xl mb-8" style={{ color: INK }}>Auf einen Blick</h2>
-              <div className="grid gap-x-8 gap-y-10 grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-x-8 gap-y-10 grid-cols-2 lg:grid-cols-5">
                 {[
-                  { n: fmt(VEREIN.reichweite), t: 'junge Menschen insgesamt erreicht', h: `Workshops, Lizenzen und Plattform, Stand ${STAND}`, b: 'verein' as Beleg },
-                  { n: fmt(VEREIN.lehrlinge), t: 'Lehrlinge direkt in Workshops begleitet', h: '2022 bis Juni 2026', b: 'verein' as Beleg },
-                  { n: fmt(VEREIN.lizenzen), t: 'Lizenzen über den Marktplatz Lern-Apps', h: 'bis Juni 2026', b: 'verein' as Beleg },
-                  { n: fmt(wert(KPI_NAMEN.reg)), t: 'Lernende auf der Plattform registriert', h: `Stand ${STAND}`, b: 'gemessen' as Beleg },
+                  { n: fmt(VEREIN.lehrlinge), t: 'Lehrlinge in Workshops begleitet', h: 'Teilnehmende, 2022 bis Juni 2026', b: 'verein' as Beleg },
+                  { n: fmt(VEREIN.lehrkraefte), t: 'Lehrkräfte und Ausbildungs\u00ADverantwortliche eingebunden', h: 'Personen, 2022 bis Juni 2026', b: 'verein' as Beleg },
+                  { n: fmt(wert(KPI_NAMEN.reg)), t: 'Lernende auf der Plattform registriert', h: `Konten, April 2026 bis ${STAND}`, b: 'gemessen' as Beleg },
+                  { n: fmt(VEREIN.lizenzen), t: 'Lizenzen abgeschlossen', h: 'Marktplatz Lern-Apps, bis Juni 2026', b: 'verein' as Beleg },
+                  { n: fmt(VEREIN.lizenzenNeu), t: 'Lizenzen neu erteilt', h: 'Herbst 2026, Abschluss bis Ende Juni 2027. Erteilte Lizenzen, keine erreichten Lernenden', b: 'verein' as Beleg },
                 ].map((k) => (
                   <div key={k.t} className="min-w-0">
                     <p className="font-heading font-bold text-4xl md:text-6xl text-primary-dark tabular-nums leading-none">{k.n}</p>
@@ -291,6 +287,10 @@ export default function WirkungsberichtPage() {
                   </div>
                 ))}
               </div>
+              <p className="font-body text-sm mt-8 max-w-3xl" style={{ color: TEXT2 }}>
+                Die Zahlen sind seit 2022 aufsummiert und werden nicht zu einer Gesamtzahl addiert: Lizenzen und registrierte
+                Lernende können sich überschneiden, weil viele Lernende über eine Lizenz auf die Plattform kommen.
+              </p>
             </div>
 
             {/* Inhalt */}
@@ -359,8 +359,8 @@ export default function WirkungsberichtPage() {
 
         {/* 2 Wirkungslogik */}
         <Kapitel id="wirkungslogik" nr={2} titel="Unsere Wirkungslogik"
-          intro="Die Modelle der WU Wien angewandt auf Skills-UP!: von Input bis Impact, für jede betroffene Gruppe, nach Ebene, Zeit und Dimension.">
-          <Teil id="kette" titel="Wirkungskette" intro="Sechs Stufen. Die ersten drei beschreiben die Leistung, die letzten drei die Wirkung. Nettowirkung ist Bruttowirkung minus Deadweight. Stufe anklicken.">
+          intro="Von Input bis Impact, für jede betroffene Gruppe, nach Ebene, Zeit und Dimension.">
+          <Teil id="kette" titel="Wirkungskette" intro="Sechs Stufen. Input ist das, was wir einsetzen. Aktivitäten und Output bilden die Leistung, die letzten drei Stufen die Wirkung. Nettowirkung ist Bruttowirkung minus nicht zurechenbarer Anteil. Stufe anklicken.">
             <KetteInteraktiv stufen={stufen} />
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               <p className="font-body text-sm border-l-[3px] border-primary-dark pl-5" style={{ color: TEXT2 }}>
@@ -372,7 +372,7 @@ export default function WirkungsberichtPage() {
             </div>
           </Teil>
 
-          <Teil id="stakeholder" titel="Wer betroffen ist" intro="Zehn Gruppen aus dem Modell der WU Wien, dazu Lehrkräfte und Lehrbetriebe als eigene Gruppen. Priorität 1 messen wir zuerst.">
+          <Teil id="stakeholder" titel="Wer betroffen ist" intro="Zehn Gruppen aus dem Wirkungsmodell, dazu Lehrkräfte und Lehrbetriebe als eigene Gruppen. Priorität 1 messen wir zuerst.">
             <StakeholderFilter gruppen={STAKEHOLDER} />
           </Teil>
 
@@ -521,8 +521,8 @@ export default function WirkungsberichtPage() {
         <Zitat {...STIMMEN[3]} />
 
         {/* 5 Methode */}
-        <Kapitel id="methode" nr={5} titel="Wie wir messen" intro="Das Vorgehen in sieben Schritten, was wir aus Nutzerdaten messen und wie die Begriffe gezählt werden. Eine Befragung ist bewusst nicht vorgesehen.">
-          <Teil id="vorgehen" titel="Wirkungsanalyse in sieben Schritten" intro="Das Vorgehen der WU Wien mit dem Stand für Skills-UP!. Schritte 4 bis 6 sind im Modell optional, für eine Aussage zur Nettowirkung brauchen wir sie.">
+        <Kapitel id="methode" nr={5} titel="Wie wir messen" intro="Das Vorgehen in sieben Schritten, was wir aus Nutzerdaten messen und wie die Begriffe gezählt werden. Quantitative und qualitative Erhebungen sind geplant, mit Schulbesuchen ab April 2027 im zweiten Semester.">
+          <Teil id="vorgehen" titel="Wirkungsanalyse in sieben Schritten" intro="Der Stand je Schritt. Für eine Aussage zur Nettowirkung brauchen wir die Schritte 4 bis 6.">
             <ol className="relative border-l-2 border-primary-100 ml-4 space-y-6">
               {SCHRITTE.map((s) => {
                 const st = STAND_STIL[s.stand]
@@ -600,7 +600,7 @@ export default function WirkungsberichtPage() {
 
         {/* 6 Ausblick */}
         <Kapitel id="ausblick" nr={6} titel="Ausblick" intro="Wohin wir bis Ende 2027 wollen und was wir als Nächstes messen.">
-          <Teil id="ziele" titel="Ziele bis Ende 2027" intro="Die Ziele aus der Strategie des Vereins, verglichen mit dem Stand vor Sommer 2026.">
+          <Teil id="ziele" titel="Output-Ziele bis Ende 2027" intro="Die Ziele aus der Strategie des Vereins zählen, wen und wie viel wir erreichen (Output), verglichen mit dem Stand vor Sommer 2026.">
             <div className="grid gap-6 md:grid-cols-2">
               {ZIELE_2027.map((z) => {
                 const anteil = z.ist !== null && z.soll !== null ? (z.ist / z.soll) * 100 : null
@@ -630,9 +630,25 @@ export default function WirkungsberichtPage() {
             </div>
           </Teil>
 
-          <Teil id="naechste-schritte" titel="Nächste Schritte der Messung" intro="Was wir einführen, damit aus Hinweisen Belege werden, alles aus Nutzerdaten.">
-            <ol className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-              {naechsteSchritte.map((n, i) => (
+          <Teil id="wirkungsziele" titel="Priorisierte Wirkungsziele" intro="Was sich bei Lernenden und Lehrkräften verändern soll. Wissenszuwachs ist die Kernwirkung.">
+            <ul className="grid gap-6 md:grid-cols-3">
+              {WIRKUNGSZIELE.map((z) => (
+                <li key={z.ziel} className={KARTE}>
+                  <div className="flex items-start justify-between gap-3 mb-2">
+                    <h4 className="font-heading font-bold text-lg min-w-0" style={{ color: INK }}>{z.ziel}</h4>
+                    <BelegChip beleg="geplant" />
+                  </div>
+                  {z.kern && <p className="font-body text-xs font-700 uppercase tracking-widest text-primary-medium mb-1">Kernwirkung</p>}
+                  <p className="font-body text-sm text-gray-900">{z.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="font-body text-sm mt-6 max-w-3xl" style={{ color: TEXT2 }}>{WIRKUNGSZIELE_HINWEIS}</p>
+          </Teil>
+
+          <Teil id="naechste-schritte" titel="Nächste Schritte der Messung" intro="Was wir einführen, damit aus Hinweisen Belege werden.">
+            <ol className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {AUSBLICK_MESSUNG.map((n, i) => (
                 <li key={n.titel} className={`${KARTE}`}>
                   <span className="font-heading font-bold text-sm text-primary-medium">{String(i + 1).padStart(2, '0')}</span>
                   <h4 className="font-heading font-bold text-base mt-1 mb-2" style={{ color: INK }}>{n.titel}</h4>
@@ -656,6 +672,7 @@ export default function WirkungsberichtPage() {
 
           <div>
             <h3 className="font-heading font-bold text-lg mb-3" style={{ color: INK }}>Quellen</h3>
+            <p className="font-body text-sm mb-3 max-w-4xl text-gray-900">{QUELLEN_ANLEHNUNG}</p>
             <ul className="font-body text-sm space-y-2 max-w-4xl" style={{ color: TEXT2 }}>
               {QUELLEN.map((q) => <li key={q}>{q}</li>)}
             </ul>

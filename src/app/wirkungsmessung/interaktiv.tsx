@@ -99,9 +99,10 @@ export function KapitelNav({ kapitel }: { kapitel: { id: string; titel: string }
 /* Wirkungskette zum Durchklicken                                       */
 /* ------------------------------------------------------------------ */
 
-export type KettenStufe = { id: string; titel: string; frage: string; ton: 'leistung' | 'wirkung' | 'abzug' | 'netto'; punkte: { text: string; beleg: Beleg }[]; text?: string }
+export type KettenStufe = { id: string; titel: string; frage: string; ton: 'input' | 'leistung' | 'wirkung' | 'abzug' | 'netto'; punkte: { text: string; beleg: Beleg }[]; text?: string }
 
 const TON: Record<KettenStufe['ton'], { bg: string; fg: string; ring: string }> = {
+  input: { bg: '#495057', fg: '#ffffff', ring: '#495057' },
   leistung: { bg: '#2d1b69', fg: '#ffffff', ring: '#2d1b69' },
   wirkung: { bg: '#6b4db0', fg: '#ffffff', ring: '#6b4db0' },
   abzug: { bg: '#B23A3A', fg: '#ffffff', ring: '#B23A3A' },
@@ -149,7 +150,8 @@ export function KetteInteraktiv({ stufen }: { stufen: KettenStufe[] }) {
           })}
         </ol>
         <div className="hidden md:grid grid-cols-6 gap-x-2 mt-3 font-body text-[11px] font-700 uppercase tracking-widest text-center" style={{ color: TEXT2 }}>
-          <span className="col-span-3 border-t-2 border-primary-dark/30 pt-2">Leistung: messen wir heute</span>
+          <span className="col-span-1 border-t-2 border-[#495057]/40 pt-2">Input</span>
+          <span className="col-span-2 border-t-2 border-primary-dark/30 pt-2">Leistung: messen wir heute</span>
           <span className="col-span-3 border-t-2 border-[#1E6B5B]/40 pt-2">Wirkung: was sich verändert</span>
         </div>
       </div>
@@ -367,10 +369,10 @@ export function GruppenKette({ zeilen }: { zeilen: KettenZeile[] }) {
     { titel: 'Aktivitäten', werte: z.aktivitaeten, farbe: '#4a2d8a', grund: '#f3f1f9' },
     { titel: 'Output', werte: z.output, farbe: '#6b4db0', grund: '#f3f1f9' },
     { titel: 'Bruttowirkung', werte: z.brutto, farbe: '#2A8A76', grund: '#E6F4F1' },
-    { titel: 'Deadweight', werte: z.deadweight, farbe: '#B23A3A', grund: '#FDF1F1' },
+    { titel: 'Nicht zurechenbarer Anteil', werte: z.deadweight, farbe: '#B23A3A', grund: '#FDF1F1' },
     { titel: 'Nettowirkung', werte: z.netto, farbe: '#1E6B5B', grund: '#E6F4F1' },
   ]
-  const druck = zeilen.map((zz) => [zz.stakeholder, [['Input', zz.input], ['Aktivitäten', zz.aktivitaeten], ['Output', zz.output], ['Bruttowirkung', zz.brutto], ['Deadweight', zz.deadweight], ['Nettowirkung', zz.netto]]] as const)
+  const druck = zeilen.map((zz) => [zz.stakeholder, [['Input', zz.input], ['Aktivitäten', zz.aktivitaeten], ['Output', zz.output], ['Bruttowirkung', zz.brutto], ['Nicht zurechenbarer Anteil', zz.deadweight], ['Nettowirkung', zz.netto]]] as const)
   return (
     <div>
       <div className="hidden print:block space-y-4">
@@ -408,7 +410,7 @@ export function GruppenKette({ zeilen }: { zeilen: KettenZeile[] }) {
         ))}
       </ol>
       </div>
-      <p className="font-body text-sm text-center mt-6" style={{ color: TEXT2 }}>Output messen wir heute, Bruttowirkung teilweise, Deadweight und Nettowirkung noch nicht.</p>
+      <p className="font-body text-sm text-center mt-6" style={{ color: TEXT2 }}>Output messen wir heute, Bruttowirkung teilweise, den nicht zurechenbaren Anteil und die Nettowirkung noch nicht.</p>
     </div>
   )
 }
@@ -466,7 +468,7 @@ export function WirkungsboxFilter({ ebenen, zeiten, box, farben, hinweis }: {
           ))}
         </div>
       </div>
-      <p className="mt-4 font-body text-sm text-center" style={{ color: TEXT2 }}>{dim === 'ökologisch' ? hinweis : 'Impact (Nettowirkung) ist Outcome (Bruttowirkung) minus Deadweight.'}</p>
+      <p className="mt-4 font-body text-sm text-center" style={{ color: TEXT2 }}>{dim === 'ökologisch' ? hinweis : 'Impact (Nettowirkung) ist Outcome (Bruttowirkung) minus nicht zurechenbarer Anteil.'}</p>
     </div>
   )
 }
