@@ -1,5 +1,5 @@
-// Inhalte der Wirkungsmessung Skills-UP!, angewandt auf die Modelle des Kompetenzzentrums
-// für Nonprofit-Organisationen und Social Entrepreneurship der WU Wien.
+// Inhalte der Wirkungsmessung Skills-UP!, Darstellung in Anlehnung an die Modelle des Kompetenzzentrums
+// für Nonprofit-Organisationen und Social Entrepreneurship der WU Wien (Quellen am Ende, PROJ-2).
 // Spec: CLAUDE-COWORK/CLAUDE-OUTPUTS/digitale-zukunftsbildung/wirkungsmessung-2026-11-04/ (spec.md, runde-2-vorgaben.md)
 // Plattformzahlen: kennzahlen.json, erzeugt mit `kennzahlen_quartal.py --website` (gleiche SQL wie der Quartalsbericht).
 // Vereinsangaben: Stand vor Sommer 2026, bei Widerspruch der höhere Wert (Vorgabe Stefan, 04.11.2026).
@@ -99,9 +99,10 @@ export const VEREIN = {
     { jahr: '2026 bis Juni', n: 240 },
   ],
   lehrlinge: 443,
-  lizenzen: 1387,
-  // Gesamtreichweite (Entscheidung Stefan Bauer 18.11.2026): Workshops plus Lizenzen bis Juni 2026 plus registrierte Lernende auf der Plattform.
-  reichweite: 443 + 1387 + wert(K.reg),
+  // Lizenzen über den Marktplatz Lern-Apps, getrennt nach Status (Entscheidung Stefan Bauer 10.12.2026, PROJ-2).
+  // Keine Gesamtsumme: Lizenzen und registrierte Lernende können dieselben Personen zählen.
+  lizenzen: 1387, // abgeschlossen bis Juni 2026
+  lizenzenNeu: 3300, // neu erteilt im Herbst 2026, Abschluss bis Ende Juni 2027; erteilte Lizenzen, nicht erreichte Lernende
   lehrkraefte: 45,
   lehrkraefteBerufsschule: 24,
   berufsschulen: 4,
@@ -149,7 +150,8 @@ export const KETTE_LEISTUNG: Kettenglied[] = [
     punkte: [
       { text: 'Finanzielle Mittel von Stiftungen, öffentlicher Hand und eigenen Erlösen', beleg: 'verein' },
       { text: `Kernteam 2 Vollzeitäquivalente, Trainingsteam 4 Personen, technisch-didaktische Unterstützung 2 Personen, ${VEREIN.jugendbeirat} Jugendliche im ehrenamtlichen Jugendbeirat`, beleg: 'verein' },
-      { text: 'Zeit der Lehrkräfte und Unterrichtsstunden der Schulen', beleg: 'hypothese' },
+      { text: 'Zeit der Lehrkräfte und bereitgestellte Unterrichtsstunden der Schulen', beleg: 'hypothese' },
+      { text: 'Zeit, Interesse und Mitmachen der Lernenden, oft mit eigenem Gerät', beleg: 'hypothese' },
     ],
   },
   {
@@ -172,7 +174,8 @@ export const KETTE_LEISTUNG: Kettenglied[] = [
       { text: `${fmt(wert(K.reg))} registrierte Lernende auf der Plattform, ${fmt(wert(K.aktiv))} davon aktiv`, beleg: 'gemessen' },
       { text: `${fmt(wert(K.nordstern))} Lernende mit bestandenem Modulquiz`, beleg: 'gemessen' },
       { text: `${VEREIN.lehrlinge} Lehrlinge 2022 bis Juni 2026 direkt in Workshops begleitet`, beleg: 'verein' },
-      { text: `${fmt(VEREIN.lizenzen)} vergebene Lizenzen über den Marktplatz Lern-Apps, ${VEREIN.standorte} Schulstandorte`, beleg: 'verein' },
+      { text: `${fmt(VEREIN.lizenzen)} abgeschlossene Lizenzen über den Marktplatz Lern-Apps bis Juni 2026, ${VEREIN.standorte} Schulstandorte`, beleg: 'verein' },
+      { text: `${fmt(VEREIN.lizenzenNeu)} neu erteilte Lizenzen im Herbst 2026, Abschluss bis Ende Juni 2027 (erteilt, noch keine erreichten Lernenden)`, beleg: 'verein' },
       { text: `${VEREIN.lehrkraefte} eingebundene Lehrkräfte, davon ${VEREIN.lehrkraefteBerufsschule} an ${VEREIN.berufsschulen} Berufsschulen`, beleg: 'verein' },
     ],
   },
@@ -182,8 +185,8 @@ export const KETTE_WIRKUNG = {
   bruttoIntendiert: {
     titel: 'Intendierte Bruttowirkungen',
     punkte: [
-      { text: `Wissen am Modulende: ${fmt(wert(K.erstRichtig), 1)} % richtige Antworten im ersten Quizversuch (ohne Quizfragen am Modulstart, also kein Zuwachs belegt)`, beleg: 'gemessen' as Beleg },
-      { text: `Entscheidungen in Simulationen wie erste Wohnung, Konto, Gehaltsverhandlung: ${fmt(wert('Simulationsmissionen bestanden'), 1)} % der Missionen bestanden (ohne Ausgangswert, also kein Zuwachs belegt)`, beleg: 'gemessen' as Beleg },
+      { text: `Wissen am Modulende: ${fmt(wert(K.erstRichtig), 1)} % richtige Antworten im ersten Quizversuch (ohne Quizfragen am Modulstart)`, beleg: 'gemessen' as Beleg },
+      { text: `Entscheidungen in Simulationen wie erste Wohnung, Konto, Gehaltsverhandlung: ${fmt(wert('Simulationsmissionen bestanden'), 1)} % der Missionen bestanden (ohne Ausgangswert)`, beleg: 'gemessen' as Beleg },
       { text: 'Lernende budgetieren, sparen auf ein Ziel, vergleichen vor dem Kauf (Alltagsverhalten, aus Nutzerdaten nicht messbar)', beleg: 'hypothese' as Beleg },
       { text: 'Lehrkräfte unterrichten Finanzbildung regelmäßig und mit weniger Vorbereitung', beleg: 'hypothese' as Beleg },
     ],
@@ -197,7 +200,7 @@ export const KETTE_WIRKUNG = {
     ],
   },
   deadweight: {
-    titel: 'Deadweight',
+    titel: 'Nicht zurechenbarer Anteil',
     text: 'Was wäre ohne Skills-UP! ohnehin passiert? Lernende, die das Wissen schon vorher hatten oder es aus Elternhaus, Bank oder ab dem Schuljahr 2027/28 aus dem Unterricht bekommen hätten, wenn Finanzbildung im Lehrplan verankert ist. Wird heute nicht gemessen: es fehlen Quizfragen am Modulstart und Vergleichsklassen.',
     beleg: 'geplant' as Beleg,
   },
@@ -256,17 +259,13 @@ export const ZWECK =
   'Wir wollen wissen, ob Skills-UP! Jugendliche im Umgang mit Geld tatsächlich stärkt, und das gegenüber Schulen, Geldgebenden und dem Bildungsministerium belegen. Die Messung dient der Steuerung im Quartal, der Strategie bis Ende 2027 und der Kommunikation der Wirkung.'
 
 export const SCHRITTE: Schritt[] = [
-  { nr: '1', titel: 'Grundlegende Wirkungslogik', stand: 'erledigt', text: 'Wirkungskette von Input bis Impact für Skills-UP! beschrieben (Abschnitt Wirkungskette).' },
-  { nr: '2', titel: 'Stakeholder und Wirkungsbetroffene', stand: 'erledigt', text: 'Zwölf Gruppen benannt, darunter Lehrkräfte und Lehrbetriebe als eigene Gruppen, je mit Priorität.' },
-  { nr: '3', titel: 'Hypothetisches Wirkungsmodell', stand: 'erledigt', text: 'Wirkungen je Gruppe als Hypothesen formuliert und in der Wirkungsbox nach Ebene, Zeit und Dimension geordnet.' },
-  { nr: '4', titel: 'Priorisierung und Wirkungsziele', stand: 'teilweise', optional: true, beleg: 'geplant', text: 'Priorität 1: Lernende und Lehrkräfte. Ziele bis Ende 2027 laut Strategie: mindestens 740 direkt erreichte Lehrlinge, mindestens 42 eingebundene Lehrkräfte und Ausbildungsverantwortliche, Inhalte um 25 % erweitern.' },
-  { nr: '5', titel: 'Datenerhebung und Wirkungsmessung', stand: 'teilweise', optional: true, text: 'Gemessen wird nur aus Nutzerdaten der Plattform, ohne Befragung (Entscheidung vom 4. November 2026). Die Quartalskennzahlen laufen automatisch. Es fehlen Quizfragen am Modulstart und Vergleichsklassen.' },
-  { nr: '5a', titel: 'Untersuchungsdesign', stand: 'offen', optional: true, unter: true, text: 'Vorschlag aus Nutzerdaten: drei Quizfragen am Modulstart, Modulquiz am Ende, dieselben Fragen nach vier Wochen erneut, Vergleichsklassen, die Skills-UP! erst ein Semester später nutzen.' },
-  { nr: '5b', titel: 'Identifikation und tieferes Verständnis', stand: 'teilweise', optional: true, unter: true, beleg: 'verein', text: 'Qualitative Rückmeldungen aus Workshops: 312 Rückmeldungen seit 2022 von Jugendlichen, Lehrlingen, Lehrkräften und Partnerorganisationen.' },
-  { nr: '5c', titel: 'Quantifizierung von Breite und Intensität', stand: 'teilweise', optional: true, unter: true, text: `Kennzahlenbaum mit ${KENNZAHLEN.kpis.length} Plattformkennzahlen je Quartal. Intensität der Wirkung (Vorher-nachher) noch nicht messbar.` },
-  { nr: '5d', titel: 'Aufbereitung und Analyse', stand: 'erledigt', optional: true, unter: true, text: 'Automatischer Quartalsbericht als Excel-Datei, am 1. und 7. Jänner, April, Juli und Oktober.' },
-  { nr: '6', titel: 'Beurteilung und Bewertung', stand: 'offen', optional: true, text: 'Erst mit Deadweight möglich. Danach Kosten je Wirkung und optional Social Return on Investment.' },
-  { nr: '7', titel: 'Verdichtung und Darstellung', stand: 'erledigt', text: 'Dieser Wirkungsbericht, öffentlich seit November 2026, und der Quartalsbericht.' },
+  { nr: '1', titel: 'Wirkungslogik', stand: 'erledigt', text: 'Wirkungskette von Input bis Impact beschrieben.' },
+  { nr: '2', titel: 'Stakeholder', stand: 'erledigt', text: 'Zwölf Gruppen mit Priorität benannt.' },
+  { nr: '3', titel: 'Wirkungsmodell', stand: 'erledigt', text: 'Erwartete Wirkungen je Gruppe in der Wirkungsbox.' },
+  { nr: '4', titel: 'Priorisierung und Ziele', stand: 'teilweise', optional: true, text: 'Lernende und Lehrkräfte zuerst. Ziele im Ausblick.' },
+  { nr: '5', titel: 'Datenerhebung', stand: 'teilweise', optional: true, text: 'Kennzahlen aus Nutzerdaten je Quartal, Erhebungen an Schulen geplant.' },
+  { nr: '6', titel: 'Bewertung', stand: 'offen', optional: true, text: 'Möglich, sobald der nicht zurechenbare Anteil gemessen ist.' },
+  { nr: '7', titel: 'Darstellung', stand: 'erledigt', text: 'Dieser Bericht und der Quartalsbericht.' },
 ]
 
 export const VERWENDUNG = [
@@ -289,7 +288,8 @@ export const MODELL = {
     { text: '15 Module, sechs Themenbereiche', beleg: 'gemessen' as Beleg },
     { text: `${fmt(wert(K.lehrkraefte))} Konten von Lehrkräften`, beleg: 'gemessen' as Beleg },
     { text: `${VEREIN.lehrlinge} direkt begleitete Lehrlinge`, beleg: 'verein' as Beleg },
-    { text: `${fmt(VEREIN.lizenzen)} Lizenzen Marktplatz Lern-Apps`, beleg: 'verein' as Beleg },
+    { text: `${fmt(VEREIN.lizenzen)} Lizenzen abgeschlossen bis Juni 2026`, beleg: 'verein' as Beleg },
+    { text: `${fmt(VEREIN.lizenzenNeu)} Lizenzen neu erteilt im Herbst 2026`, beleg: 'verein' as Beleg },
     { text: `${VEREIN.standorte} Schulstandorte`, beleg: 'verein' as Beleg },
     { text: `${VEREIN.lehrkraefte} eingebundene Lehrkräfte`, beleg: 'verein' as Beleg },
     { text: `${VEREIN.berufsschulen} Berufsschulen, ${VEREIN.workshops} Workshops`, beleg: 'verein' as Beleg },
@@ -323,16 +323,16 @@ export type KettenZeile = {
 export const KETTEN_TABELLE: KettenZeile[] = [
   {
     stakeholder: 'Lernende (Lehrlinge, Jugendliche ab 15)',
-    input: [`Zeit: Median ${fmt(wert(K.median, Q), 1)} Minuten bis zum Modulabschluss (${quartalName(Q)})`, 'Unterrichtsstunden', 'Smartphone oder Schulgerät'],
+    input: [`Zeit: Median ${fmt(wert(K.median, Q), 1)} Minuten bis zum Modulabschluss (${quartalName(Q)})`, 'Interesse am Thema', 'Commitment: mitmachen und dranbleiben', 'Eigenes Smartphone oder Schulgerät'],
     aktivitaeten: ['Module mit Peer-Videos', 'Simulationen wie erste Wohnung, Konto, Gehaltsverhandlung', 'Modulquiz', 'Workshops'],
     output: ['Anzahl aktiver Lernender je Quartal', 'Anzahl abgeschlossener Module', 'Anzahl bestandener Modulquiz', 'Anzahl Workshop-Teilnahmen'],
-    brutto: ['Wissenszuwachs zu Budget, Lohnzettel, Kredit', 'Bestandene Missionen in den Simulationen', 'Mehr Sicherheit bei Geldentscheidungen (ohne Befragung nicht messbar)', 'Unintendiert: Gespräche zu Hause über Geld'],
+    brutto: ['Wissenszuwachs zu Budget, Lohnzettel, Kredit', 'Bestandene Missionen in den Simulationen', 'Mehr Sicherheit bei Geldentscheidungen (noch nicht gemessen, Erhebungen geplant)', 'Unintendiert: Gespräche zu Hause über Geld'],
     deadweight: ['Anteil der Lernenden, die die Fragen schon am Modulstart richtig beantworten', 'Zuwachs in Vergleichsklassen ohne Skills-UP!'],
     netto: ['Auf Skills-UP! zurückführbarer Wissenszuwachs', 'Auf Skills-UP! zurückführbar bessere Entscheidungen in den Simulationen'],
   },
   {
     stakeholder: 'Lehrkräfte',
-    input: ['Zeit zum Anlegen einer Klasse', 'Unterrichtsstunden', 'Fortbildungszeit'],
+    input: ['Zeit zum Anlegen einer Klasse', 'Bereitgestellte Unterrichtsstunden', 'Fortbildungszeit'],
     aktivitaeten: ['Lehrkraft-Dashboard', 'Lernpfade und Fristen', 'Unterrichtsmaterial', 'Fortbildung'],
     output: ['Anzahl registrierter Lehrkräfte', 'Anzahl Fortbildungen'],
     brutto: ['Weniger Vorbereitungszeit', 'Mehr Sicherheit im Thema', 'Finanzbildung fest im Jahresplan'],
@@ -352,7 +352,7 @@ export const KETTEN_TABELLE: KettenZeile[] = [
     stakeholder: 'Bildungssystem und Staat',
     input: ['Öffentliche Mittel und Marktplatz Lern-Apps', 'Prüfung für das Gütesiegel'],
     aktivitaeten: ['Mitarbeit in der Nationalen Finanzbildungsstrategie', 'Angebot im Marktplatz Lern-Apps'],
-    output: ['Anzahl vergebener Lizenzen', 'Anzahl eingebrachter Empfehlungen'],
+    output: ['Anzahl abgeschlossener und neu erteilter Lizenzen', 'Anzahl eingebrachter Empfehlungen'],
     brutto: ['Praxisevidenz für die Strategie', 'Geprüftes Angebot für die Lehrplanverankerung ab 2027/28'],
     deadweight: ['Hoch: Marktplatz und Strategie bestehen auch ohne Skills-UP!'],
     netto: ['Empfehlungen und Unterrichtspraxis, die nachweislich auf Daten von Skills-UP! beruhen'],
@@ -425,7 +425,8 @@ export const OEKOLOGISCH_HINWEIS =
   'Ökologisch: keine eigene Wirkung erwartet. Das Modul Konsumfallen kann nachhaltigen Konsum fördern, das ist nicht Ziel und wird nicht gemessen.'
 
 export const BEGRIFFE = [
-  { begriff: 'Lizenz', text: 'Ein über den Marktplatz Lern-Apps vergebener Zugang für eine Schule. Zählt der Verein.' },
+  { begriff: 'Lizenz', text: 'Ein über den Marktplatz Lern-Apps vergebener Zugang. Abgeschlossen: Lizenzen bis Juni 2026. Neu erteilt: im Herbst 2026 vergebene Lizenzen, Abschluss bis Ende Juni 2027; sie zählen vergebene Zugänge, nicht erreichte Lernende. Zählt der Verein.' },
+  { begriff: 'Nicht zurechenbarer Anteil', text: 'Der Teil einer Veränderung, der auch ohne Skills-UP! eingetreten wäre (Fachbegriff: Deadweight). Er wird von der Bruttowirkung abgezogen.' },
   { begriff: 'Registriert', text: 'Eine Person hat ein Konto mit der Rolle Lernende angelegt. Lehrkräfte und Testkonten zählen nicht mit.' },
   { begriff: 'Aktiv', text: 'Mindestens ein Modulstart, Modulabschluss, Quiz oder eine Simulationsmission im Zeitraum.' },
   { begriff: 'Abgeschlossen', text: 'Modul bestanden. Bis 12. August 2026 auch ohne Quiz möglich, darum in frühen Quartalen eingeschränkt.' },
@@ -439,20 +440,42 @@ export const BEGRIFFE = [
 /* ------------------------------------------------------------------ */
 
 export const KIRKPATRICK = [
-  { ebene: 'Ebene 1: Reaktion', was: 'Zufriedenheit, wahrgenommene Nützlichkeit', methode: 'Auf der Plattform keine: eine Befragung ist bewusst nicht vorgesehen', stand: 'In Workshops über Übungen, Reflexion und Feedback, 312 Rückmeldungen seit 2022', beleg: 'verein' as Beleg },
+  { ebene: 'Ebene 1: Reaktion', was: 'Zufriedenheit, wahrgenommene Nützlichkeit', methode: 'Quantitative und qualitative Erhebungen geplant, mit Schulbesuchen ab April 2027 im zweiten Semester', stand: 'In Workshops über Übungen, Reflexion und Feedback, 312 Rückmeldungen seit 2022', beleg: 'verein' as Beleg },
   { ebene: 'Ebene 2: Lernen', was: 'Wissen und Wissenszuwachs', methode: 'Modulquiz, künftig mit Quizfragen am Modulstart', stand: 'Wissen am Modulende gemessen seit 12. August 2026, Zuwachs noch nicht', beleg: 'gemessen' as Beleg },
   { ebene: 'Ebene 3: Verhalten', was: 'Verhaltensänderung im Alltag', methode: 'Angenähert über Entscheidungen in Simulationen', stand: 'Simulationsergebnisse gemessen, Alltagsverhalten aus Nutzerdaten nicht messbar', beleg: 'gemessen' as Beleg },
   { ebene: 'Ebene 4: Ergebnisse', was: 'Wirkung in der Gesellschaft', methode: 'Nicht aus Nutzerdaten messbar, nur über Forschung mit Hochschulen', stand: 'Nicht gemessen', beleg: 'hypothese' as Beleg },
 ]
 
 export const MESSPLAN = [
-  { wirkung: 'Finanzwissen steigt', indikator: 'Differenz zwischen Quizfragen am Modulstart und Modulquiz', methode: 'Drei Quizfragen am Modulstart, Modulquiz am Ende', zeitpunkt: 'jedes Modul', quelle: 'Plattform', beleg: 'geplant' as Beleg },
+  { wirkung: 'Finanzwissen steigt', indikator: 'Differenz zwischen Fragen vor und nach dem Modul', methode: 'Zwei parallele Fragensets zum selben Inhalt, etwa fünf Einstiegsfragen', zeitpunkt: 'jedes Modul', quelle: 'Plattform', beleg: 'geplant' as Beleg },
   { wirkung: 'Wissen bleibt', indikator: 'Richtige Antworten bei denselben Fragen vier Wochen später', methode: 'Wiederholungsfragen im nächsten Modul', zeitpunkt: 'nach vier Wochen', quelle: 'Plattform', beleg: 'geplant' as Beleg },
   { wirkung: 'Entscheidungen in Simulationen gelingen', indikator: 'Anteil bestandener Simulationsmissionen (Zuwachs erst mit Vergleich der Versuche)', methode: 'Simulationsdaten im Quartalsbericht', zeitpunkt: 'je Quartal', quelle: 'Plattform', beleg: 'gemessen' as Beleg },
   { wirkung: 'Lernende bleiben dran', indikator: 'Aktive Lernende, Lernende mit bestandenem Modulquiz', methode: 'Quartalsbericht', zeitpunkt: 'je Quartal', quelle: 'Plattform', beleg: 'gemessen' as Beleg },
-  { wirkung: 'Deadweight', indikator: 'Zuwachs in Vergleichsklassen ohne Skills-UP!', methode: 'Wartekontrollgruppe mit denselben Quizfragen: Klassen starten ein Semester später', zeitpunkt: 'je Schuljahr', quelle: 'Plattform und Partnerschulen', beleg: 'geplant' as Beleg },
+  { wirkung: 'Nicht zurechenbarer Anteil', indikator: 'Zuwachs in Vergleichsklassen ohne Skills-UP!', methode: 'Vergleichsklassen bzw. Kontrollgruppe mit denselben Fragen', zeitpunkt: 'je Schuljahr', quelle: 'Plattform und Partnerschulen', beleg: 'geplant' as Beleg },
   { wirkung: 'Lehrkräfte bleiben dabei', indikator: 'Anteil der Lehrkräfte mit aktiver Klasse im Folgejahr', methode: 'Plattformdaten', zeitpunkt: 'je Schuljahr, erstmals im Herbst 2027', quelle: 'Plattform', beleg: 'geplant' as Beleg },
 ]
+
+// Priorisierte Wirkungsziele (PROJ-2): ohne Zahlenziele, Wissenszuwachs als Kernwirkung.
+export const WIRKUNGSZIELE = [
+  { ziel: 'Wissenszuwachs', kern: true, text: 'Lernende wissen nach dem Modul mehr über Budget, Lohnzettel, Kredit und Vorsorge als davor.' },
+  { ziel: 'Sicherere Geldentscheidungen', kern: false, text: 'Lernende entscheiden in Simulationen und im Alltag überlegter.' },
+  { ziel: 'Finanzbildung im Unterricht', kern: false, text: 'Lehrkräfte setzen Skills-UP! jedes Schuljahr wieder ein.' },
+]
+
+export const WIRKUNGSZIELE_HINWEIS =
+  'Die Indikatoren orientieren sich an etablierten Instrumenten wie OECD Financial Literacy. Wir passen deren Items an den eigenen Kontext an, statt einen eigenen Fragebogen von null zu entwickeln. Weitere Wirkungsebenen erschließen wir über Sekundärdaten vergleichbarer Programme.'
+
+// Ausblick der Messung (PROJ-2, AK-9): knapp, ohne Zeitversprechen zur OeNB.
+export const AUSBLICK_MESSUNG = [
+  { titel: 'Wissenszuwachs messen', text: 'Zwei parallele Fragensets zum selben Inhalt vor und nach dem Modul, damit die Vorfrage nicht schon übt. Etwa fünf Einstiegsfragen statt drei, damit Raten weniger ins Gewicht fällt.' },
+  { titel: 'Vergleichsklassen', text: 'Vergleichsklassen bzw. eine Kontrollgruppe planen wir vor der regulären Aufnahme in den Unterricht. Das braucht Vorlauf für die Gewinnung von Klassen und den Datenschutz.' },
+  { titel: 'Erhebungen an Schulen', text: 'Quantitative und qualitative Erhebungen mit Schulbesuchen ab April 2027 im zweiten Semester.' },
+  { titel: 'Neue Schulstufen', text: 'Ausweitung auf die 4. Klasse Mittelschule und Gymnasium.' },
+  { titel: 'Anschluss an die OeNB', text: 'Die OeNB arbeitet im Rahmen der Nationalen Finanzbildungsstrategie an einer Wirkungsmessung. Daran wollen wir uns anschließen.' },
+  { titel: 'Saubere Nenner', text: 'Test- und Workshopkonten markieren, Schule als Auswahl statt Freitext.' },
+]
+
+export const QUELLEN_ANLEHNUNG = 'Wirkungskette, Stakeholder, Wirkungsmodell, Wirkungsbox und Vorgehen in Anlehnung an Grünhaus & Rauscher (2020, 2021).'
 
 export const GESCHICHTE = {
   titel: 'Wie aus Wissen Handlung wird',
