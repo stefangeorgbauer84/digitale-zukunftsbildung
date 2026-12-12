@@ -7,6 +7,7 @@ import {
   MODELL, KETTEN_TABELLE, DIMENSION_FARBE, EBENEN, ZEITEN, WIRKUNGSBOX, OEKOLOGISCH_HINWEIS,
   KIRKPATRICK, MESSPLAN, GESCHICHTE, STIMMEN, QUELLEN, KENNZAHLEN, QUARTALE, GESAMT, Q_NAME, KPI_NAMEN,
   BEGRIFFE, VEREIN, ZIELE_2027, AUSGANGSLAGE, WIRKUNGSZIELE, WIRKUNGSZIELE_HINWEIS, AUSBLICK_MESSUNG, QUELLEN_ANLEHNUNG,
+  STIMMEN_LERNENDE, LEHRKRAEFTE_HINWEIS,
   fmt, wert, quartalName,
   type Beleg, type KpiStatus, type KpiZelle,
 } from './daten'
@@ -392,6 +393,7 @@ export default function WirkungsberichtPage() {
                       </li>
                     ))}
                   </ul>
+                  {b.titel === 'Output' && <p className="font-body text-xs mt-3" style={{ color: TEXT2 }}>{LEHRKRAEFTE_HINWEIS}</p>}
                 </div>
               ))}
             </div>
@@ -594,6 +596,37 @@ export default function WirkungsberichtPage() {
               ))}
             </dl>
           </Teil>
+
+          <Teil id="stimmen" titel="Stimmen" intro="Was Lernende und das Team über Skills-UP! sagen. Zuerst die Lernenden, dann das Team.">
+            <div className="space-y-10">
+              <div>
+                <h4 className="font-heading font-bold text-lg mb-4" style={{ color: INK }}>Stimmen der Lernenden</h4>
+                <ul className="grid gap-6 md:grid-cols-2">
+                  {STIMMEN_LERNENDE.map((s) => (
+                    <li key={s.text} className={KARTE}>
+                      <figure>
+                        <blockquote className="font-heading text-lg leading-snug" style={{ color: INK }}>„{s.text}“</blockquote>
+                        <figcaption className="mt-3 font-body text-sm flex flex-wrap items-center gap-2" style={{ color: TEXT2 }}>{s.rolle} <BelegChip beleg={s.beleg} /></figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-heading font-bold text-lg mb-4" style={{ color: INK }}>Stimmen aus dem Team</h4>
+                <ul className="grid gap-6 md:grid-cols-2">
+                  {STIMMEN.map((s) => (
+                    <li key={s.text} className={KARTE}>
+                      <figure>
+                        <blockquote className="font-body text-sm text-gray-900">„{s.text}“</blockquote>
+                        <figcaption className="mt-3 font-body text-xs" style={{ color: TEXT2 }}><strong style={{ color: INK }}>{s.person}</strong>, {s.rolle}</figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Teil>
         </Kapitel>
 
         <Zitat {...STIMMEN[1]} dunkel />
@@ -618,6 +651,11 @@ export default function WirkungsberichtPage() {
                         </p>
                         <Balken anteil={anteil} label={`${fmt(z.ist)} von ${fmt(z.soll)}`} />
                       </>
+                    ) : z.ist !== null && 'sollText' in z ? (
+                      <p className="font-body text-sm text-gray-900 tabular-nums">
+                        <strong className="font-heading text-4xl text-primary-dark">{fmt(z.ist)}</strong> bisher
+                        <span className="block mt-2 font-700" style={{ color: INK }}>Soll: {z.sollText}</span>
+                      </p>
                     ) : (
                       <p className="font-body text-sm text-gray-900">
                         {z.soll !== null && <><strong className="font-heading text-4xl text-primary-dark">{fmt(z.soll)} {z.einheit}</strong>{' '}</>}
@@ -640,6 +678,7 @@ export default function WirkungsberichtPage() {
                   </div>
                   {z.kern && <p className="font-body text-xs font-700 uppercase tracking-widest text-primary-medium mb-1">Kernwirkung</p>}
                   <p className="font-body text-sm text-gray-900">{z.text}</p>
+                  <p className="font-body text-xs mt-2" style={{ color: TEXT2 }}>Indikator: {z.indikator}</p>
                 </li>
               ))}
             </ul>
