@@ -114,7 +114,8 @@ export const VEREIN = {
 
 export const ZIELE_2027 = [
   { ziel: 'Direkt erreichte Lehrlinge', ist: VEREIN.lehrlinge, soll: 740, beleg: 'verein' as Beleg },
-  { ziel: 'Eingebundene Lehrkräfte und Ausbildungsverantwortliche', ist: VEREIN.lehrkraefte, soll: 42, beleg: 'verein' as Beleg },
+  // Lehrkräfte: noch keine Sollzahl festgelegt (Entscheidung Stefan Bauer 11.12.2026, PROJ-3 AK-1).
+  { ziel: 'Eingebundene Lehrkräfte und Ausbildungsverantwortliche', ist: VEREIN.lehrkraefte, soll: null, sollText: 'Ziel bis Ende 2027', beleg: 'verein' as Beleg },
   { ziel: 'Lernende mit bestandenem Modulquiz auf der Plattform', ist: null as number | null, soll: null as number | null, beleg: 'geplant' as Beleg, hinweis: 'Noch kein Ziel festgelegt. Vorschlag: aus dem Nordstern ableiten, sobald zwei volle Quartale vorliegen.' },
   { ziel: 'Inhalte erweitern', ist: null as number | null, soll: 25, einheit: '%', beleg: 'geplant' as Beleg, hinweis: 'Ausgangsbasis: 15 Module. Ziel entspricht etwa vier weiteren Modulen.' },
 ]
@@ -150,8 +151,8 @@ export const KETTE_LEISTUNG: Kettenglied[] = [
     punkte: [
       { text: 'Finanzielle Mittel von Stiftungen, öffentlicher Hand und eigenen Erlösen', beleg: 'verein' },
       { text: `Kernteam 2 Vollzeitäquivalente, Trainingsteam 4 Personen, technisch-didaktische Unterstützung 2 Personen, ${VEREIN.jugendbeirat} Jugendliche im ehrenamtlichen Jugendbeirat`, beleg: 'verein' },
-      { text: 'Zeit der Lehrkräfte und bereitgestellte Unterrichtsstunden der Schulen', beleg: 'hypothese' },
-      { text: 'Zeit, Interesse und Mitmachen der Lernenden, oft mit eigenem Gerät', beleg: 'hypothese' },
+      { text: 'Zeit der Lehrkräfte und bereitgestellte Unterrichtsstunden der Schulen', beleg: 'verein' },
+      { text: 'Zeit, Interesse und Mitmachen der Lernenden, oft mit eigenem Gerät', beleg: 'verein' },
     ],
   },
   {
@@ -237,7 +238,7 @@ export const STAKEHOLDER: Stakeholder[] = [
   { kategorie: 'Zulieferung', akteure: 'Hosting, Videoplattform, Video- und Grafikproduktion', wirkung: 'Aufträge aus dem Bildungsbereich', prioritaet: 3 },
   { kategorie: 'Kooperationspartner', akteure: 'Berufsschulen, Hochschule Burgenland, FH CAMPUS 02, PH Burgenland, Schuldnerberatung Burgenland, AK Wien, 180 Degrees Consulting', wirkung: 'Zugang zu Schulen, Forschung und Fachwissen, Anschluss an Lehrkräftebildung', prioritaet: 2 },
   { kategorie: 'Sozialversicherung', akteure: 'Österreichische Gesundheitskasse, Pensionsversicherung, Arbeitslosenversicherung über das AMS', wirkung: 'Langfristig weniger Folgekosten von Überschuldung junger Menschen', prioritaet: 3 },
-  { kategorie: 'Allgemeine Bevölkerung', akteure: 'Jugendliche und junge Erwachsene in Österreich, die Skills-UP! nicht selbst nutzen', wirkung: 'Höhere finanzielle Allgemeinbildung im OECD-Vergleich', prioritaet: 3 },
+  { kategorie: 'Allgemeine Bevölkerung', akteure: 'Jugendliche und junge Erwachsene in Österreich, die Skills-UP! nicht selbst nutzen', wirkung: 'Beitrag zu höherer finanzieller Allgemeinbildung', prioritaet: 3 },
 ]
 
 /* ------------------------------------------------------------------ */
@@ -301,8 +302,8 @@ export const MODELL = {
     { gruppe: 'Eltern und Familien', punkte: ['Sprechen öfter über Geld', 'Erleben weniger Konflikte um Geld'] },
     { gruppe: 'Bildungssystem und Staat', punkte: ['Bekommen Praxisdaten für die Nationale Finanzbildungsstrategie', 'Haben ein geprüftes Angebot im Marktplatz Lern-Apps'] },
     { gruppe: 'Hochschulen und Forschung', punkte: ['Gewinnen Daten zur Wirkung von Peer-Learning', 'Bringen den Ansatz in die Ausbildung künftiger Lehrkräfte'] },
-    { gruppe: 'Geldgebende', punkte: ['Sehen belegten Gegenwert je eingesetztem Euro', 'Können Skalierung gezielt fördern'] },
-    { gruppe: 'Gesellschaft', punkte: ['Weniger Überschuldung junger Menschen', 'Höhere finanzielle Allgemeinbildung'] },
+    { gruppe: 'Geldgebende', punkte: ['Sehen nachvollziehbar, was ihre Mittel bewirken', 'Können Skalierung gezielt fördern'] },
+    { gruppe: 'Gesellschaft', punkte: ['Beitrag zu weniger Überschuldung junger Menschen', 'Beitrag zu höherer finanzieller Allgemeinbildung'] },
   ],
 }
 
@@ -326,7 +327,7 @@ export const KETTEN_TABELLE: KettenZeile[] = [
     input: [`Zeit: Median ${fmt(wert(K.median, Q), 1)} Minuten bis zum Modulabschluss (${quartalName(Q)})`, 'Interesse am Thema', 'Commitment: mitmachen und dranbleiben', 'Eigenes Smartphone oder Schulgerät'],
     aktivitaeten: ['Module mit Peer-Videos', 'Simulationen wie erste Wohnung, Konto, Gehaltsverhandlung', 'Modulquiz', 'Workshops'],
     output: ['Anzahl aktiver Lernender je Quartal', 'Anzahl abgeschlossener Module', 'Anzahl bestandener Modulquiz', 'Anzahl Workshop-Teilnahmen'],
-    brutto: ['Wissenszuwachs zu Budget, Lohnzettel, Kredit', 'Bestandene Missionen in den Simulationen', 'Mehr Sicherheit bei Geldentscheidungen (noch nicht gemessen, Erhebungen geplant)', 'Unintendiert: Gespräche zu Hause über Geld'],
+    brutto: ['Wissen am Modulende zu Budget, Lohnzettel, Kredit (Zuwachs erst mit Fragen am Modulstart belegbar)', 'Bestandene Missionen in den Simulationen', 'Mehr Sicherheit bei Geldentscheidungen (noch nicht gemessen, Erhebungen geplant)', 'Unintendiert: Gespräche zu Hause über Geld'],
     deadweight: ['Anteil der Lernenden, die die Fragen schon am Modulstart richtig beantworten', 'Zuwachs in Vergleichsklassen ohne Skills-UP!'],
     netto: ['Auf Skills-UP! zurückführbarer Wissenszuwachs', 'Auf Skills-UP! zurückführbar bessere Entscheidungen in den Simulationen'],
   },
@@ -337,7 +338,7 @@ export const KETTEN_TABELLE: KettenZeile[] = [
     output: ['Anzahl registrierter Lehrkräfte', 'Anzahl Fortbildungen'],
     brutto: ['Weniger Vorbereitungszeit', 'Mehr Sicherheit im Thema', 'Finanzbildung fest im Jahresplan'],
     deadweight: ['Lehrkräfte, die Finanzbildung ohnehin unterrichten würden, ab 2027/28 auch wegen der Lehrplanverankerung'],
-    netto: ['Zusätzliche Unterrichtsstunden Finanzbildung durch Skills-UP!'],
+    netto: ['Auf Skills-UP! zurückführbar mehr Sicherheit im Thema und regelmäßiger Einsatz von Finanzbildung'],
   },
   {
     stakeholder: 'Schulen und Lehrbetriebe',
@@ -390,7 +391,7 @@ export const WIRKUNGSBOX: BoxZelle[][] = [
       { text: 'Weniger Geldstress', dim: 'psychisch' },
     ],
     [
-      { text: 'Keine Überschuldung, Vorsorge begonnen', dim: 'ökonomisch' },
+      { text: 'Vorsorge begonnen, Überschuldung vermieden', dim: 'ökonomisch' },
       { text: 'Finanzielle Selbstwirksamkeit', dim: 'psychisch' },
     ],
   ],
@@ -405,7 +406,6 @@ export const WIRKUNGSBOX: BoxZelle[][] = [
     ],
     [
       { text: 'Schulen erfüllen den Lehrplan 2027/28 mit geprüftem Angebot', dim: 'sozial' },
-      { text: 'Verein trägt sich ohne Förderung', dim: 'ökonomisch' },
     ],
   ],
   [
@@ -415,8 +415,8 @@ export const WIRKUNGSBOX: BoxZelle[][] = [
       { text: 'Geld ist unter Jugendlichen kein Tabu', dim: 'kulturell' },
     ],
     [
-      { text: 'Höhere Financial Literacy im OECD-Vergleich', dim: 'sozial' },
-      { text: 'Weniger Privatkonkurse junger Menschen', dim: 'ökonomisch' },
+      { text: 'Beitrag zu höherer Financial Literacy in Österreich', dim: 'sozial' },
+      { text: 'Beitrag zu weniger Privatkonkursen junger Menschen', dim: 'ökonomisch' },
     ],
   ],
 ]
@@ -427,6 +427,7 @@ export const OEKOLOGISCH_HINWEIS =
 export const BEGRIFFE = [
   { begriff: 'Lizenz', text: 'Ein über den Marktplatz Lern-Apps vergebener Zugang. Abgeschlossen: Lizenzen bis Juni 2026. Neu erteilt: im Herbst 2026 vergebene Lizenzen, Abschluss bis Ende Juni 2027; sie zählen vergebene Zugänge, nicht erreichte Lernende. Zählt der Verein.' },
   { begriff: 'Nicht zurechenbarer Anteil', text: 'Der Teil einer Veränderung, der auch ohne Skills-UP! eingetreten wäre (Fachbegriff: Deadweight). Er wird von der Bruttowirkung abgezogen.' },
+  { begriff: 'Lehrkraft-Konto', text: 'Ein Konto mit der Rolle Lehrkraft auf der Plattform. Es zählen auch Test- und Workshopkonten mit, darum weicht die Zahl der Konten von den eingebundenen Lehrkräften ab, die der Verein zählt.' },
   { begriff: 'Registriert', text: 'Eine Person hat ein Konto mit der Rolle Lernende angelegt. Lehrkräfte und Testkonten zählen nicht mit.' },
   { begriff: 'Aktiv', text: 'Mindestens ein Modulstart, Modulabschluss, Quiz oder eine Simulationsmission im Zeitraum.' },
   { begriff: 'Abgeschlossen', text: 'Modul bestanden. Bis 12. August 2026 auch ohne Quiz möglich, darum in frühen Quartalen eingeschränkt.' },
@@ -440,7 +441,7 @@ export const BEGRIFFE = [
 /* ------------------------------------------------------------------ */
 
 export const KIRKPATRICK = [
-  { ebene: 'Ebene 1: Reaktion', was: 'Zufriedenheit, wahrgenommene Nützlichkeit', methode: 'Quantitative und qualitative Erhebungen geplant, mit Schulbesuchen ab April 2027 im zweiten Semester', stand: 'In Workshops über Übungen, Reflexion und Feedback, 312 Rückmeldungen seit 2022', beleg: 'verein' as Beleg },
+  { ebene: 'Ebene 1: Reaktion', was: 'Zufriedenheit, wahrgenommene Nützlichkeit', methode: 'Quantitative und qualitative Erhebungen geplant, mit Schulbesuchen ab April 2027 im zweiten Semester', stand: `In Workshops über Übungen, Reflexion und Feedback, ${fmt(VEREIN.rueckmeldungen)} Rückmeldungen seit 2022`, beleg: 'verein' as Beleg },
   { ebene: 'Ebene 2: Lernen', was: 'Wissen und Wissenszuwachs', methode: 'Modulquiz, künftig mit Quizfragen am Modulstart', stand: 'Wissen am Modulende gemessen seit 12. August 2026, Zuwachs noch nicht', beleg: 'gemessen' as Beleg },
   { ebene: 'Ebene 3: Verhalten', was: 'Verhaltensänderung im Alltag', methode: 'Angenähert über Entscheidungen in Simulationen', stand: 'Simulationsergebnisse gemessen, Alltagsverhalten aus Nutzerdaten nicht messbar', beleg: 'gemessen' as Beleg },
   { ebene: 'Ebene 4: Ergebnisse', was: 'Wirkung in der Gesellschaft', methode: 'Nicht aus Nutzerdaten messbar, nur über Forschung mit Hochschulen', stand: 'Nicht gemessen', beleg: 'hypothese' as Beleg },
@@ -448,7 +449,7 @@ export const KIRKPATRICK = [
 
 export const MESSPLAN = [
   { wirkung: 'Finanzwissen steigt', indikator: 'Differenz zwischen Fragen vor und nach dem Modul', methode: 'Zwei parallele Fragensets zum selben Inhalt, etwa fünf Einstiegsfragen', zeitpunkt: 'jedes Modul', quelle: 'Plattform', beleg: 'geplant' as Beleg },
-  { wirkung: 'Wissen bleibt', indikator: 'Richtige Antworten bei denselben Fragen vier Wochen später', methode: 'Wiederholungsfragen im nächsten Modul', zeitpunkt: 'nach vier Wochen', quelle: 'Plattform', beleg: 'geplant' as Beleg },
+  { wirkung: 'Wissen bleibt', indikator: 'Richtige Antworten bei parallelen Fragen zum selben Inhalt vier Wochen später', methode: 'Wiederholungsfragen im nächsten Modul', zeitpunkt: 'nach vier Wochen', quelle: 'Plattform', beleg: 'geplant' as Beleg },
   { wirkung: 'Entscheidungen in Simulationen gelingen', indikator: 'Anteil bestandener Simulationsmissionen (Zuwachs erst mit Vergleich der Versuche)', methode: 'Simulationsdaten im Quartalsbericht', zeitpunkt: 'je Quartal', quelle: 'Plattform', beleg: 'gemessen' as Beleg },
   { wirkung: 'Lernende bleiben dran', indikator: 'Aktive Lernende, Lernende mit bestandenem Modulquiz', methode: 'Quartalsbericht', zeitpunkt: 'je Quartal', quelle: 'Plattform', beleg: 'gemessen' as Beleg },
   { wirkung: 'Nicht zurechenbarer Anteil', indikator: 'Zuwachs in Vergleichsklassen ohne Skills-UP!', methode: 'Vergleichsklassen bzw. Kontrollgruppe mit denselben Fragen', zeitpunkt: 'je Schuljahr', quelle: 'Plattform und Partnerschulen', beleg: 'geplant' as Beleg },
@@ -457,22 +458,21 @@ export const MESSPLAN = [
 
 // Priorisierte Wirkungsziele (PROJ-2): ohne Zahlenziele, Wissenszuwachs als Kernwirkung.
 export const WIRKUNGSZIELE = [
-  { ziel: 'Wissenszuwachs', kern: true, text: 'Lernende wissen nach dem Modul mehr über Budget, Lohnzettel, Kredit und Vorsorge als davor.' },
-  { ziel: 'Sicherere Geldentscheidungen', kern: false, text: 'Lernende entscheiden in Simulationen und im Alltag überlegter.' },
-  { ziel: 'Finanzbildung im Unterricht', kern: false, text: 'Lehrkräfte setzen Skills-UP! jedes Schuljahr wieder ein.' },
+  { ziel: 'Wissenszuwachs', kern: true, text: 'Lernende wissen nach dem Modul mehr über Budget, Lohnzettel, Kredit und Vorsorge als davor.', indikator: 'Gemessen an der Differenz paralleler Fragen vor und nach dem Modul' },
+  { ziel: 'Sicherere Geldentscheidungen', kern: false, text: 'Lernende entscheiden in Simulationen und im Alltag überlegter.', indikator: 'Gemessen am Anteil bestandener Simulationsmissionen' },
+  { ziel: 'Finanzbildung im Unterricht', kern: false, text: 'Lehrkräfte setzen Skills-UP! jedes Schuljahr wieder ein.', indikator: 'Gemessen an den Lehrkräften mit aktiver Klasse im Folgejahr' },
 ]
 
 export const WIRKUNGSZIELE_HINWEIS =
   'Die Indikatoren orientieren sich an etablierten Instrumenten wie OECD Financial Literacy. Wir passen deren Items an den eigenen Kontext an, statt einen eigenen Fragebogen von null zu entwickeln. Weitere Wirkungsebenen erschließen wir über Sekundärdaten vergleichbarer Programme.'
 
-// Ausblick der Messung (PROJ-2, AK-9): knapp, ohne Zeitversprechen zur OeNB.
+// Ausblick der Messung (PROJ-2, AK-9): knapp, ohne Zeitversprechen zur OeNB. Interna wie Kontenbereinigung nicht öffentlich (PROJ-3, AK-10).
 export const AUSBLICK_MESSUNG = [
   { titel: 'Wissenszuwachs messen', text: 'Zwei parallele Fragensets zum selben Inhalt vor und nach dem Modul, damit die Vorfrage nicht schon übt. Etwa fünf Einstiegsfragen statt drei, damit Raten weniger ins Gewicht fällt.' },
   { titel: 'Vergleichsklassen', text: 'Vergleichsklassen bzw. eine Kontrollgruppe planen wir vor der regulären Aufnahme in den Unterricht. Das braucht Vorlauf für die Gewinnung von Klassen und den Datenschutz.' },
   { titel: 'Erhebungen an Schulen', text: 'Quantitative und qualitative Erhebungen mit Schulbesuchen ab April 2027 im zweiten Semester.' },
   { titel: 'Neue Schulstufen', text: 'Ausweitung auf die 4. Klasse Mittelschule und Gymnasium.' },
   { titel: 'Anschluss an die OeNB', text: 'Die OeNB arbeitet im Rahmen der Nationalen Finanzbildungsstrategie an einer Wirkungsmessung. Daran wollen wir uns anschließen.' },
-  { titel: 'Saubere Nenner', text: 'Test- und Workshopkonten markieren, Schule als Auswahl statt Freitext.' },
 ]
 
 export const QUELLEN_ANLEHNUNG = 'Wirkungskette, Stakeholder, Wirkungsmodell, Wirkungsbox und Vorgehen in Anlehnung an Grünhaus & Rauscher (2020, 2021).'
@@ -483,6 +483,15 @@ export const GESCHICHTE = {
   zitat: 'Durch Skills-UP! habe ich gelernt, mir mein Geld besser einzuteilen und wirklich auf meinen Führerschein hinzusparen.',
   beleg: 'verein' as Beleg,
 }
+
+// Stimmen der Lernenden (PROJ-3, AK-7): nur belegte Zitate, ohne Nachnamen. Erste Stimme im Stimmenbereich.
+export const STIMMEN_LERNENDE = [
+  { text: GESCHICHTE.zitat, rolle: 'Lehrling bei TGW Logistics', beleg: GESCHICHTE.beleg },
+]
+
+// Hinweis, wo Vereinszahl und Plattformkonten der Lehrkräfte nebeneinander stehen (PROJ-3, AK-8).
+export const LEHRKRAEFTE_HINWEIS =
+  'Konten von Lehrkräften und eingebundene Lehrkräfte weichen voneinander ab: Die Konten auf der Plattform enthalten auch Test- und Workshopkonten, die eingebundenen Lehrkräfte zählt der Verein.'
 
 // Episodische Evidenz: Zitate von Stefan Bauer und Marina Winkler, wortgleich aus der Startseite,
 // den Schulseiten und dem Hearing vom 25.06.2026 (Gedankenstriche durch Satzzeichen ersetzt).
