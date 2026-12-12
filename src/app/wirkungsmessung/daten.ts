@@ -458,9 +458,9 @@ export const MESSPLAN = [
 
 // Priorisierte Wirkungsziele (PROJ-2): ohne Zahlenziele, Wissenszuwachs als Kernwirkung.
 export const WIRKUNGSZIELE = [
-  { ziel: 'Wissenszuwachs', kern: true, text: 'Lernende wissen nach dem Modul mehr über Budget, Lohnzettel, Kredit und Vorsorge als davor.', indikator: 'gemessen an der Differenz paralleler Fragen vor und nach dem Modul' },
-  { ziel: 'Sicherere Geldentscheidungen', kern: false, text: 'Lernende entscheiden in Simulationen und im Alltag überlegter.', indikator: 'gemessen am Anteil bestandener Simulationsmissionen' },
-  { ziel: 'Finanzbildung im Unterricht', kern: false, text: 'Lehrkräfte setzen Skills-UP! jedes Schuljahr wieder ein.', indikator: 'gemessen an den Lehrkräften mit aktiver Klasse im Folgejahr' },
+  { ziel: 'Wissenszuwachs', kern: true, text: 'Lernende wissen nach dem Modul mehr über Budget, Lohnzettel, Kredit und Vorsorge als davor.', indikator: 'Gemessen an der Differenz paralleler Fragen vor und nach dem Modul' },
+  { ziel: 'Sicherere Geldentscheidungen', kern: false, text: 'Lernende entscheiden in Simulationen und im Alltag überlegter.', indikator: 'Gemessen am Anteil bestandener Simulationsmissionen' },
+  { ziel: 'Finanzbildung im Unterricht', kern: false, text: 'Lehrkräfte setzen Skills-UP! jedes Schuljahr wieder ein.', indikator: 'Gemessen an den Lehrkräften mit aktiver Klasse im Folgejahr' },
 ]
 
 export const WIRKUNGSZIELE_HINWEIS =

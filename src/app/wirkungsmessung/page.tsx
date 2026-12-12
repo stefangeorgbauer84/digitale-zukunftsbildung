@@ -678,7 +678,7 @@ export default function WirkungsberichtPage() {
                   </div>
                   {z.kern && <p className="font-body text-xs font-700 uppercase tracking-widest text-primary-medium mb-1">Kernwirkung</p>}
                   <p className="font-body text-sm text-gray-900">{z.text}</p>
-                  <p className="font-body text-xs mt-2" style={{ color: TEXT2 }}>Indikator: {z.indikator}</p>
+                  <p className="font-body text-xs mt-2" style={{ color: TEXT2 }}>{z.indikator}</p>
                 </li>
               ))}
             </ul>
