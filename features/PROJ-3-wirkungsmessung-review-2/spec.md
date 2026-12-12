@@ -12,7 +12,7 @@ Baut auf PROJ-2 (PR #8) auf und setzt dessen Linie fort: keine Überbehauptungen
 
 ## Akzeptanzkriterien
 
-- [ ] AK-1 Ziele 2027: Bei „Eingebundene Lehrkräfte“ steht kein Zahlenwert als Soll mehr (die 42 entfällt). Angezeigt werden nur der aktuelle Stand und der Hinweis „Zielwert wird bis Ende 2027 festgelegt“ bzw. „Ziel bis Ende 2027“. Kein Ziel darf als Soll unter dem aktuellen Ist stehen.
+- [ ] AK-1 Ziele 2027: Bei „Eingebundene Lehrkräfte“ steht kein Zahlenwert als Soll mehr (die 42 entfällt). Angezeigt werden der aktuelle Stand und im Soll-Feld der Text „Ziel bis Ende 2027“. Kein Ziel darf als Soll unter dem aktuellen Ist stehen.
 - [ ] AK-2 Input ist keine Hypothese: Die Input-Punkte „Zeit der Lehrkräfte und bereitgestellte Unterrichtsstunden“ und „Zeit, Interesse und Mitmachen der Lernenden“ in `KETTE_LEISTUNG` tragen nicht mehr den Beleg `hypothese`, sondern `verein`.
 - [ ] AK-3 Wissen statt Zuwachs: In `KETTEN_TABELLE` (Lernende, brutto) heißt der Punkt „Wissen am Modulende zu Budget, Lohnzettel, Kredit (Zuwachs erst mit Fragen am Modulstart belegbar)“.
 - [ ] AK-4 Netto ist Wirkung, nicht Output: In `KETTEN_TABELLE` (Lehrkräfte, netto) wird „Zusätzliche Unterrichtsstunden Finanzbildung durch Skills-UP!“ ersetzt durch „Auf Skills-UP! zurückführbar mehr Sicherheit im Thema und regelmäßiger Einsatz von Finanzbildung“.
