@@ -31,11 +31,13 @@ if (vorhanden.length !== SCHULTYPEN.length) f(`${vorhanden.length} Schultypen st
 const punktIds = new Set()
 const stufenIds = new Set()
 const zaehlung = {}
+const mehrwertTexte = []
 for (const t of daten.schultypen) {
   const z = (zaehlung[t.schultyp_id] = { voll: 0, gut: 0, teil: 0, keine: 0 })
   if (!t.name || !t.beschreibung) f(`${t.schultyp_id}: Name oder Beschreibung leer`)
   if (!t.lehrplaene.length) f(`${t.schultyp_id}: kein Lehrplan`)
-  for (const l of t.lehrplaene) if (!/^https:\/\//.test(l.url)) f(`${t.schultyp_id}: Lehrplan ohne https-URL: ${l.titel}`)
+  for (const l of t.lehrplaene)
+    if (!/^https:\/\//.test(l.url)) f(`${t.schultyp_id}: Lehrplan ohne https-URL: ${l.titel}`)
   if (!t.stufen.length) f(`${t.schultyp_id}: keine Stufen`)
   for (const e of t.empfehlung) {
     if (!MODULE.has(e.modul)) f(`${t.schultyp_id}: Empfehlung mit unbekanntem Modul ${e.modul}`)
@@ -54,14 +56,45 @@ for (const t of daten.schultypen) {
         else z[p.grad]++
         if (!p.fundstelle) f(`${wo}: Fundstelle leer`)
         if (!p.lehrplanpunkt) f(`${wo}: Lehrplanpunkt leer`)
+        // Nachvollziehbarkeit: jeder Punkt verlinkt die Lehrplanstelle (PDF mit Seite, RIS-HTML mit Textanker).
+        if (!/^https:\/\//.test(p.beleg?.url ?? '')) f(`${wo}: Beleg ohne https-Link`)
+        else if (/\.pdf(#|$)/i.test(p.beleg.url) && !/#page=\d+$/.test(p.beleg.url)) f(`${wo}: PDF-Beleg ohne Seite`)
+        else if (p.zitat && !/\.pdf#/i.test(p.beleg.url) && !p.beleg.url.includes('#:~:text='))
+          f(`${wo}: Beleg ohne Textanker`)
+        if (!p.beleg?.dokument) f(`${wo}: Beleg ohne Dokumentname`)
         for (const m of p.module) if (!MODULE.has(m)) f(`${wo}: Modul ${m} unbekannt`)
         for (const k of p.simulationen) if (!SIMS.has(k)) f(`${wo}: Simulation ${k} unbekannt`)
         for (const u of p.uebungen) if (!UEBUNGEN.has(u)) f(`${wo}: Übungsblatt ${u} unbekannt`)
-        if (p.grad !== 'keine' && !p.module.length && !p.simulationen.length && !p.uebungen.length)
+        // Die Seite zeigt nur abgedeckte Stellen, jede mit einem Mehrwert-Satz.
+        if (p.grad === 'keine') f(`${wo}: nicht abgedeckte Stelle auf der Seite`)
+        if (!p.module.length && !p.simulationen.length && !p.uebungen.length)
           f(`${wo}: Grad ${p.grad} ohne Modul, Simulation oder Übungsblatt`)
+        if (!p.mehrwert) f(`${wo}: Mehrwert-Satz fehlt`)
+        mehrwertTexte.push([wo, p.mehrwert])
       }
     }
   }
+}
+
+// Sichtbare Texte ohne Arbeitssprache der Recherche (Zitate, IDs und URLs ausgenommen).
+const INTERN =
+  /pdftotext|extrahiert|Textauszug|Textdatei|wie oben|laut Inventar|im Inventar|00-inventar|dieses Befunds|ohne Belang|CLAUDE-OUTPUTS|\bRepo\b|src\/|gehalt-einkommen|ratenkauf-bnpl|phishing-finanzbetrug|risiko-krisen|kryptowaehrungen/
+const sichtbar = JSON.stringify(daten, (k, v) =>
+  ['zitat', 'url', 'id', 'schultyp_id', 'module', 'simulationen', 'uebungen', 'modul', 'stufe'].includes(k)
+    ? undefined
+    : v,
+)
+for (const m of sichtbar.matchAll(new RegExp(`.{0,40}(?:${INTERN.source}).{0,40}`, 'g'))) f(`interner Text: …${m[0]}…`)
+
+// Nur was abgedeckt ist: keine Einschränkungen in Mehrwert, Beschreibung, Hinweis und Empfehlung.
+const NEGATIV = /\b(nicht|kein\w*|fehl\w*|Lücke\w*|nur|ergänz\w*|aber|jedoch|allerdings|ohne)\b/
+for (const t of daten.schultypen) {
+  mehrwertTexte.push([`${t.schultyp_id}/beschreibung`, t.beschreibung], [`${t.schultyp_id}/hinweis`, t.hinweis])
+  for (const e of t.empfehlung) mehrwertTexte.push([`${t.schultyp_id}/empfehlung ${e.modul}`, e.warum])
+}
+for (const [wo, text] of mehrwertTexte) {
+  const m = NEGATIV.exec(text ?? '')
+  if (m) f(`${wo}: Einschränkung „${m[0]}“ in: ${text.slice(Math.max(0, m.index - 40), m.index + 40)}`)
 }
 
 console.table(zaehlung)
@@ -76,8 +109,10 @@ if (befunde) {
     }
     const roh = JSON.parse(readFileSync(datei, 'utf8'))
     const z = { voll: 0, gut: 0, teil: 0, keine: 0 }
-    for (const s of roh.stufen) for (const fach of s.faecher) for (const p of fach.punkte) z[p.grad] = (z[p.grad] ?? 0) + 1
-    for (const g of GRADE) if (z[g] !== zaehlung[id]?.[g]) f(`${id}: ${g} Seite ${zaehlung[id]?.[g]}, Befund ${z[g]}`)
+    for (const s of roh.stufen)
+      for (const fach of s.faecher) for (const p of fach.punkte) z[p.grad] = (z[p.grad] ?? 0) + 1
+    for (const g of ['voll', 'gut', 'teil'])
+      if (z[g] !== zaehlung[id]?.[g]) f(`${id}: ${g} Seite ${zaehlung[id]?.[g]}, Befund ${z[g]}`)
   }
 }
 

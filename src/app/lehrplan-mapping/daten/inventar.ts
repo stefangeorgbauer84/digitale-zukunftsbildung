@@ -8,6 +8,8 @@ export interface Modul {
   slug: string
   titel: string
   welt: Welt
+  /** Stichworte zum Inhalt (aus dem Inventar der Recherche). */
+  inhalt: string
 }
 
 export interface Simulation {
@@ -29,21 +31,21 @@ export const WELTEN: Record<Welt, string> = {
 }
 
 export const MODULE: Modul[] = [
-  { slug: 'bankkonten', titel: 'Bankkonten in Österreich', welt: 1 },
-  { slug: 'gehalt-einkommen', titel: 'Gehalt & Einkommen', welt: 1 },
-  { slug: 'finanzplanung', titel: 'Finanzplanung', welt: 1 },
-  { slug: 'sparen', titel: 'Sparen & Geldentscheidungen', welt: 1 },
-  { slug: 'steuern', titel: 'Steuern in Österreich', welt: 1 },
-  { slug: 'konsumfallen', titel: 'Konsumfallen', welt: 2 },
-  { slug: 'ratenkauf-bnpl', titel: 'Ratenkauf & BNPL', welt: 2 },
-  { slug: 'finfluencer', titel: 'Finfluencer in Österreich', welt: 2 },
-  { slug: 'phishing-finanzbetrug', titel: 'Phishing & Finanzbetrug', welt: 2 },
-  { slug: 'schulden', titel: 'Schulden & Geld leihen', welt: 2 },
-  { slug: 'risiko-krisen', titel: 'Risiko & Krisen', welt: 2 },
-  { slug: 'investieren', titel: 'Investieren', welt: 3 },
-  { slug: 'kryptowaehrungen', titel: 'Krypto & Kryptoassets', welt: 3 },
-  { slug: 'altersvorsorge', titel: 'Altersvorsorge', welt: 3 },
-  { slug: 'versicherungen', titel: 'Versicherungen verstehen', welt: 3 },
+  { slug: 'bankkonten', titel: 'Bankkonten in Österreich', welt: 1, inhalt: 'Girokonto, Entgeltinformation, AK-Bankenrechner, Überziehung, Kündigungsrecht, Kontowechsel, Lastschrift-Rückbuchung, Zahlungsverkehr, Karten' },
+  { slug: 'gehalt-einkommen', titel: 'Gehalt & Einkommen', welt: 1, inhalt: 'Brutto-Netto, Lohnzettel, SV-Sätze (Lehrlinge), Sonderzahlungen, Sechstelvorteil, Kollektivvertrag, Günstigkeitsprinzip, Lehrlingsrechte, Lohnfortzahlung, Betriebsrat, Sozialpartnerschaft, Marktgehalt recherchieren' },
+  { slug: 'finanzplanung', titel: 'Finanzplanung', welt: 1, inhalt: 'Wochen-, Monats-, Jahresplan, Fixkosten/variable Kosten, Zwölftel-Strategie, Haushaltsbudget, 50/30/20' },
+  { slug: 'sparen', titel: 'Sparen & Geldentscheidungen', welt: 1, inhalt: 'Sparziele, Notgroschen, Zinseszins, Realzins, Inflation, SMART-Ziele, Gesamtkostenrechnung' },
+  { slug: 'steuern', titel: 'Steuern in Österreich', welt: 1, inhalt: 'Lohnsteuer, Tarif 2026, Grenz- vs. Durchschnittssteuersatz, USt, Abgabenquote, Staatshaushalt, FinanzOnline, ID Austria, Arbeitnehmerveranlagung, Werbungskosten, Pendlerpauschale, Absetzbeträge, Geringfügigkeit' },
+  { slug: 'konsumfallen', titel: 'Konsumfallen', welt: 2, inhalt: 'Kauftrigger, Zahlungsschmerz, Dark Patterns, Abo-Fallen, Werbung, Konsumentenschutz (KSchG, FAGG), Gewährleistung vs. Garantie, VKI, Refurbished' },
+  { slug: 'ratenkauf-bnpl', titel: 'Ratenkauf & BNPL', welt: 2, inhalt: 'Buy now pay later, Effektivzins, Kreditvertrag, Widerruf, VKrG, KSV-Selbstauskunft' },
+  { slug: 'finfluencer', titel: 'Finfluencer in Österreich', welt: 2, inhalt: 'Influencer-Marketing, Werbekennzeichnung, Finanz-Desinformation, Quellenkritik, Regulierung im EU-Vergleich' },
+  { slug: 'phishing-finanzbetrug', titel: 'Phishing & Finanzbetrug', welt: 2, inhalt: 'Phishing, Smishing, Betrugsmaschen, Datenschutz, Sicherheitsverhalten, Schlichtung, Rückbuchung' },
+  { slug: 'schulden', titel: 'Schulden & Geld leihen', welt: 2, inhalt: 'Kredit, Tilgung, Eskalationskette Mahnung/Inkasso/Exekution, Pfändung, Existenzminimum, Privatkonkurs, Schuldenberatung' },
+  { slug: 'risiko-krisen', titel: 'Risiko & Krisen', welt: 2, inhalt: 'Jobverlust, AMS-Meldung, Arbeitslosengeld, Krisenbudget, Hilfsstellen, Umgang mit Geld (Geldtyp)' },
+  { slug: 'investieren', titel: 'Investieren', welt: 3, inhalt: 'Aktie, ETF, Anleihe, Depot, Börse als Markt, KESt, Kosten, Risiko/Rendite/Streuung, Risikotyp, Crashs, CFD-Warnung' },
+  { slug: 'kryptowaehrungen', titel: 'Krypto & Kryptoassets', welt: 3, inhalt: 'Blockchain, MiCAR, Steuer auf Gewinne, Rug Pull, Betrug, Energieverbrauch PoW/PoS' },
+  { slug: 'altersvorsorge', titel: 'Altersvorsorge', welt: 3, inhalt: 'Drei Säulen, Pensionskonto, Umlageverfahren, Generationenvertrag, Zukunftsvorsorge, Pensionsmythen' },
+  { slug: 'versicherungen', titel: 'Versicherungen verstehen', welt: 3, inhalt: 'Pflicht- und freiwillige Versicherungen, Sozialversicherung vs. Privatversicherung, Kfz, Haushalt, Haftpflicht, Berufsunfähigkeit, AVB, Vergleichen' },
 ]
 
 export const SIMULATIONEN: Simulation[] = [

@@ -9,7 +9,17 @@ export interface Punkt {
   module: string[]
   simulationen: string[]
   uebungen: string[]
-  begruendung: string
+  /** Was Skills-UP! zu dieser Lehrplanstelle konkret bietet (nur abgedeckte Stellen stehen auf der Seite). */
+  mehrwert: string
+  /** Wo der Wortlaut steht: Dokument und Link (PDF mit #page, RIS-HTML mit Textanker). */
+  beleg: Beleg
+}
+
+export interface Beleg {
+  dokument: string
+  url: string
+  /** Seite im PDF; fehlt bei RIS-HTML-Seiten (dort springt ein Textanker zur Stelle). */
+  seite?: number
 }
 
 export interface Fach {
@@ -56,7 +66,6 @@ export interface Schultyp {
   lehrplaene: Lehrplan[]
   stufen: Stufe[]
   empfehlung: Empfehlung[]
-  luecken: string[]
   quellen: Quelle[]
 }
 
@@ -68,9 +77,29 @@ export interface MappingDaten {
 /** Rangfolge der Grade, höher ist besser. */
 export const GRAD_RANG: Record<Grad, number> = { keine: 0, teil: 1, gut: 2, voll: 3 }
 
-export const GRAD_TEXT: Record<Grad, { kurz: string; lang: string; zeichen: string }> = {
-  voll: { kurz: 'voll', lang: 'Schwerpunkt eines Moduls oder einer Simulation', zeichen: '●' },
-  gut: { kurz: 'gut', lang: 'Wesentliche Teile abgedeckt, einzelne Aspekte fehlen', zeichen: '◐' },
-  teil: { kurz: 'teilweise', lang: 'Randbezug, die Lehrkraft ergänzt', zeichen: '◔' },
-  keine: { kurz: 'nicht abgedeckt', lang: 'Lehrplanthema ohne passendes Material', zeichen: '○' },
+export const GRAD_TEXT: Record<Grad, { kurz: string; klar: string; lang: string; zeichen: string }> = {
+  voll: {
+    kurz: 'voll',
+    klar: 'deckt das Thema ab',
+    lang: 'Das Lehrplanthema ist Hauptthema eines Moduls oder einer Simulation. Die Klasse kann es damit vollständig erarbeiten.',
+    zeichen: '●',
+  },
+  gut: {
+    kurz: 'gut',
+    klar: 'deckt den Kern ab',
+    lang: 'Skills-UP! deckt den Kern des Lehrplanthemas mit Modul, Simulation oder Übungsblatt ab.',
+    zeichen: '◐',
+  },
+  teil: {
+    kurz: 'teilweise',
+    klar: 'liefert einen Einstieg',
+    lang: 'Skills-UP! liefert einen Einstieg, ein Beispiel oder eine Übung zu diesem Lehrplanthema.',
+    zeichen: '◔',
+  },
+  keine: {
+    kurz: 'nicht abgedeckt',
+    klar: 'kein Material',
+    lang: 'Das Thema steht im Lehrplan, Skills-UP! hat dazu kein Material.',
+    zeichen: '○',
+  },
 }

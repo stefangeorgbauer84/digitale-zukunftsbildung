@@ -52,3 +52,32 @@ Tourismusschulen · `bafep` BAfEP und BASOP · `pts` Polytechnische Schule · `b
 ## Nicht Teil dieses Features
 
 PDF-Export, neue Inhalte in Skills-UP!, Änderungen an `/schulen/*` außer Links auf den passenden Reiter.
+
+## Spec-Nachtrag 1 (14.12.2026, Wünsche von Stefan Bauer im Chat)
+
+Wortlaut der Wünsche:
+
+- „Kannst du dann bitte auch immer detailliert die Quellen angeben, also welcher Lehrplan und so, und das
+  eben auch verlinken, sodass man es nachvollziehen kann? Auch die Stellen …"
+- „Schau auch die HAS - sollte eine neue LV namens Projekt oder so im neuen Lehrplan kommen wo es passt"
+- „Das visuelle Interaktive ist super, das sollte auch bleiben, aber es sollte ein bisschen klarer sein.
+  Ich verstehe nicht so ganz, was die Zahlen bedeuten, und man könnte es mit Wörtern noch unterstützen."
+- „Schreibe nur was abgedeckt ist - nicht was nicht abgedeckt ist - es soll genau ersichtlich sein was der
+  mehrwert ist durch Skills-UP!"
+
+Zusätzliche Abnahmekriterien:
+
+13. Jede Lehrplanstelle auf der Seite hat einen Link auf das Lehrplandokument: bei PDF mit `#page=<n>`, bei
+    HTML mit Textanker `#:~:text=` (Punkte mit Zitat). Daneben stehen Dokumentname und Fundstelle.
+    `node scripts/check-lehrplan-daten.mjs` prüft das.
+14. Die Seite zeigt nur Stellen mit Grad `voll`, `gut` oder `teil`. Jede trägt einen Mehrwert-Satz
+    (`mehrwert`), der sagt, was Skills-UP! dort konkret bietet. In Mehrwert, Beschreibung, Hinweis und
+    Empfehlung kommen die Wörter `nicht`, `kein…`, `fehl…`, `Lücke`, `nur`, `ergänz…`, `aber`, `jedoch`,
+    `allerdings`, `ohne` nicht vor (Prüfskript). Es gibt keine Liste „was nicht abgedeckt ist" und keine
+    Matrixzeile „ohne Material". AK 3 gilt damit für die Grade `voll`, `gut`, `teil`.
+15. Die Seite erklärt in Worten, was Zahl und Farbe eines Feldes bedeuten: Legende mit Satz je Stufe,
+    ein Lesebeispiel „So lesen Sie ein Feld", eine Anleitung in drei Schritten im Kopf der Seite. Ein Klick
+    auf ein Feld zeigt, worum es im Modul geht und welche Simulationen und Übungsblätter dazugehören.
+16. Jede Stelle zeigt den Wortlaut des Lehrplans sichtbar (ohne Aufklappen), soweit ein Zitat vorliegt.
+17. HAS: Die Fächer des Lehrplanentwurfs 2027 „Betriebswirtschaft und volkswirtschaftliche Grundlagen" und
+    die Projektwerkstatt sind gemappt und als Entwurf gekennzeichnet.

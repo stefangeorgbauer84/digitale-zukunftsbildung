@@ -1,7 +1,16 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { MODULE, MODUL_BY_SLUG, SIM_BY_KEY, UEBUNG_BY_ID, WELTEN, type Welt } from './daten/inventar'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  MODULE,
+  MODUL_BY_SLUG,
+  SIMULATIONEN,
+  SIM_BY_KEY,
+  UEBUNGEN,
+  UEBUNG_BY_ID,
+  WELTEN,
+  type Welt,
+} from './daten/inventar'
 import {
   GRAD_RANG,
   GRAD_TEXT,
@@ -11,9 +20,6 @@ import {
   type Schultyp,
   type Stufe,
 } from './daten/typen'
-
-/** Sonderfilter: Lehrplanpunkte ohne passendes Material. */
-const OHNE = '__ohne'
 
 // Eine Farbe, vier Helligkeiten: die Stärke der Abdeckung ist eine Rangfolge, keine Kategorie.
 // Zeichen und Zahl tragen dieselbe Information, Farbe allein entscheidet nie.
@@ -67,6 +73,32 @@ function zaehle(punkte: Punkt[]): Record<Grad, number> {
   return z
 }
 
+const stellen = (n: number) => (n === 1 ? '1 Stelle' : `${n} Stellen`)
+
+function zellText(z: Zelle): string {
+  if (!z.grad) return 'keine Zuordnung'
+  return `${stellen(z.anzahl)} im Lehrplan, an der stärksten: Skills-UP! ${GRAD_TEXT[z.grad].klar}`
+}
+
+function Extern() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-4 w-4 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M15 3h6v6" />
+      <path d="M10 14 21 3" />
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </svg>
+  )
+}
+
 function Zeichen({ grad }: { grad: Grad }) {
   return (
     <span aria-hidden="true" className="inline-block w-4 text-center">
@@ -75,23 +107,63 @@ function Zeichen({ grad }: { grad: Grad }) {
   )
 }
 
+function Kaestchen({ grad, children }: { grad: Grad; children?: ReactNode }) {
+  const f = FARBE[grad]
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex h-7 min-w-[2.75rem] shrink-0 items-center justify-center gap-1 rounded-md px-1.5 text-sm font-700"
+      style={{ background: f.bg, color: f.text, border: `1px solid ${f.rand}` }}
+    >
+      <Zeichen grad={grad} />
+      {children}
+    </span>
+  )
+}
+
 function Legende() {
   return (
-    <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-700" aria-label="Legende der Abdeckung">
+    <dl className="grid gap-3 font-body text-sm text-gray-700" aria-label="Was Farbe und Zeichen bedeuten">
       {(['voll', 'gut', 'teil'] as Grad[]).map((g) => (
-        <li key={g} className="flex items-center gap-2">
-          <span
-            className="inline-flex h-5 w-7 items-center justify-center rounded text-xs"
-            style={{ background: FARBE[g].bg, color: FARBE[g].text, border: `1px solid ${FARBE[g].rand}` }}
-          >
-            <Zeichen grad={g} />
-          </span>
-          <span>
-            <strong className="font-700">{GRAD_TEXT[g].kurz}</strong>: {GRAD_TEXT[g].lang}
-          </span>
-        </li>
+        <div key={g} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
+          <dt className="contents">
+            <Kaestchen grad={g} />
+          </dt>
+          <dd>
+            <strong className="font-800 text-gray-900">{GRAD_TEXT[g].klar}</strong>: {GRAD_TEXT[g].lang}
+          </dd>
+        </div>
       ))}
-    </ul>
+    </dl>
+  )
+}
+
+/** Liest ein Beispielfeld in ganzen Sätzen vor, damit die Zahl in den Feldern klar ist. */
+function FeldErklaerung({ typ, modul, z }: { typ: Schultyp; modul: string; z: Zelle }) {
+  const m = MODUL_BY_SLUG.get(modul)
+  if (!z.grad || !m) return null
+  return (
+    <div className="font-body text-gray-800">
+      <p className="font-heading text-lg font-bold" style={{ color: '#1a1040' }}>
+        So lesen Sie ein Feld
+      </p>
+      <div className="mt-3 flex items-start gap-4">
+        <Kaestchen grad={z.grad}>
+          <span>{z.anzahl}</span>
+        </Kaestchen>
+        <p>
+          Das Feld <strong className="font-800">{typ.kurzname}</strong> und{' '}
+          <strong className="font-800">{m.titel}</strong> zeigt {GRAD_TEXT[z.grad].zeichen} {z.anzahl}. Das heißt: An{' '}
+          {stellen(z.anzahl)} im Lehrplan {typ.kurzname} geht es um ein Thema, zu dem dieses Modul passt. An der
+          stärksten dieser Stellen gilt: Skills-UP! {GRAD_TEXT[z.grad].klar}. Ein Klick auf das Feld zeigt weiter unten
+          jede dieser Stellen mit dem Wortlaut aus dem Lehrplan, der Seite zum Nachlesen und dem, was Skills-UP! dazu
+          bietet.
+        </p>
+      </div>
+      <p className="mt-3 text-sm text-gray-700">
+        Die Zahl zählt Stellen im Lehrplan, an denen das Modul eingesetzt werden kann.
+      </p>
+    </div>
   )
 }
 
@@ -121,8 +193,8 @@ function ZellKnopf({
       type="button"
       onClick={onClick}
       aria-pressed={aktiv}
-      aria-label={`${beschriftung}: ${GRAD_TEXT[z.grad].kurz}, ${z.anzahl} ${z.anzahl === 1 ? 'Lehrplanpunkt' : 'Lehrplanpunkte'}`}
-      title={`${beschriftung}: ${GRAD_TEXT[z.grad].kurz}, ${z.anzahl} ${z.anzahl === 1 ? 'Lehrplanpunkt' : 'Lehrplanpunkte'}`}
+      aria-label={`${beschriftung}: ${zellText(z)}`}
+      title={`${beschriftung}: ${zellText(z)}`}
       className="flex h-9 w-full items-center justify-center gap-1 rounded-md text-sm font-700 transition-transform hover:scale-[1.06] focus-visible:scale-[1.06]"
       style={{
         background: f.bg,
@@ -199,22 +271,9 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
     const t = typById.get(id)
     if (!t) return
     setTypId(id)
-    const modul = opts?.modul ?? null
-    // Mit Modulfilter: die Stufe mit dem stärksten Treffer zuerst zeigen.
-    let ziel = ALLE
-    if (modul) {
-      let best = -1
-      for (const s of t.stufen) {
-        const z = zelle(punkteVon(s), modul)
-        const wert = z.grad ? GRAD_RANG[z.grad] * 100 + z.anzahl : -1
-        if (wert > best) {
-          best = wert
-          ziel = s.id
-        }
-      }
-    }
-    setStufeId(ziel)
-    setFilter(modul)
+    // Alle Stufen zeigen, damit die Liste genau die Stellen enthält, die das Feld der Übersicht zählt.
+    setStufeId(ALLE)
+    setFilter(opts?.modul ?? null)
     window.history.replaceState(null, '', `#${id}`)
     if (opts?.scrollen) detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
@@ -234,9 +293,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
         .map((f) => ({
           fach: f.fach,
           entwurf: f.entwurf,
-          punkte: f.punkte.filter((p) =>
-            !filter ? true : filter === OHNE ? p.grad === 'keine' : p.grad !== 'keine' && trifftModul(p, filter),
-          ),
+          punkte: f.punkte.filter((p) => (!filter ? true : trifftModul(p, filter))),
         }))
         .filter((f) => f.punkte.length),
     }))
@@ -244,30 +301,47 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
   const mehrereStufen = sichtbar.length > 1 || (!stufe && typ.stufen.length > 1)
   const FachTitel = mehrereStufen ? 'h5' : 'h4'
 
-  const filterName = filter === OHNE ? 'Lehrplanpunkte ohne Material' : filter ? MODUL_BY_SLUG.get(filter)?.titel : null
+  const filterModul = filter ? (MODUL_BY_SLUG.get(filter) ?? null) : null
+
+  // Lesebeispiel für die Übersicht: HAK und Bankkonten, sonst das stärkste Feld der HAK.
+  const beispiel = useMemo(() => {
+    const t = typen.find((x) => x.schultyp_id === START) ?? typen[0]
+    const punkte = t.stufen.flatMap(punkteVon)
+    const wahl = ['bankkonten', ...MODULE.map((m) => m.slug)].find((slug) => zelle(punkte, slug).grad) ?? 'bankkonten'
+    return { typ: t, modul: wahl, z: zelle(punkte, wahl) }
+  }, [typen])
 
   return (
     <>
       {/* Gesamtbild: alle Schultypen gegen alle Module */}
       <section aria-labelledby="ueberblick-titel" className="px-6 pb-16">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <h2
-                id="ueberblick-titel"
-                className="font-heading text-2xl font-bold md:text-3xl"
-                style={{ color: '#1a1040' }}
-              >
-                Alle Schultypen auf einen Blick
-              </h2>
-              <p className="mt-2 font-body text-gray-700">
-                Jede Zelle zeigt, wie stark ein Modul samt Simulationen und Übungsblättern im Lehrplan eines Schultyps
-                verankert ist, und wie viele Lehrplanpunkte es trifft. Ein Klick öffnet die Fundstellen.
+          <div className="max-w-3xl">
+            <h2
+              id="ueberblick-titel"
+              className="font-heading text-2xl font-bold md:text-3xl"
+              style={{ color: '#1a1040' }}
+            >
+              Alle Schultypen auf einen Blick
+            </h2>
+            <p className="mt-2 font-body text-lg text-gray-700">
+              Jede Zeile ist ein Schultyp, jede Spalte eines der {MODULE.length} Skills-UP!-Module. Im Feld steht, an
+              wie vielen Stellen der Lehrplan ein Thema verlangt, zu dem das Modul mit seinen Simulationen und
+              Übungsblättern passt. Farbe und Zeichen sagen, wie gut es an der besten dieser Stellen passt.
+            </p>
+          </div>
+          <div className="mb-8 mt-8 grid gap-8 lg:grid-cols-2">
+            <FeldErklaerung typ={beispiel.typ} modul={beispiel.modul} z={beispiel.z} />
+            <div>
+              <p className="font-heading text-lg font-bold" style={{ color: '#1a1040' }}>
+                Was Farbe und Zeichen bedeuten
               </p>
-            </div>
-            <div className="flex flex-col gap-3">
-              <Legende />
-              <EntwurfSchalter id="entwurf-ueberblick" an={mitEntwurf} setAn={setMitEntwurf} />
+              <div className="mt-3">
+                <Legende />
+              </div>
+              <div className="mt-4">
+                <EntwurfSchalter id="entwurf-ueberblick" an={mitEntwurf} setAn={setMitEntwurf} />
+              </div>
             </div>
           </div>
 
@@ -379,15 +453,26 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
               </h2>
               <p className="mt-3 font-body text-lg leading-relaxed text-gray-700">{typ.beschreibung}</p>
               <p className="mt-4 font-body text-gray-700">
+                Im Lehrplan {typ.kurzname} setzt Skills-UP! an{' '}
                 <strong className="font-800" style={{ color: '#4a2d8a' }}>
-                  {allePunkte.length} Lehrplanpunkte
+                  {stellen(allePunkte.length)}
                 </strong>{' '}
-                zur Wirtschafts- und Finanzbildung, davon {mitMaterial} mit passendem Skills-UP!-Material ({zahl.voll}{' '}
-                voll, {zahl.gut} gut, {zahl.teil} teilweise) und {zahl.keine} ohne.
+                an. An {stellen(zahl.voll)} deckt Skills-UP! das Thema ab, an {stellen(zahl.gut)} den Kern, an{' '}
+                {stellen(zahl.teil)} liefert es einen Einstieg.
                 {mitEntwurf &&
                   entwurfPunkte > 0 &&
-                  ` ${entwurfPunkte} der Punkte stammen aus dem Lehrplanentwurf 2027.`}
+                  ` ${entwurfPunkte} der Stellen stammen aus dem Lehrplanentwurf 2027.`}
               </p>
+              <div className="mt-3 flex h-3 w-full gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
+                {(['voll', 'gut', 'teil'] as Grad[]).map((g) =>
+                  zahl[g] ? (
+                    <span
+                      key={g}
+                      style={{ flexGrow: zahl[g], background: FARBE[g].bg, border: `1px solid ${FARBE[g].rand}` }}
+                    />
+                  ) : null,
+                )}
+              </div>
 
               {typ.hinweis && (
                 <div className="mt-5 border-l-4 py-1 pl-4 font-body text-gray-800" style={{ borderColor: '#9b84d6' }}>
@@ -439,7 +524,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                 <h3 className="font-heading text-xl font-bold" style={{ color: '#1a1040' }}>
                   Grundlage
                 </h3>
-                <ul className="mt-3 space-y-3 font-body text-sm text-gray-700">
+                <ul className="mt-3 space-y-3 font-body text-sm text-gray-700 [overflow-wrap:anywhere]">
                   {typ.lehrplaene.map((l) => (
                     <li key={`${l.url}-${l.titel}`}>
                       {l.url ? (
@@ -465,7 +550,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                     <summary className="cursor-pointer font-700" style={{ color: '#4a2d8a' }}>
                       Alle {typ.quellen.length} Quellen für {typ.kurzname}
                     </summary>
-                    <ul className="mt-2 space-y-2">
+                    <ul className="mt-2 space-y-2 [overflow-wrap:anywhere]">
                       {typ.quellen.map((q) => (
                         <li key={`${q.url}-${q.titel}`}>
                           <a
@@ -493,7 +578,9 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                 Welches Modul in welcher Stufe
               </h3>
               <p className="mt-1 font-body text-sm text-gray-700">
-                Klick auf eine Zelle zeigt die Lehrplanpunkte darunter.
+                Zeilen sind die Module, Spalten die Schulstufen. Die Zahl sagt, an wie vielen Stellen das Modul in
+                dieser Stufe zum Lehrplan passt, Farbe und Zeichen, wie gut an der besten Stelle. Ein Klick zeigt
+                darunter genau diese Stellen mit Wortlaut und Link zum Lehrplan.
               </p>
               <div className="mt-4 overflow-x-auto">
                 <table
@@ -549,33 +636,6 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                       ))}
                     </tbody>
                   ))}
-                  <tbody>
-                    <tr>
-                      <th scope="row" className="pr-2 pt-3 text-left text-sm font-600 leading-tight text-gray-700">
-                        Ohne passendes Material
-                      </th>
-                      {typ.stufen.map((s) => {
-                        const n = punkteVon(s).filter((p) => p.grad === 'keine').length
-                        return (
-                          <td key={s.id} className="p-0 pt-3">
-                            {n ? (
-                              <ZellKnopf
-                                z={{ grad: 'keine', anzahl: n }}
-                                beschriftung={`Ohne Material, ${s.label}`}
-                                aktiv={stufe?.id === s.id && filter === OHNE}
-                                onClick={() => {
-                                  setStufeId(s.id)
-                                  setFilter(OHNE)
-                                }}
-                              />
-                            ) : (
-                              <span className="block h-9" aria-hidden="true" />
-                            )}
-                          </td>
-                        )
-                      })}
-                    </tr>
-                  </tbody>
                 </table>
               </div>
             </div>
@@ -585,12 +645,12 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
           <div className="mt-14 max-w-4xl" aria-live="polite">
             <div className="flex flex-col gap-4 border-b border-gray-200 pb-4 md:flex-row md:items-end md:justify-between">
               <h3 className="font-heading text-2xl font-bold" style={{ color: '#1a1040' }}>
-                Lehrplanpunkte{' '}
+                Was im Lehrplan steht{' '}
                 {stufe
-                  ? `im Bereich ${stufe.label}`
+                  ? `: ${stufe.label}`
                   : typ.stufen.length > 1
-                    ? 'aller Stufen'
-                    : `im Bereich ${typ.stufen[0]?.label ?? ''}`}
+                    ? ': alle Stufen'
+                    : `: ${typ.stufen[0]?.label ?? ''}`}
               </h3>
               <div
                 className={`flex flex-wrap gap-2 ${typ.stufen.length < 2 ? 'hidden' : ''}`}
@@ -616,20 +676,13 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
               </div>
             </div>
 
-            {filterName && (
-              <p className="mt-4 flex flex-wrap items-center gap-3 font-body text-sm text-gray-700">
-                <span>
-                  Gefiltert auf <strong className="font-800">{filterName}</strong>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setFilter(null)}
-                  className="rounded-full border px-3 py-0.5 font-700"
-                  style={{ borderColor: '#d9d3ea', color: '#4a2d8a' }}
-                >
-                  Alle Punkte zeigen
-                </button>
-              </p>
+            {filterModul && (
+              <ModulFokus
+                modul={filterModul.slug}
+                ort={`${typ.kurzname}, ${stufe ? stufe.label : 'alle Stufen'}`}
+                punkte={sichtbar.flatMap((st) => st.faecher.flatMap((f) => f.punkte))}
+                zuruecksetzen={() => setFilter(null)}
+              />
             )}
 
             {sichtbar.length === 0 && (
@@ -675,19 +728,6 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                 ))}
               </div>
             ))}
-
-            {typ.luecken.length > 0 && (
-              <div className="mt-14 rounded-2xl p-6 md:p-8" style={{ background: '#f3f1f9' }}>
-                <h3 className="font-heading text-xl font-bold" style={{ color: '#1a1040' }}>
-                  Was Skills-UP! hier nicht abdeckt
-                </h3>
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 font-body text-gray-800">
-                  {typ.luecken.map((l) => (
-                    <li key={l}>{l}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
         </div>
       </section>
@@ -695,54 +735,137 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
   )
 }
 
+/** Was ein Modul behandelt und wie oft es in der gewählten Stufe zum Lehrplan passt, in ganzen Sätzen. */
+function ModulFokus({
+  modul,
+  ort,
+  punkte,
+  zuruecksetzen,
+}: {
+  modul: string
+  ort: string
+  punkte: Punkt[]
+  zuruecksetzen: () => void
+}) {
+  const m = MODUL_BY_SLUG.get(modul)
+  if (!m) return null
+  const sims = SIMULATIONEN.filter((x) => x.modul === modul)
+  const blaetter = UEBUNGEN.filter((x) => x.modul === modul)
+  const z = zaehle(punkte)
+  return (
+    <div className="mt-6 rounded-2xl p-6 font-body md:p-8" style={{ background: '#f3f1f9' }}>
+      <p className="font-heading text-xl font-bold" style={{ color: '#1a1040' }}>
+        {m.titel} im Lehrplan {ort}
+      </p>
+      <p className="mt-3 text-gray-800">
+        <strong className="font-800">Darum geht es im Modul:</strong> {m.inhalt}.
+      </p>
+      {(sims.length > 0 || blaetter.length > 0) && (
+        <p className="mt-2 text-gray-800">
+          <strong className="font-800">Dazu gibt es:</strong>{' '}
+          {sims.length > 0 &&
+            `${sims.length === 1 ? 'die Simulation' : 'die Simulationen'} ${sims.map((x) => x.titel).join(', ')}`}
+          {sims.length > 0 && blaetter.length > 0 && ' sowie '}
+          {blaetter.length > 0 &&
+            `${blaetter.length === 1 ? 'das Übungsblatt' : 'die Übungsblätter'} ${blaetter.map((x) => x.titel).join(', ')}`}
+          .
+        </p>
+      )}
+      <p className="mt-2 text-gray-800">
+        <strong className="font-800">Im Lehrplan:</strong> Das Modul setzt hier an {stellen(punkte.length)} an
+        {punkte.length > 0 &&
+          ` (${[
+            z.voll && `an ${z.voll} deckt es das Thema ab`,
+            z.gut && `an ${z.gut} den Kern`,
+            z.teil && `an ${z.teil} liefert es einen Einstieg`,
+          ]
+            .filter(Boolean)
+            .join(', ')})`}
+        . Unten steht jede Stelle mit dem Wortlaut aus dem Lehrplan, der Fundstelle, einem Link zum Nachlesen und dem,
+        was Skills-UP! dort konkret leistet.
+      </p>
+      <button
+        type="button"
+        onClick={zuruecksetzen}
+        className="mt-4 rounded-full border bg-white px-3.5 py-1 text-sm font-700"
+        style={{ borderColor: '#d9d3ea', color: '#4a2d8a' }}
+      >
+        Alle Stellen dieses Schultyps zeigen
+      </button>
+    </div>
+  )
+}
+
 function PunktZeile({ p }: { p: Punkt }) {
   const f = FARBE[p.grad]
   return (
-    <li className="border-l-4 pl-4" style={{ borderColor: p.grad === 'keine' ? '#cfc8e0' : f.bg }}>
-      <div className="flex flex-col gap-1 md:flex-row md:items-start md:justify-between md:gap-6">
-        <p className="font-body font-700 leading-snug text-gray-900">{p.lehrplanpunkt}</p>
+    <li className="border-l-4 pl-4 md:pl-5" style={{ borderColor: f.bg }}>
+      <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-6">
+        <p className="font-body font-800 leading-snug text-gray-900">{p.lehrplanpunkt}</p>
         <span
           className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 font-body text-xs font-800"
           style={{ background: f.bg, color: f.text, border: `1px solid ${f.rand}` }}
         >
           <Zeichen grad={p.grad} />
-          {GRAD_TEXT[p.grad].kurz}
+          {GRAD_TEXT[p.grad].klar}
         </span>
       </div>
-      <p className="mt-1 font-body text-sm text-gray-600">{p.fundstelle}</p>
-      {(p.module.length > 0 || p.simulationen.length > 0 || p.uebungen.length > 0) && (
-        <dl className="mt-2 grid gap-x-4 gap-y-1 font-body text-sm sm:grid-cols-[auto_1fr]">
+
+      {p.zitat ? (
+        <figure className="mt-3">
+          <figcaption className="font-body text-xs font-800 text-gray-600">Im Lehrplan steht wörtlich</figcaption>
+          <blockquote className="mt-1 border-l-2 pl-3 font-body text-gray-800" style={{ borderColor: '#cbbfe8' }}>
+            „{p.zitat}“
+          </blockquote>
+        </figure>
+      ) : (
+        <p className="mt-3 font-body text-sm text-gray-700">
+          Sammelpunkt: fasst mehrere Stellen dieses Fachs zusammen.
+        </p>
+      )}
+
+      <p className="mt-3 font-body text-sm text-gray-700 [overflow-wrap:anywhere]">
+        <span className="font-800">Fundstelle:</span> {p.fundstelle}
+      </p>
+      <p className="mt-1 font-body text-sm [overflow-wrap:anywhere]">
+        <a
+          href={p.beleg.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 font-700 underline underline-offset-2"
+          style={{ color: '#4a2d8a' }}
+        >
+          {p.beleg.seite ? `Im Lehrplan nachlesen, Seite ${p.beleg.seite}` : 'Stelle im Lehrplan öffnen'}
+          <Extern />
+          <span className="sr-only">(neuer Tab)</span>
+        </a>
+        <span className="block text-gray-600">{p.beleg.dokument}</span>
+      </p>
+
+      <div className="mt-3 rounded-xl px-4 py-3 font-body text-sm" style={{ background: '#f7f5fc' }}>
+        <p className="font-800 text-gray-900">Das bietet Skills-UP! hier</p>
+        <p className="mt-1 text-gray-900">{p.mehrwert}</p>
+        <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr]">
           {p.module.length > 0 && (
             <>
-              <dt className="font-700 text-gray-700">Module</dt>
+              <dt className="font-700 text-gray-700">{p.module.length === 1 ? 'Modul' : 'Module'}</dt>
               <dd className="text-gray-900">{p.module.map((m) => MODUL_BY_SLUG.get(m)?.titel ?? m).join(', ')}</dd>
             </>
           )}
           {p.simulationen.length > 0 && (
             <>
-              <dt className="font-700 text-gray-700">Simulationen</dt>
+              <dt className="font-700 text-gray-700">{p.simulationen.length === 1 ? 'Simulation' : 'Simulationen'}</dt>
               <dd className="text-gray-900">{p.simulationen.map((k) => SIM_BY_KEY.get(k)?.titel ?? k).join(', ')}</dd>
             </>
           )}
           {p.uebungen.length > 0 && (
             <>
-              <dt className="font-700 text-gray-700">Übungsblätter</dt>
+              <dt className="font-700 text-gray-700">{p.uebungen.length === 1 ? 'Übungsblatt' : 'Übungsblätter'}</dt>
               <dd className="text-gray-900">{p.uebungen.map((u) => UEBUNG_BY_ID.get(u)?.titel ?? u).join(', ')}</dd>
             </>
           )}
         </dl>
-      )}
-      {p.begruendung && <p className="mt-2 font-body text-sm text-gray-700">{p.begruendung}</p>}
-      {p.zitat && (
-        <details className="mt-2 font-body text-sm">
-          <summary className="cursor-pointer font-700" style={{ color: '#4a2d8a' }}>
-            Wortlaut im Lehrplan
-          </summary>
-          <blockquote className="mt-2 border-l-2 pl-3 italic text-gray-700" style={{ borderColor: '#cbbfe8' }}>
-            {p.zitat}
-          </blockquote>
-        </details>
-      )}
+      </div>
     </li>
   )
 }
