@@ -698,7 +698,10 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                 modul={filterModul.slug}
                 ort={`${typ.kurzname}, ${stufe ? stufe.label : 'alle Stufen'}`}
                 punkte={sichtbar.flatMap((st) => st.faecher.flatMap((f) => f.punkte))}
-                zuruecksetzen={() => setFilter(null)}
+                zuruecksetzen={() => {
+                  setFilter(null)
+                  setStufeId(ALLE)
+                }}
               />
             )}
 
