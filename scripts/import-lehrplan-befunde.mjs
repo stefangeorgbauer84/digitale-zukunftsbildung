@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+// Liest die Recherche-Befunde (befunde/<id>.json) und schreibt die Seitendaten
+// src/app/lehrplan-mapping/daten/mapping.json. Lokale Pfade der Quellen fallen weg,
+// sie zeigen auf die Ablage in CLAUDE-OUTPUTS und nicht ins Web.
+//
+// Aufruf: node scripts/import-lehrplan-befunde.mjs <pfad-zu-befunde> [stand]
+
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const REIHENFOLGE = [
+  ['ms', 'Mittelschule'],
+  ['ahs-us', 'AHS-Unterstufe'],
+  ['ahs', 'AHS-Oberstufe'],
+  ['hak', 'HAK'],
+  ['has', 'HAS'],
+  ['htl', 'HTL'],
+  ['hlw', 'HLW und FW'],
+  ['tourismus', 'Tourismus'],
+  ['bafep', 'BAfEP und BASOP'],
+  ['pts', 'PTS'],
+  ['berufsschule', 'Berufsschule'],
+]
+
+// Kürzere Stufennamen für Matrixköpfe und Knöpfe; die Erklärung steht im Hinweis des Schultyps.
+const STUFEN_LABEL = {
+  'bs-1': '1. bis 4. Lehrjahr',
+  'pts-9': '9. Schulstufe',
+  'hf-1': 'Fachschule 1. Klasse',
+  'hf-2': 'Fachschule 2. Klasse',
+  'hf-3': 'Fachschule 3. Klasse',
+}
+
+// Redaktionelle Hinweise je Schultyp, belegt in befunde/<id>.md und befunde/a24-herkunft.md.
+const HINWEIS = {
+  'ahs-us':
+    'Ab 2027/28 tritt eine neue Fassung des AHS-Lehrplans in Kraft (BGBl. II Nr. 323/2026). Das Mapping folgt dem Lehrplan, der im Schuljahr 2026/27 gilt.',
+  ahs: 'Ab 2027/28 tritt eine neue Fassung des AHS-Lehrplans in Kraft (BGBl. II Nr. 323/2026). Das Mapping folgt dem Lehrplan, der im Schuljahr 2026/27 gilt.',
+  hak: 'Economic & Financial Literacy ist ein neuer Pflichtgegenstand im Lehrplanentwurf der Handelsakademie (Begutachtung Juli bis August 2026), mit je zwei Wochenstunden im III. und IV. Jahrgang. Er soll ab 1. September 2027 aufsteigend gelten und erreicht den III. Jahrgang damit 2029/30. Seine 25 Kompetenzen sind hier als Vorschau gemappt. Im Schuljahr 2026/27 gilt der Lehrplan 2014.',
+  has: 'Der Lehrplanentwurf der Handelsschule (Begutachtung Juli bis August 2026) bündelt Finanzbildung im neuen Pflichtgegenstand Rechnungswesen und Finanzbildung. Er soll ab 2027/28 in der 1. Klasse gelten und erreicht die 3. Klasse 2029/30. Im Schuljahr 2026/27 gilt der Lehrplan 2014.',
+  berufsschule:
+    'Der Bundeslehrplan ordnet die Themen keinem Lehrjahr zu, das regeln die Bildungsdirektionen. Die Punkte gelten deshalb als ein Block für alle Lehrjahre. Politische Bildung und Angewandte Wirtschaftslehre stehen in allen 210 geltenden Rahmenlehrplänen.',
+}
+
+const ENTWURF = /\s*\(Entwurf[^)]*\)\s*$/
+
+const args = process.argv.slice(2)
+// --teilweise: fehlende Befunde überspringen (nur für die Vorschau während der Recherche).
+const teilweise = args.includes('--teilweise')
+const [dir, stand = new Date().toISOString().slice(0, 10)] = args.filter((a) => !a.startsWith('--'))
+if (!dir) {
+  console.error('Pfad zu befunde/ fehlt')
+  process.exit(1)
+}
+
+const text = (s) => (typeof s === 'string' ? s.trim() : '')
+const liste = (a) => (Array.isArray(a) ? a.map(text).filter(Boolean) : [])
+
+const schultypen = REIHENFOLGE.filter(([id]) => !teilweise || existsSync(join(dir, `${id}.json`))).map(([id, kurzname]) => {
+  const roh = JSON.parse(readFileSync(join(dir, `${id}.json`), 'utf8'))
+  if (roh.schultyp_id !== id) throw new Error(`${id}.json trägt schultyp_id ${roh.schultyp_id}`)
+  return {
+    schultyp_id: id,
+    name: text(roh.name),
+    kurzname,
+    gruppe: text(roh.gruppe),
+    beschreibung: text(roh.beschreibung),
+    hinweis: HINWEIS[id] ?? '',
+    lehrplaene: (roh.lehrplaene ?? []).map((l) => ({
+      titel: text(l.titel),
+      fundstelle: text(l.fundstelle),
+      gilt_fuer: text(l.gilt_fuer),
+      url: text(l.url),
+    })),
+    stufen: (roh.stufen ?? []).map((s) => ({
+      id: text(s.id),
+      label: STUFEN_LABEL[text(s.id)] ?? text(s.label),
+      schulstufe: Number(s.schulstufe),
+      faecher: (s.faecher ?? []).map((f) => ({
+        fach: text(f.fach).replace(ENTWURF, ''),
+        entwurf: ENTWURF.test(text(f.fach)),
+        punkte: (f.punkte ?? []).map((p) => ({
+          id: text(p.id),
+          lehrplanpunkt: text(p.lehrplanpunkt),
+          zitat: text(p.zitat),
+          fundstelle: text(p.fundstelle),
+          grad: text(p.grad),
+          module: liste(p.module),
+          simulationen: liste(p.simulationen),
+          uebungen: liste(p.uebungen),
+          begruendung: text(p.begruendung),
+        })),
+      })),
+    })),
+    empfehlung: (roh.empfehlung ?? []).map((e) => ({ modul: text(e.modul), stufe: text(e.stufe), warum: text(e.warum) })),
+    luecken: liste(roh.luecken),
+    quellen: (roh.quellen ?? []).map((q) => ({
+      titel: text(q.titel),
+      fundstelle: text(q.fundstelle),
+      url: text(q.url),
+      abgerufen: text(q.abgerufen),
+    })),
+    annahmen: liste(roh.annahmen),
+  }
+})
+
+const ziel = new URL('../src/app/lehrplan-mapping/daten/mapping.json', import.meta.url)
+writeFileSync(ziel, JSON.stringify({ stand, schultypen }, null, 1) + '\n')
+const punkte = schultypen.flatMap((t) => t.stufen.flatMap((s) => s.faecher.flatMap((f) => f.punkte)))
+console.log(`${schultypen.length} Schultypen, ${punkte.length} Lehrplanpunkte geschrieben nach ${ziel.pathname}`)
