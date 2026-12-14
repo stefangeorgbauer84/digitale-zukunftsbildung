@@ -161,7 +161,9 @@ function FeldErklaerung({ typ, modul, z }: { typ: Schultyp; modul: string; z: Ze
         </p>
       </div>
       <p className="mt-3 text-sm text-gray-700">
-        Die Zahl zählt Stellen im Lehrplan, an denen das Modul eingesetzt werden kann.
+        Die Zahl zählt Stellen im Lehrplan, an denen das Modul eingesetzt werden kann. Passen zu einer Stelle mehrere
+        Module, zählt sie in jeder dieser Spalten. Felder mit Zahl zeigen, wo das Modul im Unterricht eingesetzt werden
+        kann.
       </p>
     </div>
   )
@@ -645,7 +647,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
           <div className="mt-14 max-w-4xl" aria-live="polite">
             <div className="flex flex-col gap-4 border-b border-gray-200 pb-4 md:flex-row md:items-end md:justify-between">
               <h3 className="font-heading text-2xl font-bold" style={{ color: '#1a1040' }}>
-                Was im Lehrplan steht{' '}
+                Was im Lehrplan steht
                 {stufe
                   ? `: ${stufe.label}`
                   : typ.stufen.length > 1
@@ -816,7 +818,7 @@ function PunktZeile({ p }: { p: Punkt }) {
         </p>
       )}
 
-      <p className="mt-3 font-body text-sm text-gray-700 [overflow-wrap:anywhere]">{p.fundstelle}</p>
+      <p data-fundstelle className="mt-3 font-body text-sm text-gray-700 [overflow-wrap:anywhere]">{p.fundstelle}</p>
       <p className="mt-1 font-body text-sm [overflow-wrap:anywhere]">
         <a
           href={p.beleg.url}

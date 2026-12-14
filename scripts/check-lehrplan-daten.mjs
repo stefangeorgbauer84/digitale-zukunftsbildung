@@ -87,7 +87,7 @@ const sichtbar = JSON.stringify(daten, (k, v) =>
 for (const m of sichtbar.matchAll(new RegExp(`.{0,40}(?:${INTERN.source}).{0,40}`, 'g'))) f(`interner Text: …${m[0]}…`)
 
 // Nur was abgedeckt ist: keine Einschränkungen in Mehrwert, Beschreibung, Hinweis und Empfehlung.
-const NEGATIV = /\b(nicht|kein\w*|fehl\w*|Lücke\w*|nur|ergänz\w*|aber|jedoch|allerdings|ohne)\b/
+const NEGATIV = /\b(nicht|kein\w*|fehl\w*|Lücke\w*|nur|ergänz\w*|aber|jedoch|allerdings|ohne)\b/i
 for (const t of daten.schultypen) {
   mehrwertTexte.push([`${t.schultyp_id}/beschreibung`, t.beschreibung], [`${t.schultyp_id}/hinweis`, t.hinweis])
   for (const e of t.empfehlung) mehrwertTexte.push([`${t.schultyp_id}/empfehlung ${e.modul}`, e.warum])
