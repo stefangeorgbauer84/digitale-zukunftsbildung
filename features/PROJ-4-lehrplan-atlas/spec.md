@@ -81,3 +81,12 @@ Zusätzliche Abnahmekriterien:
 16. Jede Stelle zeigt den Wortlaut des Lehrplans sichtbar (ohne Aufklappen), soweit ein Zitat vorliegt.
 17. HAS: Die Fächer des Lehrplanentwurfs 2027 „Betriebswirtschaft und volkswirtschaftliche Grundlagen" und
     die Projektwerkstatt sind gemappt und als Entwurf gekennzeichnet.
+
+## Spec-Nachtrag 2 (14.12.2026, Wunsch von Stefan Bauer im Chat)
+
+Wortlaut: „Kannst du noch machen, dass es nicht so nach KI aussieht, irgendwie, dass es noch normaler aussieht
+und weniger nach KI?"
+
+18. AK 15 gilt mit einer Änderung: Statt einer nummerierten Anleitung in drei Schritten erklärt ein Absatz
+    Fließtext im Kopf der Seite, wie die Übersicht zu lesen ist (Zeile, Spalte, Zahl, Klick). Keine
+    hinterlegten Kästen und keine fetten Etiketten mit Doppelpunkt an den Lehrplanstellen und im Modulfokus.
