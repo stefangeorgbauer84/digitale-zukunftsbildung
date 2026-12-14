@@ -70,7 +70,8 @@ const REDAKTION = [
   [/ laut Inventar\b/g, ' in Skills-UP!'],
   [/ im Inventar\b/g, ' in Skills-UP!'],
   [/nicht Teil dieses Befunds und nicht ausgewertet/g, 'hier nicht ausgewertet'],
-  [/in den Punkten dieses Befunds nicht gemappt/g, 'hier noch nicht zugeordnet'],
+  [/,? und in den Punkten dieses Befunds nicht gemappt/g, ''],
+  [/in den Punkten dieses Befunds nicht gemappt/g, ''],
   [/ \(Vergleich, nicht gemappt\)/g, ' (zum Vergleich)'],
   [/ als Textdatei/g, ''],
   [/Skills-UP!\./g, 'Skills-UP!'],
@@ -86,6 +87,10 @@ const prosa = (s) => {
 // Quellen: nur mit Webadresse, je Adresse einmal, ohne Arbeitsdateien (Textauszüge) und ohne Belanglose.
 const ARBEITSQUELLE =
   /^Textauszug|pdftotext|ohne Belang|\(Textdatei\)|extrahierter Text der Fassung|^Text der RIS-Fassung \(extrahiert/i
+// Arbeitsquellen der Recherche (Vorgängerfassungen, Vergleichs- und Gegenbelege) erscheinen nicht auf der Seite.
+const NUR_RECHERCHE =
+  /Vorgängerfassung|nur zum Vergleich|zum Vergleich\)|Gegenbeleg|kurz geprüft|Kundmachung geprüft|nicht ausgewertet|nicht zugeordnet/i
+const oeffentlich = (q) => !NUR_RECHERCHE.test(`${text(q.titel)} ${text(q.fundstelle)} ${text(q.gilt_fuer)}`)
 const oeffentlicheQuellen = (qs) => {
   const gesehen = new Set()
   return qs.filter((q) => {
@@ -116,7 +121,7 @@ const schultypen = REIHENFOLGE.filter(([id]) => !teilweise || existsSync(join(di
       gruppe: text(roh.gruppe),
       beschreibung: prosa(mw?.beschreibung || roh.beschreibung),
       hinweis: HINWEIS[id] ?? '',
-      lehrplaene: (roh.lehrplaene ?? []).map((l) => ({
+      lehrplaene: (roh.lehrplaene ?? []).filter(oeffentlich).map((l) => ({
         titel: prosa(l.titel),
         fundstelle: prosa(l.fundstelle),
         gilt_fuer: prosa(l.gilt_fuer),
@@ -159,7 +164,7 @@ const schultypen = REIHENFOLGE.filter(([id]) => !teilweise || existsSync(join(di
         warum: prosa(e.warum),
       })),
       // Nur öffentliche Quellen mit Webadresse; Rechercheannahmen bleiben in den Befunden (interne Notizen).
-      quellen: oeffentlicheQuellen(roh.quellen ?? []).map((q) => ({
+      quellen: oeffentlicheQuellen((roh.quellen ?? []).filter(oeffentlich)).map((q) => ({
         titel: prosa(q.titel),
         fundstelle: prosa(q.fundstelle).replace(/^wie oben$/, ''),
         url: text(q.url),

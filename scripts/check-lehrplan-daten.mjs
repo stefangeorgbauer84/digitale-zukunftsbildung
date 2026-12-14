@@ -87,10 +87,17 @@ const sichtbar = JSON.stringify(daten, (k, v) =>
 for (const m of sichtbar.matchAll(new RegExp(`.{0,40}(?:${INTERN.source}).{0,40}`, 'g'))) f(`interner Text: …${m[0]}…`)
 
 // Nur was abgedeckt ist: keine Einschränkungen in Mehrwert, Beschreibung, Hinweis und Empfehlung.
+const RECHERCHE =
+  /nicht (eigens )?ausgewertet|nicht zugeordnet|nicht gemappt|kurz geprüft|Kundmachung geprüft|Gegenbeleg|zum Vergleich|Vorgängerfassung/i
 const NEGATIV = /\b(nicht|kein\w*|fehl\w*|Lücke\w*|nur|ergänz\w*|aber|jedoch|allerdings|ohne)\b/i
 for (const t of daten.schultypen) {
   mehrwertTexte.push([`${t.schultyp_id}/beschreibung`, t.beschreibung], [`${t.schultyp_id}/hinweis`, t.hinweis])
   for (const e of t.empfehlung) mehrwertTexte.push([`${t.schultyp_id}/empfehlung ${e.modul}`, e.warum])
+  // Quellen dürfen den Rechtsstand nennen (noch nicht in Kraft), aber keine Recherche-Vermerke.
+  for (const q of [...t.quellen, ...t.lehrplaene]) {
+    const m = RECHERCHE.exec(`${q.titel} ${q.fundstelle} ${q.gilt_fuer ?? ''}`)
+    if (m) f(`${t.schultyp_id}/quelle ${q.titel}: Recherche-Vermerk „${m[0]}“`)
+  }
 }
 for (const [wo, text] of mehrwertTexte) {
   const m = NEGATIV.exec(text ?? '')

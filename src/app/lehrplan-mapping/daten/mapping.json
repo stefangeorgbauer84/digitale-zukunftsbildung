@@ -14,12 +14,6 @@
      "fundstelle": "BGBl. II Nr. 185/2012, Anlage 1, in der Fassung BGBl. II Nr. 1/2023, geändert durch BGBl. II Nr. 239/2023 und BGBl. II Nr. 204/2024",
      "gilt_fuer": "4. Klassen (8. Schulstufe) erstmals ab 1. September 2026, also im Schuljahr 2026/27; die Fassung 2023 steigt klassenweise auf (1. Klasse 2023/24, 2. Klasse 2024/25, 3. Klasse 2025/26, 4. Klasse 2026/27)",
      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007850"
-    },
-    {
-     "titel": "Lehrplan der Mittelschule, Fassung vor BGBl. II Nr. 1/2023 (Vorgängerfassung)",
-     "fundstelle": "BGBl. II Nr. 185/2012, Anlage 1, in der Fassung BGBl. II Nr. 267/2022",
-     "gilt_fuer": "4. Klassen bis einschließlich Schuljahr 2025/26; hier nicht ausgewertet",
-     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007850&FassungVom=2022-12-31"
     }
    ],
    "stufen": [
@@ -668,12 +662,6 @@
      "fundstelle": "BGBl. Nr. 88/1985, Anlage A, in der Fassung BGBl. II Nr. 1/2023, geändert durch BGBl. II Nr. 239/2023 und BGBl. II Nr. 204/2024",
      "gilt_fuer": "4. Klassen (8. Schulstufe) erstmals ab 1. September 2026, also im Schuljahr 2026/27 (aufsteigend: 1. Klasse 2023/24, 2. Klasse 2024/25, 3. Klasse 2025/26, 4. Klasse 2026/27)",
      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008568"
-    },
-    {
-     "titel": "Neufassung der Anlage A durch BGBl. II Nr. 323/2026 (nur Kundmachung geprüft, Anlagentext nicht)",
-     "fundstelle": "BGBl. II Nr. 323/2026, ausgegeben am 6. November 2026, Art. 1 Z 4 und Art. III § 2 Abs. 33",
-     "gilt_fuer": "1. bis 5. Klassen ab 1. September 2027, 6. Klassen ab 1. September 2028; die heutige 4. Klasse (2026/27) unterliegt der Fassung 2023/2024, die 4. Klasse 2027/28 der Neufassung",
-     "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/BGBLA_2026_II_323.pdfsig"
     }
    ],
    "stufen": [
@@ -1338,7 +1326,7 @@
     {
      "titel": "Neufassung der Lehrpläne der AHS (Anlage A mit neuem Oberstufen-Lehrplan Geografie und wirtschaftliche Bildung)",
      "fundstelle": "BGBl. II Nr. 323/2026 vom 6.11.2026, Art. III § 2 Abs. 33 Z 1, Anlage A",
-     "gilt_fuer": "5. Klasse ab 2027/28, 6. Klasse ab 2028/29, 7. Klasse ab 2029/30, 8. Klasse ab 2030/31; im Schuljahr 2026/27 noch nicht in Kraft und hier noch nicht zugeordnet",
+     "gilt_fuer": "5. Klasse ab 2027/28, 6. Klasse ab 2028/29, 7. Klasse ab 2029/30, 8. Klasse ab 2030/31; im Schuljahr 2026/27 noch nicht in Kraft",
      "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/Anlagen_0001_0BD39AF1_2951_40DC_A1FB_2622288175F5.pdf"
     }
    ],
@@ -5715,18 +5703,6 @@
      "fundstelle": "BGBl. II Nr. 262/2015, Anlage 1/10, idF BGBl. II Nr. 383/2021",
      "gilt_fuer": "I. bis V. Jahrgang, 2026/27",
      "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237792/NOR40237792.pdf"
-    },
-    {
-     "titel": "Lehrplan der Höheren Lehranstalt für Bautechnik (nur zum Vergleich der Stundentafel, ohne Pflichtgegenstand Wirtschaft und Recht)",
-     "fundstelle": "BGBl. II Nr. 262/2015, Anlage 1.2, idF BGBl. II Nr. 250/2021",
-     "gilt_fuer": "I. bis V. Jahrgang, 2026/27",
-     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234862/NOR40234862.pdf"
-    },
-    {
-     "titel": "Lehrpläne für technische, gewerbliche und kunstgewerbliche Fachschulen 2016, Anlage 1 (gemeinsamer Teil) und Anlage 1/1 (Bautechnik)",
-     "fundstelle": "BGBl. II Nr. 240/2016, Anlage 1 idF BGBl. II Nr. 383/2021, Anlage 1/1 idF BGBl. II Nr. 250/2021",
-     "gilt_fuer": "Fachschulen, 1. bis 4. Klasse (nur kurz geprüft, keine eigenen Punkte)",
-     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237788/NOR40237788.pdf"
     }
    ],
    "stufen": [
@@ -6632,21 +6608,9 @@
      "abgerufen": "2026-12-14"
     },
     {
-     "titel": "Lehrplan der Höheren Lehranstalt für Bautechnik (nur zum Vergleich der Stundentafel, ohne Pflichtgegenstand Wi",
-     "fundstelle": "BGBl. II Nr. 262/2015, Anlage 1.2, idF BGBl. II Nr. 250/2021",
-     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234862/NOR40234862.pdf",
-     "abgerufen": "2026-12-14"
-    },
-    {
      "titel": "Lehrpläne für technische, gewerbliche und kunstgewerbliche Fachschulen 2016, Anlage 1 (gemeinsamer Teil) und A",
      "fundstelle": "BGBl. II Nr. 240/2016, Anlage 1 idF BGBl. II Nr. 383/2021, Anlage 1/1 idF BGBl. II Nr. 250/2021",
      "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237788/NOR40237788.pdf",
-     "abgerufen": "2026-12-14"
-    },
-    {
-     "titel": "RIS Begutachtungsentwurf Handelsakademie und Handelsschule (Erläuterungen, Auszug): Fundstelle des Abschnitts Economic & Financial Literacy, nur als Gegenbeleg, kein HTL-Lehrplan",
-     "fundstelle": "BMB, Begutachtung 14.07.2026 bis 11.08.2026, BEGUT_F124F893_9CEA_4984_A71C_6B9A6F90A321",
-     "url": "https://ogd.ris.bka.gv.at/Dokumente/Begut/BEGUT_F124F893_9CEA_4984_A71C_6B9A6F90A321/Materialien_0001_419C8C00_16A9_4C6E_9D68_41FE03F70F51.html",
      "abgerufen": "2026-12-14"
     },
     {
@@ -10531,12 +10495,6 @@
      "fundstelle": "BGBl. II Nr. 204/2016, RIS Dokumentnummern NOR40186250, NOR40186243, NOR40186244",
      "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Bundesnormen&Dokumentnummer=NOR40186250",
      "abgerufen": "2026-12-14"
-    },
-    {
-     "titel": "Lehrplan der Fachschule für pädagogische Assistenzberufe (einschließlich der Fachschule für Berufstätige), Anlage 1, Fassung ab 14.12.2024 (nur kurz geprüft)",
-     "fundstelle": "BGBl. II Nr. 127/2019 idF BGBl. II Nr. 368/2024, RIS Dokumentnummer NOR40267147",
-     "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Bundesnormen&Dokumentnummer=NOR40267147",
-     "abgerufen": "2026-12-14"
     }
    ]
   },
@@ -10553,12 +10511,6 @@
      "fundstelle": "BGBl. II Nr. 236/1997 in der Fassung BGBl. II Nr. 298/2024 (Anlage neu), zuletzt geändert durch BGBl. II Nr. 178/2025",
      "gilt_fuer": "9. Schulstufe; Anlage 1/PTS neu in Kraft seit 1. November 2024 (Tag nach Kundmachung), Fassung BGBl. II Nr. 178/2025 seit 1. September 2025; gilt im Schuljahr 2026/27 vollständig",
      "url": "https://ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2024_II_298/Anlagen_0001_E832871E_3F41_4651_AC0D_4857836E4169.pdf"
-    },
-    {
-     "titel": "Vorgängerfassung der Anlage (Lehrplan der Polytechnischen Schule)",
-     "fundstelle": "BGBl. II Nr. 236/1997 in der Fassung BGBl. II Nr. 348/2020",
-     "gilt_fuer": "außer Kraft durch BGBl. II Nr. 298/2024 (Anlage tritt an die Stelle der bisherigen); im Schuljahr 2026/27 nicht mehr anzuwenden",
-     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010046"
     }
    ],
    "stufen": [
@@ -11285,12 +11237,6 @@
      "fundstelle": "BGBl. II Nr. 296/2023, § 6 Abs. 8 Lehrplan 2016",
      "gilt_fuer": "klassenweise aufsteigend: 1. Klasse ab 2023/24, 2. Klasse ab 2024/25, 3. Klasse ab 2025/26, 4. Klasse ab 2026/27; im Schuljahr 2026/27 damit in allen Lehrjahren der geprüften Lehrberufe",
      "url": "https://ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2023_II_296/BGBLA_2023_II_296.html"
-    },
-    {
-     "titel": "Vorgängerfassung der Rahmenlehrpläne (vor BGBl. II Nr. 296/2023)",
-     "fundstelle": "BGBl. II Nr. 211/2016 in der Fassung bis BGBl. II Nr. 349/2020",
-     "gilt_fuer": "für die geprüften Lehrberufe im Schuljahr 2026/27 in keinem Lehrjahr mehr anzuwenden (letzte Klasse ist 2025/26 bzw. 2026/27 umgestellt)",
-     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009625"
     },
     {
      "titel": "Anlage 172, Rahmenlehrplan Einzelhandel",

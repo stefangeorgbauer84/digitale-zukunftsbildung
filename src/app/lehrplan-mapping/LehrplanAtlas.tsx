@@ -252,6 +252,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
   const [stufeId, setStufeId] = useState<string>(ALLE)
   const [filter, setFilter] = useState<string | null>(null)
   const detailRef = useRef<HTMLDivElement>(null)
+  const listeRef = useRef<HTMLDivElement>(null)
 
   // Tiefe Links wie /lehrplan-mapping#hak öffnen den passenden Reiter.
   useEffect(() => {
@@ -459,8 +460,14 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                 <strong className="font-800" style={{ color: '#4a2d8a' }}>
                   {stellen(allePunkte.length)}
                 </strong>{' '}
-                an. An {stellen(zahl.voll)} deckt Skills-UP! das Thema ab, an {stellen(zahl.gut)} den Kern, an{' '}
-                {stellen(zahl.teil)} liefert es einen Einstieg.
+                an.{' '}
+                {[
+                  zahl.voll && `An ${stellen(zahl.voll)} deckt Skills-UP! das Thema ab.`,
+                  zahl.gut && `An ${stellen(zahl.gut)} deckt es den Kern ab.`,
+                  zahl.teil && `An ${stellen(zahl.teil)} liefert es einen Einstieg.`,
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
                 {mitEntwurf &&
                   entwurfPunkte > 0 &&
                   ` ${entwurfPunkte} der Stellen stammen aus dem Lehrplanentwurf 2027.`}
@@ -493,31 +500,34 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                     Am stärksten passen
                   </h3>
                   <ul className="mt-3 space-y-3">
-                    {typ.empfehlung.map((e) => {
-                      const m = MODUL_BY_SLUG.get(e.modul)
-                      const s = typ.stufen.find((x) => x.id === e.stufe)
-                      return (
-                        <li
-                          key={`${e.modul}-${e.stufe}`}
-                          className="border-l-4 pl-4"
-                          style={{ borderColor: '#2A8A76' }}
-                        >
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setStufeId(e.stufe)
-                              setFilter(e.modul)
-                            }}
-                            className="text-left font-body font-800 underline-offset-2 hover:underline"
-                            style={{ color: '#1E6B5B' }}
+                    {typ.empfehlung
+                      .filter((e) => typ.stufen.some((x) => x.id === e.stufe && zelle(punkteVon(x), e.modul).grad))
+                      .map((e) => {
+                        const m = MODUL_BY_SLUG.get(e.modul)
+                        const s = typ.stufen.find((x) => x.id === e.stufe)
+                        return (
+                          <li
+                            key={`${e.modul}-${e.stufe}`}
+                            className="border-l-4 pl-4"
+                            style={{ borderColor: '#2A8A76' }}
                           >
-                            {m?.titel}
-                            {s ? `, ${s.label}` : ''}
-                          </button>
-                          <p className="font-body text-sm text-gray-700">{e.warum}</p>
-                        </li>
-                      )
-                    })}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setStufeId(e.stufe)
+                                setFilter(e.modul)
+                                listeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                              }}
+                              className="text-left font-body font-800 underline-offset-2 hover:underline"
+                              style={{ color: '#1E6B5B' }}
+                            >
+                              {m?.titel}
+                              {s ? `, ${s.label}` : ''}
+                            </button>
+                            <p className="font-body text-sm text-gray-700">{e.warum}</p>
+                          </li>
+                        )
+                      })}
                   </ul>
                 </div>
               )}
@@ -644,7 +654,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
           </div>
 
           {/* Lehrplanpunkte einer Stufe */}
-          <div className="mt-14 max-w-4xl" aria-live="polite">
+          <div ref={listeRef} className="mt-14 max-w-4xl scroll-mt-20" aria-live="polite">
             <div className="flex flex-col gap-4 border-b border-gray-200 pb-4 md:flex-row md:items-end md:justify-between">
               <h3 className="font-heading text-2xl font-bold" style={{ color: '#1a1040' }}>
                 Was im Lehrplan steht
@@ -664,7 +674,12 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                     key={s.id}
                     type="button"
                     aria-pressed={s.id === (stufe?.id ?? ALLE)}
-                    onClick={() => setStufeId(s.id)}
+                    onClick={() => {
+                      setStufeId(s.id)
+                      // Modulfilter nur behalten, wenn er in dieser Stufe Stellen hat.
+                      const st = typ.stufen.find((x) => x.id === s.id)
+                      if (filter && st && !zelle(punkteVon(st), filter).grad) setFilter(null)
+                    }}
                     className="rounded-full border px-3 py-1 font-body text-sm font-700"
                     style={
                       s.id === (stufe?.id ?? ALLE)
@@ -690,8 +705,8 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
             {sichtbar.length === 0 && (
               <p className="mt-6 font-body text-gray-700">
                 {stufe
-                  ? 'In dieser Stufe trifft der Filter keinen Lehrplanpunkt. Wählen Sie eine andere Stufe oder zeigen Sie alle Punkte.'
-                  : 'Der Filter trifft keinen Lehrplanpunkt. Zeigen Sie alle Punkte.'}
+                  ? 'Wählen Sie eine andere Stufe, um die Stellen zu diesem Modul zu sehen.'
+                  : 'Wählen Sie ein Feld in der Übersicht, um die passenden Stellen zu sehen.'}
               </p>
             )}
 
@@ -818,7 +833,9 @@ function PunktZeile({ p }: { p: Punkt }) {
         </p>
       )}
 
-      <p data-fundstelle className="mt-3 font-body text-sm text-gray-700 [overflow-wrap:anywhere]">{p.fundstelle}</p>
+      <p data-fundstelle className="mt-3 font-body text-sm text-gray-700 [overflow-wrap:anywhere]">
+        {p.fundstelle}
+      </p>
       <p className="mt-1 font-body text-sm [overflow-wrap:anywhere]">
         <a
           href={p.beleg.url}

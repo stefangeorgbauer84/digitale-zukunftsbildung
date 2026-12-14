@@ -67,6 +67,25 @@ function datum(iso: string): string {
   return `${t}. ${monate[m - 1]} ${j}`
 }
 
+// Kernaussage je Schulform für den Seitenkopf, abgeleitet aus den stärksten Treffern im Mapping.
+const STAERKEN: [string, string][] = [
+  [
+    'Mittelschule und AHS-Unterstufe, 4. Klasse',
+    'Konsumfallen, Phishing und Finfluencer decken das Übergreifende Thema Wirtschafts-, Finanz- und Verbraucherbildung ab.',
+  ],
+  ['AHS-Oberstufe', 'Sparen, Investieren und Altersvorsorge, von der 5. bis zur 8. Klasse.'],
+  [
+    'Handelsakademie',
+    'Steuern, Finanzplanung und Schulden in Betriebswirtschaft, dazu der geplante Gegenstand Economic & Financial Literacy (Entwurf 2027).',
+  ],
+  [
+    'Handelsschule',
+    'Die meisten Treffer aller Schulformen: Ratenkauf, Sparen und Schulden, auch in der geplanten Projektwerkstatt (Entwurf 2027).',
+  ],
+  ['HTL, HLW und Tourismusschulen', 'Gehalt, Steuern und Versicherungen für den Berufseinstieg.'],
+  ['Polytechnische Schule und Berufsschule', 'Erstes Gehalt, Lohnzettel, Haushaltsplan und Schulden zum Berufsstart.'],
+]
+
 export default function LehrplanMappingPage() {
   const punkte = daten.schultypen.flatMap((t) => t.stufen.flatMap((s) => s.faecher.flatMap((f) => f.punkte)))
   const lehrplaene = new Map<string, { titel: string; fundstelle: string; schultypen: string[] }>()
@@ -89,22 +108,25 @@ export default function LehrplanMappingPage() {
               className="max-w-4xl font-heading text-4xl font-bold leading-[1.08] md:text-6xl"
               style={{ color: '#1a1040' }}
             >
-              Wo Skills-UP! im Lehrplan steht
+              Finanzbildung steht im Lehrplan. Skills-UP! liefert den Unterricht dazu.
             </h1>
             <p className="mt-6 max-w-3xl font-body text-lg leading-relaxed text-gray-700 md:text-xl">
-              Für elf Schultypen, von der 4. Klasse Mittelschule bis zur Berufsschule: welche Lehrplanpunkte zur
-              Wirtschafts- und Finanzbildung gehören und welche der {MODULE.length} Module, {SIMULATIONEN.length}{' '}
-              Simulationen und {UEBUNGEN.length} Übungsblätter dazu passen. Jede Zuordnung nennt ihre Fundstelle im
-              Lehrplan.
+              {punkte.length} Lehrplanstellen in elf Schultypen, jede mit Wortlaut, Link zum Lehrplan und passendem
+              Material. Hier ist Skills-UP! am stärksten:
             </p>
-            <p className="mt-4 max-w-3xl font-body text-gray-700">
-              Ausgewertet wurden {lehrplaene.size} Lehrpläne. An {punkte.length} Stellen setzt Skills-UP! mit fertigem
-              Material an, jede mit Wortlaut, Fundstelle und Link zum Lehrplan. Stand {datum(daten.stand)}.
-            </p>
-            <p className="mt-6 max-w-3xl font-body text-gray-700">
-              In der Übersicht steht jede Schulform in einer Zeile und jedes Modul in einer Spalte. Die Zahl im Feld
-              sagt, an wie vielen Stellen im Lehrplan das Modul passt. Ein Klick zeigt diese Stellen mit dem Wortlaut
-              aus dem Lehrplan, einem Link zur Seite im Lehrplan und dem, was Skills-UP! dort bietet.
+            <dl className="mt-8 grid max-w-6xl gap-x-10 gap-y-5 font-body md:grid-cols-2">
+              {STAERKEN.map(([wer, was]) => (
+                <div key={wer} className="border-l-2 pl-4" style={{ borderColor: '#9b7ed4' }}>
+                  <dt className="font-heading text-lg font-bold" style={{ color: '#4a2d8a' }}>
+                    {wer}
+                  </dt>
+                  <dd className="text-gray-700">{was}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-8 max-w-3xl font-body text-sm text-gray-600">
+              Jede Zeile der Übersicht ist eine Schulform, jede Spalte ein Modul, die Zahl im Feld die Zahl der
+              passenden Stellen im Lehrplan. {lehrplaene.size} Lehrpläne, Stand {datum(daten.stand)}.
             </p>
           </div>
         </section>
