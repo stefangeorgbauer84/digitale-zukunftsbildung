@@ -101,32 +101,11 @@ export default function LehrplanMappingPage() {
               Ausgewertet wurden {lehrplaene.size} Lehrpläne. An {punkte.length} Stellen setzt Skills-UP! mit fertigem
               Material an, jede mit Wortlaut, Fundstelle und Link zum Lehrplan. Stand {datum(daten.stand)}.
             </p>
-            <ol
-              className="mt-10 grid max-w-6xl gap-6 font-body text-gray-800 md:grid-cols-3"
-              aria-label="So nutzen Sie diese Seite"
-            >
-              {[
-                [
-                  'Schultyp finden',
-                  'In der Übersicht steht jede Schulform in einer Zeile und jedes Skills-UP!-Modul in einer Spalte.',
-                ],
-                [
-                  'Feld anklicken',
-                  'Die Zahl im Feld sagt, an wie vielen Stellen im Lehrplan das Modul passt. Der Klick zeigt genau diese Stellen.',
-                ],
-                [
-                  'Im Lehrplan nachlesen',
-                  'Jede Stelle zeigt den Wortlaut aus dem Lehrplan, die Fundstelle, einen Link auf die Seite im Lehrplan und das passende Material.',
-                ],
-              ].map(([titel, text], i) => (
-                <li key={titel} className="border-t-2 pt-3" style={{ borderColor: '#9b7ed4' }}>
-                  <span className="font-heading text-lg font-bold" style={{ color: '#4a2d8a' }}>
-                    {i + 1}. {titel}
-                  </span>
-                  <p className="mt-1 text-sm leading-relaxed">{text}</p>
-                </li>
-              ))}
-            </ol>
+            <p className="mt-6 max-w-3xl font-body text-gray-700">
+              In der Übersicht steht jede Schulform in einer Zeile und jedes Modul in einer Spalte. Die Zahl im Feld
+              sagt, an wie vielen Stellen im Lehrplan das Modul passt. Ein Klick zeigt diese Stellen mit dem Wortlaut
+              aus dem Lehrplan, einem Link zur Seite im Lehrplan und dem, was Skills-UP! dort bietet.
+            </p>
           </div>
         </section>
 

@@ -753,16 +753,14 @@ function ModulFokus({
   const blaetter = UEBUNGEN.filter((x) => x.modul === modul)
   const z = zaehle(punkte)
   return (
-    <div className="mt-6 rounded-2xl p-6 font-body md:p-8" style={{ background: '#f3f1f9' }}>
+    <div className="mt-8 border-l-2 pl-5 font-body" style={{ borderColor: '#4a2d8a' }}>
       <p className="font-heading text-xl font-bold" style={{ color: '#1a1040' }}>
         {m.titel} im Lehrplan {ort}
       </p>
-      <p className="mt-3 text-gray-800">
-        <strong className="font-800">Darum geht es im Modul:</strong> {m.inhalt}.
-      </p>
+      <p className="mt-3 text-gray-800">Im Modul geht es um {m.inhalt}.</p>
       {(sims.length > 0 || blaetter.length > 0) && (
         <p className="mt-2 text-gray-800">
-          <strong className="font-800">Dazu gibt es:</strong>{' '}
+          Dazu gehören{' '}
           {sims.length > 0 &&
             `${sims.length === 1 ? 'die Simulation' : 'die Simulationen'} ${sims.map((x) => x.titel).join(', ')}`}
           {sims.length > 0 && blaetter.length > 0 && ' sowie '}
@@ -772,7 +770,7 @@ function ModulFokus({
         </p>
       )}
       <p className="mt-2 text-gray-800">
-        <strong className="font-800">Im Lehrplan:</strong> Das Modul setzt hier an {stellen(punkte.length)} an
+        Das Modul setzt hier an {stellen(punkte.length)} an
         {punkte.length > 0 &&
           ` (${[
             z.voll && `an ${z.voll} deckt es das Thema ab`,
@@ -781,8 +779,7 @@ function ModulFokus({
           ]
             .filter(Boolean)
             .join(', ')})`}
-        . Unten steht jede Stelle mit dem Wortlaut aus dem Lehrplan, der Fundstelle, einem Link zum Nachlesen und dem,
-        was Skills-UP! dort konkret leistet.
+        .
       </p>
       <button
         type="button"
@@ -812,21 +809,14 @@ function PunktZeile({ p }: { p: Punkt }) {
       </div>
 
       {p.zitat ? (
-        <figure className="mt-3">
-          <figcaption className="font-body text-xs font-800 text-gray-600">Im Lehrplan steht wörtlich</figcaption>
-          <blockquote className="mt-1 border-l-2 pl-3 font-body text-gray-800" style={{ borderColor: '#cbbfe8' }}>
-            „{p.zitat}“
-          </blockquote>
-        </figure>
+        <blockquote className="mt-2 font-body italic text-gray-700">„{p.zitat}“</blockquote>
       ) : (
         <p className="mt-3 font-body text-sm text-gray-700">
           Sammelpunkt: fasst mehrere Stellen dieses Fachs zusammen.
         </p>
       )}
 
-      <p className="mt-3 font-body text-sm text-gray-700 [overflow-wrap:anywhere]">
-        <span className="font-800">Fundstelle:</span> {p.fundstelle}
-      </p>
+      <p className="mt-3 font-body text-sm text-gray-700 [overflow-wrap:anywhere]">{p.fundstelle}</p>
       <p className="mt-1 font-body text-sm [overflow-wrap:anywhere]">
         <a
           href={p.beleg.url}
@@ -842,9 +832,8 @@ function PunktZeile({ p }: { p: Punkt }) {
         <span className="block text-gray-600">{p.beleg.dokument}</span>
       </p>
 
-      <div className="mt-3 rounded-xl px-4 py-3 font-body text-sm" style={{ background: '#f7f5fc' }}>
-        <p className="font-800 text-gray-900">Das bietet Skills-UP! hier</p>
-        <p className="mt-1 text-gray-900">{p.mehrwert}</p>
+      <div className="mt-3 font-body text-sm">
+        <p className="text-base text-gray-900">{p.mehrwert}</p>
         <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr]">
           {p.module.length > 0 && (
             <>
