@@ -2,7 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MODULE, MODUL_BY_SLUG, SIM_BY_KEY, UEBUNG_BY_ID, WELTEN, type Welt } from './daten/inventar'
-import { GRAD_RANG, GRAD_TEXT, type Grad, type MappingDaten, type Punkt, type Schultyp, type Stufe } from './daten/typen'
+import {
+  GRAD_RANG,
+  GRAD_TEXT,
+  type Grad,
+  type MappingDaten,
+  type Punkt,
+  type Schultyp,
+  type Stufe,
+} from './daten/typen'
 
 /** Sonderfilter: Lehrplanpunkte ohne passendes Material. */
 const OHNE = '__ohne'
@@ -100,7 +108,11 @@ function ZellKnopf({
 }) {
   if (!z.grad) {
     return (
-      <span className="block h-9 rounded-md border border-dashed" style={{ borderColor: '#e4e0ee' }} aria-hidden="true" />
+      <span
+        className="block h-9 rounded-md border border-dashed"
+        style={{ borderColor: '#e4e0ee' }}
+        aria-hidden="true"
+      />
     )
   }
   const f = FARBE[z.grad]
@@ -129,19 +141,8 @@ function ohneEntwurf(t: Schultyp): Schultyp {
   return { ...t, stufen: t.stufen.map((s) => ({ ...s, faecher: s.faecher.filter((f) => !f.entwurf) })) }
 }
 
-// Startstufe: die mit den meisten Punkten, zu denen es Material gibt.
-function startStufe(t: Schultyp): string {
-  let ziel = t.stufen[0]?.id ?? ''
-  let best = -1
-  for (const s of t.stufen) {
-    const n = punkteVon(s).filter((p) => p.grad !== 'keine').length
-    if (n > best) {
-      best = n
-      ziel = s.id
-    }
-  }
-  return ziel
-}
+// Stufenwahl "alle": alle Stufen eines Schultyps untereinander (Standard, steht so auch ohne JavaScript im HTML).
+const ALLE = '__alle'
 
 function hatEntwurf(t: Schultyp): boolean {
   return t.stufen.some((s) => s.faecher.some((f) => f.entwurf))
@@ -149,7 +150,10 @@ function hatEntwurf(t: Schultyp): boolean {
 
 function EntwurfSchalter({ id, an, setAn }: { id: string; an: boolean; setAn: (v: boolean) => void }) {
   return (
-    <label htmlFor={id} className="inline-flex cursor-pointer items-center gap-2 font-body text-sm font-700 text-gray-800">
+    <label
+      htmlFor={id}
+      className="inline-flex cursor-pointer items-center gap-2 font-body text-sm font-700 text-gray-800"
+    >
       <input
         id={id}
         type="checkbox"
@@ -171,7 +175,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
 
   const [typId, setTypId] = useState(START)
   const typ = typById.get(typId) ?? typen[0]
-  const [stufeId, setStufeId] = useState<string>(() => startStufe(typ))
+  const [stufeId, setStufeId] = useState<string>(ALLE)
   const [filter, setFilter] = useState<string | null>(null)
   const detailRef = useRef<HTMLDivElement>(null)
 
@@ -182,7 +186,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
       const t = stammById.get(id)
       if (t) {
         setTypId(id)
-        setStufeId(startStufe(t))
+        setStufeId(ALLE)
         setFilter(null)
       }
     }
@@ -197,7 +201,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
     setTypId(id)
     const modul = opts?.modul ?? null
     // Mit Modulfilter: die Stufe mit dem stärksten Treffer zuerst zeigen.
-    let ziel = startStufe(t)
+    let ziel = ALLE
     if (modul) {
       let best = -1
       for (const s of t.stufen) {
@@ -215,22 +219,31 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
     if (opts?.scrollen) detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const stufe = typ.stufen.find((s) => s.id === stufeId) ?? typ.stufen[0]
+  const stufe = stufeId === ALLE ? null : (typ.stufen.find((s) => s.id === stufeId) ?? null)
   const allePunkte = typ.stufen.flatMap(punkteVon)
   const zahl = zaehle(allePunkte)
   const mitMaterial = zahl.voll + zahl.gut + zahl.teil
   const stamm = stammById.get(typ.schultyp_id) ?? typ
   const entwurfPunkte = stamm.stufen.flatMap((s) => s.faecher.filter((f) => f.entwurf).flatMap((f) => f.punkte)).length
 
-  const gefilterteFaecher = (stufe?.faecher ?? [])
-    .map((f) => ({
-      fach: f.fach,
-      entwurf: f.entwurf,
-      punkte: f.punkte.filter((p) =>
-        !filter ? true : filter === OHNE ? p.grad === 'keine' : p.grad !== 'keine' && trifftModul(p, filter),
-      ),
+  const sichtbar = (stufe ? [stufe] : typ.stufen)
+    .map((st) => ({
+      id: st.id,
+      label: st.label,
+      faecher: st.faecher
+        .map((f) => ({
+          fach: f.fach,
+          entwurf: f.entwurf,
+          punkte: f.punkte.filter((p) =>
+            !filter ? true : filter === OHNE ? p.grad === 'keine' : p.grad !== 'keine' && trifftModul(p, filter),
+          ),
+        }))
+        .filter((f) => f.punkte.length),
     }))
-    .filter((f) => f.punkte.length)
+    .filter((st) => st.faecher.length)
+  const mehrereStufen = sichtbar.length > 1 || (!stufe && typ.stufen.length > 1)
+  const FachTitel = mehrereStufen ? 'h5' : 'h4'
+  const quellenMitUrl = typ.quellen.filter((q) => /^https?:\/\//.test(q.url))
 
   const filterName = filter === OHNE ? 'Lehrplanpunkte ohne Material' : filter ? MODUL_BY_SLUG.get(filter)?.titel : null
 
@@ -241,7 +254,11 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <h2 id="ueberblick-titel" className="font-heading text-2xl font-bold md:text-3xl" style={{ color: '#1a1040' }}>
+              <h2
+                id="ueberblick-titel"
+                className="font-heading text-2xl font-bold md:text-3xl"
+                style={{ color: '#1a1040' }}
+              >
                 Alle Schultypen auf einen Blick
               </h2>
               <p className="mt-2 font-body text-gray-700">
@@ -289,6 +306,9 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                         >
                           {t.kurzname}
                         </button>
+                        {mitEntwurf && hatEntwurf(stammById.get(t.schultyp_id) ?? t) && (
+                          <span className="block font-body text-xs font-600 text-gray-600">inkl. Entwurf 2027</span>
+                        )}
                       </th>
                       {MODULE.map((m) => (
                         <td key={m.slug} className="w-12 p-0">
@@ -351,7 +371,11 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             {/* Steckbrief */}
             <div className="min-w-0">
-              <h2 id="schultyp-titel" className="font-heading text-3xl font-bold leading-tight" style={{ color: '#1a1040' }}>
+              <h2
+                id="schultyp-titel"
+                className="font-heading text-3xl font-bold leading-tight"
+                style={{ color: '#1a1040' }}
+              >
                 {typ.name}
               </h2>
               <p className="mt-3 font-body text-lg leading-relaxed text-gray-700">{typ.beschreibung}</p>
@@ -359,9 +383,11 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                 <strong className="font-800" style={{ color: '#4a2d8a' }}>
                   {allePunkte.length} Lehrplanpunkte
                 </strong>{' '}
-                zur Wirtschafts- und Finanzbildung, davon {mitMaterial} mit passendem Skills-UP!-Material ({zahl.voll} voll,{' '}
-                {zahl.gut} gut, {zahl.teil} teilweise) und {zahl.keine} ohne.
-                {mitEntwurf && entwurfPunkte > 0 && ` ${entwurfPunkte} der Punkte stammen aus dem Lehrplanentwurf 2027.`}
+                zur Wirtschafts- und Finanzbildung, davon {mitMaterial} mit passendem Skills-UP!-Material ({zahl.voll}{' '}
+                voll, {zahl.gut} gut, {zahl.teil} teilweise) und {zahl.keine} ohne.
+                {mitEntwurf &&
+                  entwurfPunkte > 0 &&
+                  ` ${entwurfPunkte} der Punkte stammen aus dem Lehrplanentwurf 2027.`}
               </p>
 
               {typ.hinweis && (
@@ -385,7 +411,11 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                       const m = MODUL_BY_SLUG.get(e.modul)
                       const s = typ.stufen.find((x) => x.id === e.stufe)
                       return (
-                        <li key={`${e.modul}-${e.stufe}`} className="border-l-4 pl-4" style={{ borderColor: '#2A8A76' }}>
+                        <li
+                          key={`${e.modul}-${e.stufe}`}
+                          className="border-l-4 pl-4"
+                          style={{ borderColor: '#2A8A76' }}
+                        >
                           <button
                             type="button"
                             onClick={() => {
@@ -413,20 +443,48 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                 <ul className="mt-3 space-y-3 font-body text-sm text-gray-700">
                   {typ.lehrplaene.map((l) => (
                     <li key={`${l.url}-${l.titel}`}>
-                      <a
-                        href={l.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-700 underline underline-offset-2"
-                        style={{ color: '#4a2d8a' }}
-                      >
-                        {l.titel}
-                      </a>
+                      {l.url ? (
+                        <a
+                          href={l.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-700 underline underline-offset-2"
+                          style={{ color: '#4a2d8a' }}
+                        >
+                          {l.titel}
+                        </a>
+                      ) : (
+                        <span className="font-700 text-gray-900">{l.titel}</span>
+                      )}
                       <span className="block">{l.fundstelle}</span>
                       {l.gilt_fuer && <span className="block text-gray-600">{l.gilt_fuer}</span>}
                     </li>
                   ))}
                 </ul>
+                {quellenMitUrl.length > 0 && (
+                  <details className="mt-4 font-body text-sm text-gray-700">
+                    <summary className="cursor-pointer font-700" style={{ color: '#4a2d8a' }}>
+                      Alle {quellenMitUrl.length} Quellen für {typ.kurzname}
+                    </summary>
+                    <ul className="mt-2 space-y-2">
+                      {quellenMitUrl.map((q) => (
+                        <li key={`${q.url}-${q.titel}`}>
+                          <a
+                            href={q.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="break-words font-700 underline underline-offset-2"
+                            style={{ color: '#4a2d8a' }}
+                          >
+                            {q.titel}
+                          </a>
+                          {q.fundstelle && <span className="block">{q.fundstelle}</span>}
+                          {q.abgerufen && <span className="block text-gray-600">abgerufen {q.abgerufen}</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
               </div>
             </div>
 
@@ -435,9 +493,13 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
               <h3 className="font-heading text-xl font-bold" style={{ color: '#1a1040' }}>
                 Welches Modul in welcher Stufe
               </h3>
-              <p className="mt-1 font-body text-sm text-gray-700">Klick auf eine Zelle zeigt die Lehrplanpunkte darunter.</p>
+              <p className="mt-1 font-body text-sm text-gray-700">
+                Klick auf eine Zelle zeigt die Lehrplanpunkte darunter.
+              </p>
               <div className="mt-4 overflow-x-auto">
-                <table className={`${typ.stufen.length > 3 ? 'w-full' : 'w-auto'} border-separate border-spacing-1 font-body`}>
+                <table
+                  className={`${typ.stufen.length > 3 ? 'w-full' : 'w-auto'} border-separate border-spacing-1 font-body`}
+                >
                   <caption className="sr-only">Abdeckung je Modul und Schulstufe für {typ.name}</caption>
                   <thead>
                     <tr>
@@ -445,7 +507,11 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                         Modul
                       </th>
                       {typ.stufen.map((s) => (
-                        <th key={s.id} scope="col" className={`${typ.stufen.length > 3 ? 'min-w-[3rem]' : 'min-w-[6.5rem]'} px-0.5 text-center text-xs font-700 leading-tight text-gray-700`}>
+                        <th
+                          key={s.id}
+                          scope="col"
+                          className={`${typ.stufen.length > 3 ? 'min-w-[3rem]' : 'min-w-[6.5rem]'} px-0.5 text-center text-xs font-700 leading-tight text-gray-700`}
+                        >
                           {s.label.replace(/\s*\(.*\)$/, '')}
                         </th>
                       ))}
@@ -520,18 +586,27 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
           <div className="mt-14 max-w-4xl" aria-live="polite">
             <div className="flex flex-col gap-4 border-b border-gray-200 pb-4 md:flex-row md:items-end md:justify-between">
               <h3 className="font-heading text-2xl font-bold" style={{ color: '#1a1040' }}>
-                Lehrplanpunkte {stufe ? `im Bereich ${stufe.label}` : ''}
+                Lehrplanpunkte{' '}
+                {stufe
+                  ? `im Bereich ${stufe.label}`
+                  : typ.stufen.length > 1
+                    ? 'aller Stufen'
+                    : `im Bereich ${typ.stufen[0]?.label ?? ''}`}
               </h3>
-              <div className={`flex flex-wrap gap-2 ${typ.stufen.length < 2 ? 'hidden' : ''}`} role="group" aria-label="Stufe wählen">
-                {typ.stufen.map((s) => (
+              <div
+                className={`flex flex-wrap gap-2 ${typ.stufen.length < 2 ? 'hidden' : ''}`}
+                role="group"
+                aria-label="Stufe wählen"
+              >
+                {[{ id: ALLE, label: 'Alle Stufen' }, ...typ.stufen].map((s) => (
                   <button
                     key={s.id}
                     type="button"
-                    aria-pressed={s.id === stufe?.id}
+                    aria-pressed={s.id === (stufe?.id ?? ALLE)}
                     onClick={() => setStufeId(s.id)}
                     className="rounded-full border px-3 py-1 font-body text-sm font-700"
                     style={
-                      s.id === stufe?.id
+                      s.id === (stufe?.id ?? ALLE)
                         ? { background: '#1a1040', borderColor: '#1a1040', color: '#ffffff' }
                         : { background: '#ffffff', borderColor: '#d9d3ea', color: '#1a1040' }
                     }
@@ -558,30 +633,47 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
               </p>
             )}
 
-            {gefilterteFaecher.length === 0 && (
+            {sichtbar.length === 0 && (
               <p className="mt-6 font-body text-gray-700">
-                In dieser Stufe trifft der Filter keinen Lehrplanpunkt. Wählen Sie eine andere Stufe oder zeigen Sie alle Punkte.
+                {stufe
+                  ? 'In dieser Stufe trifft der Filter keinen Lehrplanpunkt. Wählen Sie eine andere Stufe oder zeigen Sie alle Punkte.'
+                  : 'Der Filter trifft keinen Lehrplanpunkt. Zeigen Sie alle Punkte.'}
               </p>
             )}
 
-            {gefilterteFaecher.map((f) => (
-              <div key={f.fach} className="mt-8">
-                <h4 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-heading text-lg font-bold" style={{ color: '#4a2d8a' }}>
-                  <span>{f.fach}</span>
-                  {f.entwurf && (
-                    <span
-                      className="rounded-full border px-2.5 py-0.5 font-body text-xs font-800"
-                      style={{ borderColor: '#9b84d6', color: '#1a1040', background: '#f3f1f9' }}
+            {sichtbar.map((st) => (
+              <div key={st.id}>
+                {mehrereStufen && (
+                  <h4
+                    className="mt-12 border-b-2 pb-1 font-heading text-xl font-bold"
+                    style={{ color: '#1a1040', borderColor: '#e3dbf4' }}
+                  >
+                    {st.label}
+                  </h4>
+                )}
+                {st.faecher.map((f) => (
+                  <div key={f.fach} className="mt-8">
+                    <FachTitel
+                      className="flex flex-wrap items-center gap-x-3 gap-y-1 font-heading text-lg font-bold"
+                      style={{ color: '#4a2d8a' }}
                     >
-                      Lehrplanentwurf 2027, noch nicht in Kraft
-                    </span>
-                  )}
-                </h4>
-                <ol className="mt-3 space-y-5">
-                  {f.punkte.map((p) => (
-                    <PunktZeile key={p.id} p={p} />
-                  ))}
-                </ol>
+                      <span>{f.fach}</span>
+                      {f.entwurf && (
+                        <span
+                          className="rounded-full border px-2.5 py-0.5 font-body text-xs font-800"
+                          style={{ borderColor: '#9b84d6', color: '#1a1040', background: '#f3f1f9' }}
+                        >
+                          Lehrplanentwurf 2027, noch nicht in Kraft
+                        </span>
+                      )}
+                    </FachTitel>
+                    <ol className="mt-3 space-y-5">
+                      {f.punkte.map((p) => (
+                        <PunktZeile key={p.id} p={p} />
+                      ))}
+                    </ol>
+                  </div>
+                ))}
               </div>
             ))}
 

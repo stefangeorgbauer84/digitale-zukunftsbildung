@@ -19,7 +19,7 @@
      "titel": "Lehrplan der Mittelschule, Fassung vor BGBl. II Nr. 1/2023 (Vorgängerfassung)",
      "fundstelle": "BGBl. II Nr. 185/2012, Anlage 1, in der Fassung BGBl. II Nr. 267/2022",
      "gilt_fuer": "4. Klassen bis einschließlich Schuljahr 2025/26; nicht Teil dieses Befunds und nicht ausgewertet",
-     "url": ""
+     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007850&FassungVom=2022-12-31"
     }
    ],
    "stufen": [
@@ -361,8 +361,8 @@
         },
         {
          "id": "ms-4-gpb-2",
-         "lehrplanpunkt": "Zweite Republik: österreichisches Modell der Interessensvertretung und Sozialpartnerschaft mit Arbeiterkammer, Gewerkschaften, Wirtschaftskammer, Landwirtschaftskammer",
-         "zitat": "österreichisches Modell der Interessensvertretung und Sozialpartnerschaft unter Bezugnahme auf Arbeiterkammer, Gewerkschaften, Wirtschaftskammer und Landwirtschaftskammer",
+         "lehrplanpunkt": "Zweite Republik: österreichisches Modell der Interessensvertretung und Sozialpartnerschaft (Kammern und Gewerkschaften)",
+         "zitat": "österreichisches Modell der Interessensvertretung und Sozialpartnerschaft",
          "fundstelle": "Anlage 1, Achter Teil, A. Pflichtgegenstände, Geschichte und Politische Bildung, 4. Klasse, Anwendungsbereiche, Zweite Republik Österreich",
          "grad": "teil",
          "module": [
@@ -374,7 +374,7 @@
          "uebungen": [
           "ue-2.2"
          ],
-         "begruendung": "Kollektivvertrag als Ergebnis der Sozialpartnerschaft, Betriebsrat und AK kommen in Gehalt und Einkommen vor, die Wirtschaftskammer und der historische Hintergrund nicht."
+         "begruendung": "Kollektivvertrag als Ergebnis der Sozialpartnerschaft, Betriebsrat und AK kommen in Gehalt und Einkommen vor, die übrigen Kammern und der historische Hintergrund nicht."
         },
         {
          "id": "ms-4-gpb-3",
@@ -1025,8 +1025,8 @@
         },
         {
          "id": "ahs-us-4-gpb-2",
-         "lehrplanpunkt": "Zweite Republik: österreichisches Modell der Interessensvertretung und Sozialpartnerschaft mit Arbeiterkammer, Gewerkschaften, Wirtschaftskammer, Landwirtschaftskammer",
-         "zitat": "österreichisches Modell der Interessensvertretung und Sozialpartnerschaft unter Bezugnahme auf Arbeiterkammer, Gewerkschaften, Wirtschaftskammer und Landwirtschaftskammer",
+         "lehrplanpunkt": "Zweite Republik: österreichisches Modell der Interessensvertretung und Sozialpartnerschaft (Kammern und Gewerkschaften)",
+         "zitat": "österreichisches Modell der Interessensvertretung und Sozialpartnerschaft",
          "fundstelle": "Anlage A, Achter Teil, A. Pflichtgegenstände, 1. Unterstufe, Geschichte und Politische Bildung, 4. Klasse, Anwendungsbereiche, Zweite Republik Österreich",
          "grad": "teil",
          "module": [
@@ -1038,7 +1038,7 @@
          "uebungen": [
           "ue-2.2"
          ],
-         "begruendung": "Kollektivvertrag als Ergebnis der Sozialpartnerschaft, Betriebsrat und AK kommen in Gehalt und Einkommen vor, die Wirtschaftskammer und der historische Hintergrund nicht."
+         "begruendung": "Kollektivvertrag als Ergebnis der Sozialpartnerschaft, Betriebsrat und AK kommen in Gehalt und Einkommen vor, die übrigen Kammern und der historische Hintergrund nicht."
         },
         {
          "id": "ahs-us-4-gpb-3",

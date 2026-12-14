@@ -34,7 +34,8 @@ const zaehlung = {}
 for (const t of daten.schultypen) {
   const z = (zaehlung[t.schultyp_id] = { voll: 0, gut: 0, teil: 0, keine: 0 })
   if (!t.name || !t.beschreibung) f(`${t.schultyp_id}: Name oder Beschreibung leer`)
-  if (!t.lehrplaene.some((l) => /^https:\/\//.test(l.url))) f(`${t.schultyp_id}: kein Lehrplan mit https-URL`)
+  if (!t.lehrplaene.length) f(`${t.schultyp_id}: kein Lehrplan`)
+  for (const l of t.lehrplaene) if (!/^https:\/\//.test(l.url)) f(`${t.schultyp_id}: Lehrplan ohne https-URL: ${l.titel}`)
   if (!t.stufen.length) f(`${t.schultyp_id}: keine Stufen`)
   for (const e of t.empfehlung) {
     if (!MODULE.has(e.modul)) f(`${t.schultyp_id}: Empfehlung mit unbekanntem Modul ${e.modul}`)
