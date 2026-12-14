@@ -8,17 +8,18 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+// Reiternamen wie in features/PROJ-4-lehrplan-atlas/spec.md.
 const REIHENFOLGE = [
-  ['ms', 'Mittelschule'],
-  ['ahs-us', 'AHS-Unterstufe'],
+  ['ms', 'Mittelschule (4. Klasse)'],
+  ['ahs-us', 'AHS-Unterstufe (4. Klasse)'],
   ['ahs', 'AHS-Oberstufe'],
   ['hak', 'HAK'],
   ['has', 'HAS'],
   ['htl', 'HTL'],
-  ['hlw', 'HLW und FW'],
-  ['tourismus', 'Tourismus'],
+  ['hlw', 'HLW und Fachschule für wirtschaftliche Berufe'],
+  ['tourismus', 'Tourismusschulen'],
   ['bafep', 'BAfEP und BASOP'],
-  ['pts', 'PTS'],
+  ['pts', 'Polytechnische Schule'],
   ['berufsschule', 'Berufsschule'],
 ]
 
@@ -94,13 +95,13 @@ const schultypen = REIHENFOLGE.filter(([id]) => !teilweise || existsSync(join(di
     })),
     empfehlung: (roh.empfehlung ?? []).map((e) => ({ modul: text(e.modul), stufe: text(e.stufe), warum: text(e.warum) })),
     luecken: liste(roh.luecken),
-    quellen: (roh.quellen ?? []).map((q) => ({
+    // Nur öffentliche Quellen mit Webadresse; Rechercheannahmen bleiben in den Befunden (interne Notizen).
+    quellen: (roh.quellen ?? []).filter((q) => /^https?:\/\//.test(text(q.url))).map((q) => ({
       titel: text(q.titel),
       fundstelle: text(q.fundstelle),
       url: text(q.url),
       abgerufen: text(q.abgerufen),
     })),
-    annahmen: liste(roh.annahmen),
   }
 })
 

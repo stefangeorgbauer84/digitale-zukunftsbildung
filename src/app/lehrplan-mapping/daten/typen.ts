@@ -58,7 +58,6 @@ export interface Schultyp {
   empfehlung: Empfehlung[]
   luecken: string[]
   quellen: Quelle[]
-  annahmen: string[]
 }
 
 export interface MappingDaten {

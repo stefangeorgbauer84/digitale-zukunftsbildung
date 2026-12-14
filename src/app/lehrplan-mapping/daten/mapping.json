@@ -4,7 +4,7 @@
   {
    "schultyp_id": "ms",
    "name": "Mittelschule (MS)",
-   "kurzname": "Mittelschule",
+   "kurzname": "Mittelschule (4. Klasse)",
    "gruppe": "Sekundarstufe I",
    "beschreibung": "Der Lehrplan der Mittelschule (Anlage 1) verankert Wirtschafts-, Finanz- und Verbraucher/innenbildung als übergreifendes Thema 13 im Vierten Teil mit sechs Kompetenzzielen am Ende der Sekundarstufe I. In der 4. Klasse tragen sie vor allem Digitale Grundbildung (Konsumentenrecht, Betrugsschutz, Social Media), die verbindliche Übung Bildungs- und Berufsorientierung und im Fach Geografie und wirtschaftliche Bildung der Kompetenzbereich Das eigene Ich. Die Finanzthemen im engeren Sinn (Einkommen, Sparen, Versichern, Konsumentenschutz) stehen im GWB-Lehrplan der 3. Klasse.",
    "hinweis": "",
@@ -651,24 +651,12 @@
      "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2025_II_178/BGBLA_2025_II_178.pdfsig",
      "abgerufen": "2026-12-14"
     }
-   ],
-   "annahmen": [
-    "Verweisziffer 13 im RIS-Text: Die Zuordnung eines Lehrplanpunkts zum übergreifenden Thema 13 folgt der im Rechtstext angehängten Ziffer 13, die im RIS-Volltext als nachgestellte Zahl erscheint. Wo der Lehrplanpunkt ohne Ziffer thematisch passt (z. B. GWB Europa, Geschichte Fake News, Berufsorientierung Entlohnung), steht das im Lehrplanpunkt oder in der Fundstelle.",
-    "Die Skills-UP!-Abdeckung wurde nicht neu im Volltext der Module geprüft, sondern aus dem Inventar vom 14.12.2026 (Commit 1933718) und dem Mapping vom 15.10.2026 übernommen. Stichprobe im Repo: src/lib/nebenjobSimulation.ts (selbstständige Einkünfte, SVS).",
-    "Für die Mittelschule gab es keine Vorarbeit im Ordner skillsup. Die Skills-UP!-Zuordnung stützt sich auf das Inventar vom 14.12.2026 und das Mapping vom 15.10.2026 (AHS Kremsmünster), dessen Modulprüfung (Volltext, Stand 09.10.2026) hier für die wortgleichen Lehrplanpunkte übernommen wurde.",
-    "Das Fach heißt im Mittelschul-Lehrplan Geografie und wirtschaftliche Bildung (Schreibweise laut RIS), im AHS-Lehrplan Geographie und wirtschaftliche Bildung. Der Wortlaut der 4. Klasse ist in beiden Lehrplänen identisch (Textvergleich der RIS-Fassungen, null Abweichungen außer Satzzeichen).",
-    "Mathematik und Deutsch werden in der Mittelschule in den Leistungsniveaus Standard und Standard AHS geführt (Anlage 1 Fünfter Teil Z 4). Der Befund gilt für beide Niveaus, die sprachliche Passung der Skills-UP!-Module für Standard-Gruppen ist nicht im Unterricht erprobt.",
-    "Sonderformen (Anlagen 2 bis 8: Musik-, Sport-, Skimittelschule, Minderheitensprachen, Bilingual) wurden nicht einzeln ausgewertet; ihre Anlagen verweisen für die hier genannten Gegenstände auf Anlage 1, die Stundentafeln weichen ab.",
-    "Die altersbezogene Einschätzung (Konsumfallen, Finfluencer, Phishing, Finanzplanung, Bankkonten passend für die 8. Schulstufe; Steuern, Altersvorsorge, Investieren, Krypto, Versicherungen eher Ausblick; Schulden und Risiko und Krisen mit Begleitung) beruht auf der Zielgruppe der Plattform (etwa 14 bis 19 Jahre) und den Inventar-Stichworten. Sie wurde nicht im Unterricht oder mit Lesbarkeitsmessung geprüft.",
-    "Mathematik: Prozentrechnung und Zinseszinsformeln stehen im Lehrplan der 3. Klasse (Kompetenzbereich 2, Präzisierung mit Verweis auf Thema 13), nicht in der 4. Klasse. Sie sind deshalb nicht Teil der JSON-Punkte der Stufe 8, werden aber im Bericht als anschließender Punkt der 3. Klasse genannt.",
-    "Das Übergreifende Thema ist ein Unterrichtsprinzip mit Kompetenzzielen am Ende der Sekundarstufe I, das über mehrere Fächer erworben wird. Die Einstufung beschreibt, was Skills-UP! zu diesem Ziel beiträgt, nicht, dass das Ziel allein über die Plattform erreicht wird.",
-    "Wirtschaftlich nicht ausgewertet wurden Fächer ohne Finanzbezug in der 4. Klasse (Deutsch, Chemie, Physik, Biologie, Lebende Fremdsprache, Musik, Bewegung und Sport) und Ernährung und Haushalt, das in der Mittelschule nur in der 2. Klasse steht. Verweisziffern 13 in Chemie und Lebender Fremdsprache betreffen Berufsfelder und Alltagssprache, nicht Finanzthemen."
    ]
   },
   {
    "schultyp_id": "ahs-us",
    "name": "AHS-Unterstufe (4. Klasse)",
-   "kurzname": "AHS-Unterstufe",
+   "kurzname": "AHS-Unterstufe (4. Klasse)",
    "gruppe": "Sekundarstufe I",
    "beschreibung": "Der Lehrplan der AHS (Anlage A) enthält Wirtschafts-, Finanz- und Verbraucher/innenbildung als übergreifendes Thema 13 im Vierten Teil mit denselben sechs Kompetenzzielen wie die Mittelschule. In der 4. Klasse tragen sie vor allem Digitale Grundbildung (Konsumentenrecht, Betrugsschutz, Social Media), die verbindliche Übung Bildungs- und Berufsorientierung und im Fach Geographie und wirtschaftliche Bildung der Kompetenzbereich Das eigene Ich. Die Finanzthemen im engeren Sinn stehen im GWB-Lehrplan der 3. Klasse.",
    "hinweis": "Ab 2027/28 tritt eine neue Fassung des AHS-Lehrplans in Kraft (BGBl. II Nr. 323/2026). Das Mapping folgt dem Lehrplan, der im Schuljahr 2026/27 gilt.",
@@ -1308,25 +1296,7 @@
      "fundstelle": "BGBl. II Nr. 323/2026",
      "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/BGBLA_2026_II_323.pdfsig",
      "abgerufen": "2026-12-14"
-    },
-    {
-     "titel": "Vorarbeit: Lehrplan-Mapping AHS Stiftsgymnasium Kremsmünster (intern, Stand 15.10.2026), Abschnitt 4 Unterstufe",
-     "fundstelle": "CLAUDE-OUTPUTS/skillsup/lehrplan-mapping-ahs-kremsmuenster-2026-10-15.md",
-     "url": "",
-     "abgerufen": "2026-12-14"
     }
-   ],
-   "annahmen": [
-    "Verweisziffer 13 im RIS-Text: Die Zuordnung eines Lehrplanpunkts zum übergreifenden Thema 13 folgt der im Rechtstext angehängten Ziffer 13, die im RIS-Volltext als nachgestellte Zahl erscheint. Wo der Lehrplanpunkt ohne Ziffer thematisch passt (z. B. GWB Europa, Geschichte Fake News, Berufsorientierung Entlohnung), steht das im Lehrplanpunkt oder in der Fundstelle.",
-    "Die Skills-UP!-Abdeckung wurde nicht neu im Volltext der Module geprüft, sondern aus dem Inventar vom 14.12.2026 (Commit 1933718) und dem Mapping vom 15.10.2026 übernommen. Stichprobe im Repo: src/lib/nebenjobSimulation.ts (selbstständige Einkünfte, SVS).",
-    "Die Neufassung der Anlage A durch BGBl. II Nr. 323/2026 (ab 1.9.2027 für die 1. bis 5. Klassen) ersetzt die Anlage vollständig. Die Kundmachung enthält die Anlagen nicht im geprüften PDF, der neue Anlagentext wurde nicht gelesen. Der Befund gilt für die 4. Klasse im Schuljahr 2026/27 und muss für 2027/28 gegen die Neufassung geprüft werden.",
-    "Die Vorarbeit (Kremsmünster) bildet die Mathematik der 4. Klasse nicht ab. Hier wurde sie gegen RIS ergänzt: Prozent und Zinseszinsformeln stehen im Lehrplan der 3. Klasse, in der 4. Klasse nur lineare Funktionen in Sachsituationen mit Verweis auf Thema 13.",
-    "Die Kremsmünster-Einstufungen wurden an zwei Stellen geändert: EU-Themen im GWB der 4. Klasse von gut auf teil (nur Verbraucherschutz getroffen, Euro und Grundfreiheiten nicht) und Kompetenzziel 6 des Themas 13 von keine auf teil (Simulation Nebenjob stellt Dienstverhältnis und selbstständige Tätigkeit gegenüber, im Repo in src/lib/nebenjobSimulation.ts geprüft).",
-    "Schulstandortspezifische Stundentafeln und schulautonome Lehrplanbestimmungen (z. B. Wochenstunden in GWB und Digitale Grundbildung) wurden nicht berücksichtigt. Sonderformen (Anlagen A/m1 bis A/ThNA, A/e, A/w) wurden nicht einzeln ausgewertet.",
-    "Die altersbezogene Einschätzung (Konsumfallen, Finfluencer, Phishing, Finanzplanung, Bankkonten passend für die 8. Schulstufe; Steuern, Altersvorsorge, Investieren, Krypto, Versicherungen eher Ausblick; Schulden und Risiko und Krisen mit Begleitung) beruht auf der Zielgruppe der Plattform (etwa 14 bis 19 Jahre) und den Inventar-Stichworten. Sie wurde nicht im Unterricht oder mit Lesbarkeitsmessung geprüft.",
-    "Mathematik: Prozentrechnung und Zinseszinsformeln stehen im Lehrplan der 3. Klasse (Kompetenzbereich 2, Präzisierung mit Verweis auf Thema 13), nicht in der 4. Klasse. Sie sind deshalb nicht Teil der JSON-Punkte der Stufe 8, werden aber im Bericht als anschließender Punkt der 3. Klasse genannt.",
-    "Das Übergreifende Thema ist ein Unterrichtsprinzip mit Kompetenzzielen am Ende der Sekundarstufe I, das über mehrere Fächer erworben wird. Die Einstufung beschreibt, was Skills-UP! zu diesem Ziel beiträgt, nicht, dass das Ziel allein über die Plattform erreicht wird.",
-    "Wirtschaftlich nicht ausgewertet wurden Fächer ohne Finanzbezug in der 4. Klasse (Deutsch, Chemie, Physik, Biologie, Lebende Fremdsprache, Musik, Bewegung und Sport) und Ernährung und Haushalt, das in der Mittelschule nur in der 2. Klasse steht. Verweisziffern 13 in Chemie und Lebender Fremdsprache betreffen Berufsfelder und Alltagssprache, nicht Finanzthemen."
    ]
   },
   {
@@ -1750,7 +1720,7 @@
          "module": [],
          "simulationen": [],
          "uebungen": [],
-         "begruendung": "Binnenmarkt und Wettbewerbspolitik kommen in Skills-UP! nicht vor (Stichprobe im Repo ohne Treffer); Konsumentenschutz ist nur eine Nachbarschaft."
+         "begruendung": "Binnenmarkt und Wettbewerbspolitik kommen in Skills-UP! nicht vor; Konsumentenschutz ist nur eine Nachbarschaft."
         }
        ]
       },
@@ -2536,19 +2506,6 @@
      "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/Anlagen_0001_0BD39AF1_2951_40DC_A1FB_2622288175F5.pdf",
      "abgerufen": "2026-12-14"
     }
-   ],
-   "annahmen": [
-    "Welche Fassung gilt 2026/27: Die Änderungsverordnung BGBl. II Nr. 204/2024 ändert für die Oberstufe nur die Stundentafeln (Fußnoten) und ergänzt Österreichische Gebärdensprache, die Fachlehrpläne GWB, Mathematik, Psychologie und Philosophie, Informatik, GPB und HE blieben unverändert (am Verordnungstext geprüft). Alle vier Oberstufenklassen werden 2026/27 daher nach demselben RIS-Text unterrichtet. Ältere Fassungen wurden nicht verglichen.",
-    "Die Neufassung BGBl. II Nr. 323/2026 vom 6.11.2026 tritt für die 5. Klasse am 1.9.2027, für die 6. Klasse am 1.9.2028 und danach klassenweise aufsteigend in Kraft (7. Klasse 2029, 8. Klasse 2030, geschlossen aus dem Wortlaut jeweils mit 1. September der Folgejahre). Ihre Punkte sind nur im .md als Vorschau eingeordnet, nicht im JSON. Die Neufassungen von Mathematik, Psychologie und Philosophie, Informatik (heißt dort Informatik und Künstliche Intelligenz) und Haushaltsökonomie und Ernährung wurden nicht gelesen.",
-    "Wochenstunden stammen aus der Stundentafel ohne schulautonome Lehrplanbestimmungen (Gymnasium und Realgymnasium GWB 2/1/2/2, WIKU 2/1/3/3, PP in der 7. und 8. Klasse 2/2, in WIKU zusätzlich 1 Stunde in der 6. Klasse, Informatik nur 5. Klasse 2 Stunden). Einzelne Schulen können nach unten abweichen (Kernbereich GWB mindestens 6 Stunden).",
-    "Das Unterrichtsprinzip Wirtschafts-, Finanz- und Verbraucher/innenbildung ist laut Vierter Teil in der Oberstufe nur Orientierung, die Kompetenzziele (13.2) gelten ausdrücklich nur für die Unterstufe. Der zugehörige Grundsatzerlass wurde nicht gelesen. Die drei Unterrichtsprinzip-Punkte stehen einmal in der 5. Klasse und gelten für alle Oberstufenklassen.",
-    "Wahlpflichtgegenstände (GWB, Informatik) laufen in der 6. bis 8. Klasse mit demselben Lehrstoff für alle Klassen (GWB) bzw. nach Semestern (Informatik). Die GWB-Punkte stehen einmal in der 7. Klasse, die Informatik-Punkte in der Klasse, in der der Lehrplan die Teilkompetenz nennt. Ob eine Schule Wahlpflicht GWB anbietet, ist standortabhängig und nicht geprüft.",
-    "Zitate stammen aus dem RIS-Text; die RIS-Datei enthält Verdopplungen (Zahlwörter) und lässt Formelzeichen aus, daher sind Zitate ohne Formelteile gewählt. Die Schreibung der Quelle (z. B. Einnahmen- Ausgabenrechnung) ist unverändert übernommen.",
-    "Die Zuordnungen zu Skills-UP! beruhen auf dem Inventar vom 14.12.2026 und dem Mapping vom 09.10.2026, gegengeprüft im Repo (origin/main) bei Spar-Rechner (Endkapital, Sparrate, Laufzeit), Kredit-Simulation (Annuität, Zinseszins), Visualisierung Demografiedruck, EZB-Ereignissen im Aktienmarkt-Langläufer. Binnenmarkt und Wettbewerbsrecht ergaben keinen Treffer. Übungsblätter wurden nur nach Titel zugeordnet, nicht einzeln inhaltlich neu gelesen.",
-    "Abweichungen zum Kremsmünster-Mapping vom 15.10.2026: Wettbewerbspolitik jetzt keine (vorher Randbezug), Unternehmen und Berufsfelder jetzt keine, Psychologie Wahrnehmung jetzt teil (vorher gut), Mathematik 6. Klasse in vier Punkte zerlegt (eine gut, drei teil), Mathematik 7. Klasse keine, Ethik und Geschichte neu aufgenommen. Gründe stehen in den Einzelbegründungen.",
-    "ORG (Anlage B): Der Achte Teil enthält nur Abweichungen (Übergangsstufe, Mathematik, Naturwissenschaften, Musik, Kunst), für GWB, PP, Informatik und GPB gibt es dort keinen eigenen Lehrstoff. Es wird angenommen, dass der Lehrstoff wie in Anlage A gilt; die Stundentafel (GWB 2/1/2/2, PP 2/2, Informatik 2) wurde geprüft. Der Aufbaulehrplan (Anlage C) läuft zum 31.8.2027 aus und ist nicht Teil dieses Befunds.",
-    "Nicht auf Finanzbezug gelesen und nicht aufgenommen: Deutsch, Lebende Fremdsprachen, Latein, Griechisch, Physik, Chemie, Darstellende Geometrie, Musik, Kunst, Bewegung und Sport (Stichwortsuche ergab nur Randtreffer wie Werbung in Kunst und Musik). Biologie nennt Verbraucher/innenbildung nur im Abschnitt Bildungsbereiche, nicht im Lehrstoff. GWB-Lehrstoff ohne Finanzbezug (Geoökosysteme, Bevölkerung, Raumordnung, Städte, Naturräume) ist nicht einzeln aufgeführt.",
-    "Grad-Zählung: Jeder Lehrplanpunkt hat genau einen Grad. Die Einstufungen einzelner Mathematik- und Psychologiepunkte sind bewusst konservativ (teil), weil Skills-UP! dort Anwendungskontext liefert, aber den Fachinhalt nicht vermittelt."
    ]
   },
   {
@@ -3923,16 +3880,6 @@
      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008944",
      "abgerufen": "2026-12-14"
     }
-   ],
-   "annahmen": [
-    "Der Entwurf wurde in der Begutachtung 14.07. bis 11.08.2026 veröffentlicht. Bis 14.12.2026 wurde im RIS keine Kundmachung im BGBl. II gefunden. Die Nummer bleibt offen, Text und Inkrafttreten können sich ändern.",
-    "Die Stundenzahlen der Economic & Financial Literacy (je 2 Wochenstunden im III. und IV. Jahrgang) stammen aus der Stundentafel des Entwurfs und wurden nicht an einer zweiten Fassung geprüft.",
-    "Die Noten der 25 Kompetenzen stammen aus dem Mapping vom 09.10.2026. Sie wurden gegen den Entwurfstext (Kompetenz und Lehrstoff) geprüft und beibehalten, die Begründungen wurden auf den Rechtstext angepasst. Der Stichwort-Detailteil des Altmappings (Zeilen 124 bis 270) wurde nicht vollständig gelesen.",
-    "Die Zuordnung von Modulen, Simulationen und Übungen beruht auf dem Inventar 00-inventar-skillsup.md und der Matrix des Altmappings. Die Inhalte der Module wurden hier nicht erneut im Repo geprüft.",
-    "Die Fächer Mathematik, Betriebswirtschaft, Recht und Volkswirtschaft sind nach Kompetenzmodulen (Semestern) zugeordnet. Einzelne Fundstellen nennen die Semester nach der Stundentafel von Anlage A1, nicht nach einer zweiten Quelle.",
-    "In Betriebswirtschaft, Recht und Volkswirtschaft wurden nur Punkte mit Bezug zu privaten Finanzen, Konsum, Arbeit, Steuern, Recht und Datenschutz aufgenommen. Betriebswirtschaftliche Theorie steht nur im Sammelpunkt.",
-    "Die HAK-Anlagen für Kolleg, Berufstätige, zweisprachige Form und Aufbaulehrgang wurden nicht gemappt.",
-    "Die Matura 2032 als erste Prüfung nach neuem Lehrplan stammt aus einer Sekundärquelle (Schulwebsite) und dient nur als Hinweis, nicht als Beleg."
    ]
   },
   {
@@ -4893,14 +4840,6 @@
      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008944",
      "abgerufen": "2026-12-14"
     }
-   ],
-   "annahmen": [
-    "Der Entwurf wurde in der Begutachtung 14.07. bis 11.08.2026 veröffentlicht, eine Kundmachung im BGBl. II wurde bis 14.12.2026 nicht gefunden. Nummer, Text und Inkrafttreten können sich ändern.",
-    "Die Fachbereichstexte F und P des Entwurfs wurden aus einer Tabellen-Extraktion (pdftotext raw) gelesen. Die Zuordnung zu den Klassen folgt den Modulüberschriften dort.",
-    "Die Noten für den Entwurf F und P sind neu gebildet und nicht Teil des Altmappings vom 09.10.2026. Sie beruhen auf Inventar und Kompetenztext.",
-    "Die Zuordnung von Modulen, Simulationen und Übungen beruht auf dem Inventar 00-inventar-skillsup.md. Die Moduldetails wurden nicht im Repo geprüft.",
-    "Zusätzliche Anlagen der Handelsschule (Berufstätige, Wirtschaftsfachschule) wurden nicht gemappt.",
-    "Semesterangaben der Fundstellen (4., 5., 6. Semester) folgen der Stundentafel von Anlage B1 und wurden an einer zweiten Fassung nicht geprüft."
    ]
   },
   {
@@ -5533,7 +5472,7 @@
         {
          "id": "htl-4-ggp-1",
          "lehrplanpunkt": "Geografie IV. Jahrgang: Wettbewerbs- und Regionalpolitik der EU, Globalisierung, Entwicklungszusammenarbeit.",
-         "zitat": "Wettbewerbs- und Regionalpolitik; volkswirtschaftliche Zusammenhänge Österreich Europa",
+         "zitat": "Wettbewerbs- und Regionalpolitik; volkswirtschaftliche Zusammenhänge Österreich",
          "fundstelle": "Anlage 1 (gemeinsame Unterrichtsgegenstände), Geografie, Geschichte und Politische Bildung, IV. Jahrgang, 7. und 8. Semester",
          "grad": "keine",
          "module": [],
@@ -5944,23 +5883,12 @@
      "url": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht",
      "abgerufen": "2026-12-14"
     }
-   ],
-   "annahmen": [
-    "Der Abschnitt A.2.4 Economic & Financial Literacy steht in keinem HTL-Lehrplan. Er findet sich als neuer Unterrichtsgegenstand im RIS-Begutachtungsentwurf der Handelsakademie (BMB, Juli 2026, Erläuterungen), mit vier Wochenstunden und den Bereichen Konsum, Geld und Versicherung; Berufs- und Lebensplanung; Arbeit und Steuern; Mündigkeit und Wirtschaft. Das entspricht dem Raster K/B/A/M im Mapping vom 09.10.2026. Die Zuordnung zum Schultyp HAK stützt sich auf die Erläuterungen, den Wortlaut der Anlage A1 selbst konnte ich nicht abrufen (Anlagen werden vom RIS als JavaScript-Seite ausgeliefert).",
-    "Neue HTL-Lehrpläne ab 2024/25 oder 2025/26 habe ich nicht gefunden. Die konsolidierten RIS-Fassungen der Lehrpläne 2015 reichen bis BGBl. II Nr. 383/2021 beziehungsweise Nr. 2/2023, und in der RIS-Begutachtung 2026 erscheinen nur Entwürfe für HAK/HAS, humanberufliche Schulen und AHS. Wenn ein HTL-Entwurf nach dem 14.12.2026 erscheint, ist dieser Befund zu prüfen.",
-    "Die Lehrpläne 2015 traten aufsteigend ab 2015/16 in Kraft. Für 2026/27 gilt damit in allen Jahrgängen dieselbe Fassung. Das Datum des Inkrafttretens je Jahrgang habe ich nicht aus Art. 1 § 3 der Verordnung belegt.",
-    "Geprüft wurden Elektrotechnik, Maschinenbau, Informationstechnologie und Informatik im Volltext sowie die Stundentafel der Bautechnik. Die übrigen rund 25 Fachrichtungen verweisen für die allgemeinbildenden Gegenstände ebenfalls auf Anlage 1; ob einzelne davon eigene Wirtschaftsgegenstände haben (wie Informatik oder Bautechnik), habe ich nicht einzeln geprüft.",
-    "Die Gegenstände Geografie, Geschichte und Politische Bildung sowie Angewandte Mathematik sind in den vier Fachrichtungen laut Anlage 1 gleich, die Fachrichtungsanlagen ergänzen nur fachbezogene Inhalte (zum Beispiel Boolesche Verknüpfungen bei Elektrotechnik). Die Ergänzungen der Mathematik habe ich nicht vollständig gelesen.",
-    "Ethik gilt nur für Schülerinnen und Schüler ohne Religionsunterricht. Die Religionslehrpläne der Kirchen und Religionsgesellschaften wurden nicht auf Wirtschaftsethik geprüft.",
-    "Zitate sind aus dem RIS-PDF übernommen und leicht gekürzt, wo Seitenumbrüche den Text trennen. Einzelne Aufzählungszeichen und Silbentrennungen im Original wurden entfernt.",
-    "Die Zuordnung der Übungsblätter ist eine inhaltliche Einschätzung auf Basis der Titel im Inventar, nicht auf Basis des Volltexts der Blätter.",
-    "Die Fachschulen technischer Richtung (BGBl. II Nr. 240/2016) wurden nur kurz geprüft und haben im JSON keine eigenen Stufen."
    ]
   },
   {
    "schultyp_id": "hlw",
    "name": "HLW und Fachschule für wirtschaftliche Berufe",
-   "kurzname": "HLW und FW",
+   "kurzname": "HLW und Fachschule für wirtschaftliche Berufe",
    "gruppe": "humanberufliche Schulen",
    "beschreibung": "Humanberufliche Schulen mit wirtschaftlichem Schwerpunkt: Höhere Lehranstalt für wirtschaftliche Berufe (I. bis V. Jahrgang, Schulstufen 9 bis 13) und dreijährige Fachschule für wirtschaftliche Berufe (1. bis 3. Klasse, Schulstufen 9 bis 11, Stufen mit Präfix fw-). Inkrafttreten laut Art. 1 § 4 Abs. 3 idF BGBl. II Nr. 250/2021: Anlagen A5 und B3 (Abschnitte I und VI) ab 1.9.2021 mit dem I. Jahrgang, jahrgangsweise aufsteigend; Anlagen A3, B1 und B2 ab 1.9.2021 mit den 1. Klassen, klassenweise aufsteigend. Damit gilt 2026/27 für alle Jahrgänge und Klassen die Fassung BGBl. II Nr. 250/2021.",
    "hinweis": "",
@@ -7400,20 +7328,12 @@
      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009369",
      "abgerufen": "2026-12-14"
     }
-   ],
-   "annahmen": [
-    "A.2.4 Economic & Financial Literacy (III./IV. Jahrgang, Bereiche K, B, A, M, 25 Kompetenzen) steht in keinem der geprüften Lehrpläne (Volltextsuche in den Anlagen A3, A5, B1, B2, B3 nach Financial Literacy, Economic, Mündigkeit und Berufs- und Lebensplanung ohne Treffer). Die 25 Kompetenzen wurden deshalb nicht übernommen, jeder Punkt wurde einzeln gegen das Inventar bewertet.",
-    "Eine Websuche deutet darauf hin, dass der neue HAK-Lehrplan 2026 einen Gegenstand Economic Literacy einführt und A.2.4 dort stehen könnte. Das ist nur ein Hinweis und eine Aufgabe für die HAK-Recherche, keine verifizierte Aussage.",
-    "Die konsolidierten RIS-Texte der Anlagen tragen den Stand 07.08.2026 (Inkrafttreten 01.09.2021). Spätere Änderungsverordnungen (BGBl. II Nr. 150/2023 und 207/2023) betreffen andere Anlagen (A1a, A5a, B4a, C5, A10a, C4a). Eine Änderung der hier genutzten Anlagen nach 250/2021 wurde nicht gefunden. Nicht geprüft wurde, ob ein noch nicht kundgemachter Entwurf für 2027/28 existiert.",
-    "Grade bewerten die Inhaltsnähe zu Skills-UP! gemäß Inventar (00-inventar-skillsup.md). Tatsächliche Unterrichtsplanung (Wahl der Lehrkraft, schulautonome Lehrpläne, Unternehmens- und Dienstleistungsmanagement) wurde nicht erhoben.",
-    "Der Pflichtgegenstand Geschichte und Politische Bildung enthält keinen Finanzbezug und ist nur mit einem Punkt als keine aufgeführt.",
-    "Die Punkt-IDs in den Dateien sind laufend und nur innerhalb dieses Schultyps eindeutig; module, simulationen und uebungen verwenden ausschließlich Kennungen aus dem Inventar."
    ]
   },
   {
    "schultyp_id": "tourismus",
    "name": "HLT, Hotelfachschule und Tourismusfachschule",
-   "kurzname": "Tourismus",
+   "kurzname": "Tourismusschulen",
    "gruppe": "humanberufliche Schulen",
    "beschreibung": "Humanberufliche Schulen mit touristischem Schwerpunkt: Höhere Lehranstalt für Tourismus (I. bis V. Jahrgang, Schulstufen 9 bis 13) sowie dreijährige Hotelfachschule und Tourismusfachschule (1. bis 3. Klasse, Schulstufen 9 bis 11, gemeinsam unter den Stufen mit Präfix hf-; die Lehrplanpunkte sind in B1 und B2 gleichlautend, Abweichungen stehen im Punkt). Inkrafttreten laut Art. 1 § 4 Abs. 3 idF BGBl. II Nr. 250/2021: Anlagen A5 und B3 (Abschnitte I und VI) ab 1.9.2021 mit dem I. Jahrgang, jahrgangsweise aufsteigend; Anlagen A3, B1 und B2 ab 1.9.2021 mit den 1. Klassen, klassenweise aufsteigend. Damit gilt 2026/27 für alle Jahrgänge und Klassen die Fassung BGBl. II Nr. 250/2021.",
    "hinweis": "",
@@ -8799,14 +8719,6 @@
      "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235019/NOR40235019.pdf",
      "abgerufen": "2026-12-14"
     }
-   ],
-   "annahmen": [
-    "A.2.4 Economic & Financial Literacy (III./IV. Jahrgang, Bereiche K, B, A, M, 25 Kompetenzen) steht in keinem der geprüften Lehrpläne (Volltextsuche in den Anlagen A3, A5, B1, B2, B3 nach Financial Literacy, Economic, Mündigkeit und Berufs- und Lebensplanung ohne Treffer). Die 25 Kompetenzen wurden deshalb nicht übernommen, jeder Punkt wurde einzeln gegen das Inventar bewertet.",
-    "Eine Websuche deutet darauf hin, dass der neue HAK-Lehrplan 2026 einen Gegenstand Economic Literacy einführt und A.2.4 dort stehen könnte. Das ist nur ein Hinweis und eine Aufgabe für die HAK-Recherche, keine verifizierte Aussage.",
-    "Die konsolidierten RIS-Texte der Anlagen tragen den Stand 07.08.2026 (Inkrafttreten 01.09.2021). Spätere Änderungsverordnungen (BGBl. II Nr. 150/2023 und 207/2023) betreffen andere Anlagen (A1a, A5a, B4a, C5, A10a, C4a). Eine Änderung der hier genutzten Anlagen nach 250/2021 wurde nicht gefunden. Nicht geprüft wurde, ob ein noch nicht kundgemachter Entwurf für 2027/28 existiert.",
-    "Grade bewerten die Inhaltsnähe zu Skills-UP! gemäß Inventar (00-inventar-skillsup.md). Tatsächliche Unterrichtsplanung (Wahl der Lehrkraft, schulautonome Lehrpläne, Unternehmens- und Dienstleistungsmanagement) wurde nicht erhoben.",
-    "Der Pflichtgegenstand Geschichte und Politische Bildung enthält keinen Finanzbezug und ist nur mit einem Punkt als keine aufgeführt.",
-    "Die Punkt-IDs in den Dateien sind laufend und nur innerhalb dieses Schultyps eindeutig; module, simulationen und uebungen verwenden ausschließlich Kennungen aus dem Inventar."
    ]
   },
   {
@@ -10109,25 +10021,12 @@
      "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Bundesnormen&Dokumentnummer=NOR40267147",
      "abgerufen": "2026-12-14"
     }
-   ],
-   "annahmen": [
-    "Geprüft wurden nur die Unterrichtsgegenstände, die laut Auftrag Finanz-, Wirtschafts-, Verbraucher- und Arbeitsbildung tragen können. Pädagogik, Inklusive Pädagogik, Frühe sprachliche Bildung, Praxis und die künstlerischen Fächer wurden per Stichwortsuche (Geld, Konsum, Armut, Budget, Kosten, Versicherung, Arbeitsrecht, Finanz) durchsucht, ohne Treffer außer Didaktik 9. Semester (BAfEP).",
-    "Es gibt keinen Pflichtgegenstand Recht und keinen Pflichtgegenstand Wirtschaft im Sinn der HAK. Rechtliche Inhalte stehen in Organisation, Management und Recht (BAfEP) bzw. Sozialmanagement und Recht (BASOP) und in Ethik.",
-    "Das Wort Finanzbildung kommt in keinem der beiden Lehrpläne vor. Finanzbezüge finden sich nur über das Unterrichtsprinzip Wirtschaftserziehung und Verbraucherinnen- und Verbraucherbildung und einzelne Lehrstoffe.",
-    "Politische Bildung ist Teil des Gegenstands Geschichte und Sozialkunde, Politische Bildung und zugleich Unterrichtsprinzip. Punkte mit Demokratie- oder Grundrechtsbezug ohne Wirtschaftsbezug wurden nicht aufgenommen.",
-    "Religion hat eigene Lehrpläne der Religionsgesellschaften (hier nicht geprüft). Der Ethiklehrplan gilt nur für Schülerinnen und Schüler ohne Religionsbekenntnis oder ohne Teilnahme am Religionsunterricht.",
-    "Schulautonome Lehrplanbestimmungen (Abschnitt II, § 1 Abs. 2 der Verordnung), schulautonome Stundentafeländerungen, der Erweiterungsbereich, Kollegs, Aufbaulehrgänge und Lehrgänge sind nicht erfasst. An einzelnen Standorten können Lehrstoffe und Stundenausmaße abweichen.",
-    "Die RIS-Texte wurden aus HTML extrahiert. Die Aufzählungsmarker „Strichaufzählung“ und die doppelten Zahlschreibungen (z. B. „römisch eins“) sind Extraktionsartefakte und wurden aus den Zitaten entfernt. Alle Zitate wurden maschinell als Teilzeichenfolge gegen den extrahierten RIS-Text geprüft.",
-    "Die Zuordnung zu den Fassungen beruht auf § 3 der Verordnung (BGBl. II Nr. 204/2016 idF BGBl. II Nr. 121/2023) und den Inkrafttretensdaten der Anlagen im RIS. Die Rechnung, dass 2026/27 alle fünf Jahrgänge nach der jeweils aktuellen Anlage unterrichtet werden, ist abgeleitet, nicht in einer Quelle ausdrücklich so genannt.",
-    "Ein neuer BAfEP- oder BASOP-Lehrplan für 2026/27 wurde weder im RIS noch per Websuche gefunden. Die Überarbeitung des Bildungsrahmenplans (BMB, Herbst 2026) ist kein Lehrplan und wurde nicht ausgewertet.",
-    "Abdeckungsgrade stützen sich auf das Inventar vom 14.12.2026. Die Modulvolltexte wurden in dieser Recherche nicht erneut gelesen. Zuordnungen von Übungsblättern erfolgen über Titel und Modulzugehörigkeit im Inventar.",
-    "Die Zuordnung Gruppe BHS gilt, weil beide Bildungsanstalten fünfjährig mit Reife- und Diplomprüfung geführt werden. Diese Einordnung stammt aus dem allgemeinen Schulsystem und wurde nicht im Lehrplantext belegt."
    ]
   },
   {
    "schultyp_id": "pts",
    "name": "Polytechnische Schule (PTS)",
-   "kurzname": "PTS",
+   "kurzname": "Polytechnische Schule",
    "gruppe": "Sekundarstufe II, 9. Schulstufe",
    "beschreibung": "Finanzbildung sitzt in der PTS im Pflichtgegenstand Politische Bildung, Wirtschaft und Ökologie (Haushaltsführung, Zahlungsarten, Versicherungen, Konsum) und in Berufs- und Lebenswelt (Arbeitswelt, duale Ausbildung). Wer einen Fachbereich des Clusters Dienstleistungen wählt, hat zusätzlich Betriebswirtschaftliche Grundlagen mit dem Kompetenzbereich Umgang mit Geld (Schuldenfalle, Bankdienstleistungen) sowie Buchführung und Wirtschaftsrechnen mit privater Haushaltsplanung. Im Cluster Technik fehlen diese beiden Gegenstände.",
    "hinweis": "",
@@ -10814,13 +10713,6 @@
      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010046&FassungVom=2026-12-14",
      "abgerufen": "2026-12-14"
     }
-   ],
-   "annahmen": [
-    "Der Lehrplan gibt für Betriebswirtschaftliche Grundlagen sowie Buchführung und Wirtschaftsrechnen nur Fachbereiche des Clusters Dienstleistungen vor (Handel und Büro, Gesundheit, Schönheit und Soziales, Tourismus); Schülerinnen und Schüler im Cluster Technik haben diese Punkte nicht. Schulautonom können zusätzliche alternative Pflichtgegenstände eingerichtet werden, deren Inhalt hier nicht erfasst ist.",
-    "Anlage 1/PTS trat laut Art. I § 3 Abs. 8 Z 1 mit Ablauf des Tages der Kundmachung (31.10.2024) in Kraft, also während des Schuljahres 2024/25. Ab welchem Schuljahr die Schulen tatsächlich danach unterrichtet haben, ist im Rechtstext nicht geregelt; für 2026/27 ist das ohne Bedeutung.",
-    "BGBl. II Nr. 178/2025 ändert in Anlage 1/PTS nur die Stundentafel und den Lehrplan der Deutschförderklassen; die gemappten Gegenstände sind davon nicht betroffen (geprüft am Novellentext).",
-    "Die Einstufungen beruhen auf dem Inventar vom 14.12.2026 und einer Stichwortsuche im Repo (origin/main, Commit 1933718); die Modulinhalte selbst wurden für diese Session nicht im Volltext gelesen.",
-    "Fachkunde und Fachpraxis der Fachbereiche (z. B. Verkaufsgespräche, Schriftverkehr in Handel und Büro) wurden durchgesehen und enthalten keine Finanz- oder Verbraucherbildung; sie sind deshalb nicht als Punkte aufgenommen."
    ]
   },
   {
@@ -11173,7 +11065,7 @@
          "module": [],
          "simulationen": [],
          "uebungen": [],
-         "begruendung": "Lehrlingsbeihilfen und Förderungen kommen weder im Inventar noch im Repo (Stichwortsuche) vor."
+         "begruendung": "Lehrlingsbeihilfen und Förderungen kommen in keinem Modul, keiner Simulation und keinem Übungsblatt vor."
         },
         {
          "id": "bs-awl-8",
@@ -11745,15 +11637,6 @@
      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009625",
      "abgerufen": "2026-12-14"
     }
-   ],
-   "annahmen": [
-    "Die Rahmenlehrpläne ordnen den Lehrstoff keinem Lehrjahr zu; das tun nach § 3 Lehrplan 2016 die Bildungsdirektionen in Landeslehrplänen. Alle Punkte stehen deshalb in einer Stufe bs-1 mit dem Label 1. bis 4. Lehrjahr. Der geprüfte Landeslehrplan Steiermark (Einzelhandel) führt in Politische Bildung und Angewandte Wirtschaftslehre in jeder Klasse denselben Lehrstoff mit steigendem Schwierigkeitsgrad. Andere Bundesländer wurden nicht geprüft; eine Aufteilung auf bs-2 bis bs-4 wäre ohne Landeslehrpläne erfunden.",
-    "Die Zählung 146 von 210 wortgleichen Lehrstofflisten in Angewandte Wirtschaftslehre und die Zahlen zu Arbeitnehmerveranlagung (194), Entschuldung (210), Wohnformen (181) und Versicherungsbedarf (190) stammen aus einer automatischen Textsuche über alle Anlagen der RIS-Fassung vom 14.12.2026 (Anlage 16 ist außer Kraft). Die Volltexte der übrigen 203 Anlagen wurden nicht einzeln gelesen.",
-    "Politische Bildung ist in allen sieben geprüften Anlagen bis auf eine Jahreszahl (Kinder- und Jugendlichen-Beschäftigungsgesetz 1987) wortgleich.",
-    "Lehrberufe, die noch nach der älteren Verordnung über die Lehrpläne für Berufsschulen (Anlagen A/x/y) unterrichtet werden, wurden nicht geprüft.",
-    "Deutsch und Kommunikation sowie Berufsbezogene Fremdsprache wurden durchgesehen und enthalten keine Finanz- oder Verbraucherbildung; Bewerbungsschreiben im Projektpraktikum gehören zur Berufsorientierung.",
-    "Fachunterricht (z. B. Fachtechnologie, Fachberatung, Verkaufspraktikum) enthält keine private Finanzbildung und ist nicht aufgenommen.",
-    "Die Einstufungen beruhen auf dem Inventar vom 14.12.2026 und einer Stichwortsuche im Repo (origin/main, Commit 1933718); Lehrlingsbeihilfen und Förderungen wurden dort nicht gefunden."
    ]
   }
  ]

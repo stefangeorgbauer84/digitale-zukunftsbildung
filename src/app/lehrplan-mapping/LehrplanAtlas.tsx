@@ -243,7 +243,6 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
     .filter((st) => st.faecher.length)
   const mehrereStufen = sichtbar.length > 1 || (!stufe && typ.stufen.length > 1)
   const FachTitel = mehrereStufen ? 'h5' : 'h4'
-  const quellenMitUrl = typ.quellen.filter((q) => /^https?:\/\//.test(q.url))
 
   const filterName = filter === OHNE ? 'Lehrplanpunkte ohne Material' : filter ? MODUL_BY_SLUG.get(filter)?.titel : null
 
@@ -351,7 +350,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                           type="button"
                           aria-pressed={aktiv}
                           onClick={() => waehleTyp(id)}
-                          className="rounded-full border px-3.5 py-1.5 font-body text-sm font-700 transition-colors"
+                          className="rounded-2xl border px-3.5 py-1.5 text-left font-body text-sm font-700 leading-snug transition-colors"
                           style={
                             aktiv
                               ? { background: '#4a2d8a', borderColor: '#4a2d8a', color: '#ffffff' }
@@ -461,13 +460,13 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                     </li>
                   ))}
                 </ul>
-                {quellenMitUrl.length > 0 && (
+                {typ.quellen.length > 0 && (
                   <details className="mt-4 font-body text-sm text-gray-700">
                     <summary className="cursor-pointer font-700" style={{ color: '#4a2d8a' }}>
-                      Alle {quellenMitUrl.length} Quellen für {typ.kurzname}
+                      Alle {typ.quellen.length} Quellen für {typ.kurzname}
                     </summary>
                     <ul className="mt-2 space-y-2">
-                      {quellenMitUrl.map((q) => (
+                      {typ.quellen.map((q) => (
                         <li key={`${q.url}-${q.titel}`}>
                           <a
                             href={q.url}
@@ -688,19 +687,6 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                   ))}
                 </ul>
               </div>
-            )}
-
-            {typ.annahmen.length > 0 && (
-              <details className="mt-6 font-body text-sm text-gray-700">
-                <summary className="cursor-pointer font-700" style={{ color: '#4a2d8a' }}>
-                  Offene Punkte der Recherche für {typ.kurzname}
-                </summary>
-                <ul className="mt-2 list-disc space-y-1 pl-5">
-                  {typ.annahmen.map((a) => (
-                    <li key={a}>{a}</li>
-                  ))}
-                </ul>
-              </details>
             )}
           </div>
         </div>
