@@ -101,3 +101,4 @@ Wortlaut: „Das ist zu lang. Mach irgendwie einen catchy Beginn, der die wichti
 - AK22: Ein Klick auf ein Feld (Übersicht mit Modul, Stufen-Matrix, Empfehlung) springt zur Liste der Stellen. Prüfung: `pruefung/browser.mjs` „Klick in der Stufen-Matrix springt zur Liste“.
 - AK23: Eine Stelle zählt nur in der Spalte der Module, die bei ihr stehen (nicht über Simulationen oder Blätter anderer Module). HAK III. Jahrgang Bankkonten enthält die Stelle Zahlungsverkehr (Ausbildungsschwerpunkt Finanz- und Risikomanagement, Seite 106).
 - AK24: Begriffe (Schulformen, Jahrgang, Übergreifendes Thema, Lehrplanstelle, Lehrplanentwurf) sind auf der Seite kurz erklärt; am Handy steht ein Hinweis zum seitlichen Wischen der Übersicht.
+- Zu AK18: Weil Stefan den Seitenkopf kürzer wollte, steht der Lese-Absatz (Zeile, Spalte, Zahl, Klick) jetzt direkt über der Übersicht „Alle Schultypen auf einen Blick“ statt im Seitenkopf.
