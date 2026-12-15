@@ -68,26 +68,69 @@ function datum(iso: string): string {
 }
 
 // Kernaussage je Schulform für den Seitenkopf, abgeleitet aus den stärksten Treffern im Mapping.
-const STAERKEN: [string, string][] = [
+// Jeder Name springt zur Schulform in der Detailansicht (#id).
+const STAERKEN: { wer: [string, string][]; was: string }[] = [
+  {
+    wer: [
+      ['Mittelschule', 'ms'],
+      ['AHS-Unterstufe', 'ahs-us'],
+    ],
+    was: '4. Klasse: Konsumfallen, Phishing und Finfluencer zum Übergreifenden Thema Wirtschafts-, Finanz- und Verbraucherbildung.',
+  },
+  { wer: [['AHS-Oberstufe', 'ahs']], was: 'Sparen, Investieren und Altersvorsorge, von der 5. bis zur 8. Klasse.' },
+  {
+    wer: [['Handelsakademie', 'hak']],
+    was: 'Steuern, Finanzplanung, Bankkonten und Schulden, dazu der geplante Gegenstand Economic & Financial Literacy (Entwurf 2027).',
+  },
+  {
+    wer: [['Handelsschule', 'has']],
+    was: 'Ratenkauf, Sparen, Steuern und Schulden im geltenden Lehrplan, dazu die Projektwerkstatt im Lehrplanentwurf 2027.',
+  },
+  {
+    wer: [
+      ['HTL', 'htl'],
+      ['HLW', 'hlw'],
+      ['Tourismusschulen', 'tourismus'],
+      ['BAfEP', 'bafep'],
+    ],
+    was: 'Gehalt, Steuern und Versicherungen für den Berufseinstieg.',
+  },
+  {
+    wer: [
+      ['Polytechnische Schule', 'pts'],
+      ['Berufsschule', 'berufsschule'],
+    ],
+    was: 'Erstes Gehalt, Lohnzettel, Haushaltsplan und Schulden zum Berufsstart.',
+  },
+]
+
+// Kurz erklärt für Leserinnen und Leser ohne Lehrplanwissen.
+const BEGRIFFE: [string, string][] = [
+  ['Lehrplanstelle', 'Ein Satz oder Spiegelstrich im Lehrplan, der ein Thema verlangt. Die Seite zählt diese Stellen.'],
+  ['AHS', 'Allgemeinbildende höhere Schule (Gymnasium), Unterstufe 1. bis 4. Klasse, Oberstufe 5. bis 8. Klasse.'],
+  ['HAK und HAS', 'Handelsakademie (5 Jahre, Matura) und Handelsschule (3 Jahre), kaufmännische Schulen.'],
   [
-    'Mittelschule und AHS-Unterstufe, 4. Klasse',
-    'Konsumfallen, Phishing und Finfluencer decken das Übergreifende Thema Wirtschafts-, Finanz- und Verbraucherbildung ab.',
+    'HTL, HLW, Tourismusschulen',
+    'Höhere technische, wirtschaftliche und touristische Schulen mit 5 Jahrgängen und Matura, dazu Fachschulen.',
   ],
-  ['AHS-Oberstufe', 'Sparen, Investieren und Altersvorsorge, von der 5. bis zur 8. Klasse.'],
+  ['BAfEP und BASOP', 'Bildungsanstalten für Elementarpädagogik und für Sozialpädagogik.'],
+  ['Polytechnische Schule', 'Die 9. Schulstufe zwischen Pflichtschule und Lehre.'],
+  ['Jahrgang', 'In höheren berufsbildenden Schulen heißt eine Klasse Jahrgang (I. bis V.).'],
   [
-    'Handelsakademie',
-    'Steuern, Finanzplanung und Schulden in Betriebswirtschaft, dazu der geplante Gegenstand Economic & Financial Literacy (Entwurf 2027).',
+    'Übergreifendes Thema',
+    'Ein Thema, das alle Fächer gemeinsam tragen, etwa Wirtschafts-, Finanz- und Verbraucherbildung.',
   ],
   [
-    'Handelsschule',
-    'Die meisten Treffer aller Schulformen: Ratenkauf, Sparen und Schulden, auch in der geplanten Projektwerkstatt (Entwurf 2027).',
+    'Lehrplanentwurf 2027',
+    'Begutachtungsentwurf neuer Lehrpläne für HAK und HAS, die ab dem Schuljahr 2027/28 aufsteigend gelten sollen. Maßgeblich ist die kundgemachte Fassung.',
   ],
-  ['HTL, HLW und Tourismusschulen', 'Gehalt, Steuern und Versicherungen für den Berufseinstieg.'],
-  ['Polytechnische Schule und Berufsschule', 'Erstes Gehalt, Lohnzettel, Haushaltsplan und Schulden zum Berufsstart.'],
 ]
 
 export default function LehrplanMappingPage() {
   const punkte = daten.schultypen.flatMap((t) => t.stufen.flatMap((s) => s.faecher.flatMap((f) => f.punkte)))
+  const entwurf = daten.schultypen.flatMap((t) =>
+    t.stufen.flatMap((s) => s.faecher.filter((f) => f.entwurf).flatMap((f) => f.punkte)),
+  ).length
   const lehrplaene = new Map<string, { titel: string; fundstelle: string; schultypen: string[] }>()
   for (const t of daten.schultypen) {
     for (const l of t.lehrplaene) {
@@ -111,23 +154,48 @@ export default function LehrplanMappingPage() {
               Finanzbildung steht im Lehrplan. Skills-UP! liefert den Unterricht dazu.
             </h1>
             <p className="mt-6 max-w-3xl font-body text-lg leading-relaxed text-gray-700 md:text-xl">
-              {punkte.length} Lehrplanstellen in elf Schultypen, jede mit Wortlaut, Link zum Lehrplan und passendem
-              Material. Hier ist Skills-UP! am stärksten:
+              Wir haben {lehrplaene.size} Lehrpläne von elf Schulformen gelesen. An {punkte.length} Stellen verlangt der
+              Lehrplan ein Thema, zu dem Skills-UP! fertiges Material hat, jeweils mit Wortlaut und Link zur Quelle.
+              Wählen Sie Ihre Schulform:
             </p>
             <dl className="mt-8 grid max-w-6xl gap-x-10 gap-y-5 font-body md:grid-cols-2">
-              {STAERKEN.map(([wer, was]) => (
-                <div key={wer} className="border-l-2 pl-4" style={{ borderColor: '#9b7ed4' }}>
-                  <dt className="font-heading text-lg font-bold" style={{ color: '#4a2d8a' }}>
-                    {wer}
+              {STAERKEN.map(({ wer, was }) => (
+                <div key={was} className="border-l-2 pl-4" style={{ borderColor: '#9b7ed4' }}>
+                  <dt className="font-heading text-lg font-bold">
+                    {wer.map(([name, id], i) => (
+                      <span key={id}>
+                        {i > 0 && (i === wer.length - 1 ? ' und ' : ', ')}
+                        <a
+                          href={`#${id}`}
+                          className="underline decoration-2 underline-offset-4"
+                          style={{ color: '#4a2d8a', textDecorationColor: '#cbbde9' }}
+                        >
+                          {name}
+                        </a>
+                      </span>
+                    ))}
                   </dt>
                   <dd className="text-gray-700">{was}</dd>
                 </div>
               ))}
             </dl>
             <p className="mt-8 max-w-3xl font-body text-sm text-gray-600">
-              Jede Zeile der Übersicht ist eine Schulform, jede Spalte ein Modul, die Zahl im Feld die Zahl der
-              passenden Stellen im Lehrplan. {lehrplaene.size} Lehrpläne, Stand {datum(daten.stand)}.
+              {entwurf} der {punkte.length} Stellen stammen aus den Lehrplanentwürfen 2027 für HAK und HAS, alle anderen
+              aus den geltenden Lehrplänen. Stand {datum(daten.stand)}.
             </p>
+            <details className="mt-4 max-w-3xl font-body text-sm text-gray-700">
+              <summary className="cursor-pointer font-700" style={{ color: '#4a2d8a' }}>
+                Begriffe kurz erklärt
+              </summary>
+              <dl className="mt-3 space-y-2">
+                {BEGRIFFE.map(([begriff, text]) => (
+                  <div key={begriff}>
+                    <dt className="inline font-700 text-gray-900">{begriff}: </dt>
+                    <dd className="inline">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
           </div>
         </section>
 
@@ -146,14 +214,16 @@ export default function LehrplanMappingPage() {
               <div className="mt-4 space-y-4 font-body leading-relaxed text-gray-700">
                 <p>
                   Grundlage sind die geltenden Lehrpläne im Rechtsinformationssystem des Bundes und im Portal der
-                  berufsbildenden Schulen. Aus jedem Lehrplan haben wir die Punkte zur Wirtschafts-, Finanz-,
-                  Verbraucher-, Arbeits- und Steuerbildung herausgeschrieben. Gezeigt werden die Stellen, an denen
-                  Skills-UP! mit Modul, Simulation oder Übungsblatt ansetzt.
+                  berufsbildenden Schulen. Eigens gekennzeichnet zeigen wir zusätzlich den Begutachtungsentwurf 2026 für
+                  HAK und HAS sowie die kundgemachte Neufassung der AHS-Lehrpläne (BGBl. II Nr. 323/2026), die ab dem
+                  Schuljahr 2027/28 klassenweise aufsteigend gilt. Aus jedem Lehrplan haben wir die Punkte zur
+                  Wirtschafts-, Finanz-, Verbraucher-, Arbeits- und Steuerbildung herausgeschrieben. Gezeigt werden die
+                  Stellen, an denen Skills-UP! mit Modul, Simulation oder Übungsblatt ansetzt.
                 </p>
                 <p>
                   Jeden Punkt haben wir mit dem Volltext aller Module, Simulationen und Übungsblätter abgeglichen. Die
-                  Einstufung ist eine fachliche Bewertung, zu jeder Stelle steht der konkrete Mehrwert in einem Satz.
-                  Wie weit eine Klasse ein Lernziel erreicht, entscheidet der Unterricht.
+                  Einstufung hat das Skills-UP!-Team vorgenommen, zu jeder Stelle steht der konkrete Mehrwert in einem
+                  Satz. Wie weit eine Klasse ein Lernziel erreicht, entscheidet der Unterricht.
                 </p>
                 <p>
                   Erfasst sind die bundesweiten Lehrpläne, schulautonome Bestimmungen kommen je Schule dazu. In der

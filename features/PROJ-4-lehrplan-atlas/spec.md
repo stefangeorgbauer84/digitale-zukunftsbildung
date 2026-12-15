@@ -90,3 +90,15 @@ und weniger nach KI?"
 18. AK 15 gilt mit einer Änderung: Statt einer nummerierten Anleitung in drei Schritten erklärt ein Absatz
     Fließtext im Kopf der Seite, wie die Übersicht zu lesen ist (Zeile, Spalte, Zahl, Klick). Keine
     hinterlegten Kästen und keine fetten Etiketten mit Doppelpunkt an den Lehrplanstellen und im Modulfokus.
+
+## Spec-Nachtrag 3 (15.12.2026, Stefan)
+
+Wortlaut: „Das ist zu lang. Mach irgendwie einen catchy Beginn, der die wichtigsten Punkte im Header gibt, wo Skills-UP wirklich einen Mehrwert bei welchem Schultyp liefert.“ und „Überprüf es noch einmal und schau, dass es noch klarer wird, wenn man es noch nicht gesehen hat, und dass es noch intuitiver ist. Also prüf es vielleicht aus fünf Rollen“ sowie zuvor „Schreib noch vielleicht dann auch pro Schultyp, … was sie in Skills-UP machen können.“
+
+- AK19: Der Seitenkopf nennt je Schulform in einem Satz die stärksten Themen; jeder Schulformname ist ein Link, der zur Schulform springt (`#id`). Prüfung: `a[href="#hak"]` klicken, `#schultyp-titel` zeigt Handelsakademie.
+- AK20: Der Seitenkopf nennt, wie viele Stellen aus den Lehrplanentwürfen 2027 stammen. Entwürfe heißen „Begutachtungsentwurf“, nie „beschlussreif“. Prüfung: `grep -c beschlussreif daten/mapping.json` = 0.
+- AK21: Jede Schulform hat einen Abschnitt „So starten Sie“ mit Material, das bei Stellen dieser Schulform zugeordnet ist, und einem Link zu /demo-anfragen.
+- AK22: Ein Klick auf ein Feld (Übersicht mit Modul, Stufen-Matrix, Empfehlung) springt zur Liste der Stellen. Prüfung: `pruefung/browser.mjs` „Klick in der Stufen-Matrix springt zur Liste“.
+- AK23: Eine Stelle zählt nur in der Spalte der Module, die bei ihr stehen (nicht über Simulationen oder Blätter anderer Module). HAK III. Jahrgang Bankkonten enthält die Stelle Zahlungsverkehr (Ausbildungsschwerpunkt Finanz- und Risikomanagement, Seite 106).
+- AK24: Begriffe (Schulformen, Jahrgang, Übergreifendes Thema, Lehrplanstelle, Lehrplanentwurf) sind auf der Seite kurz erklärt; am Handy steht ein Hinweis zum seitlichen Wischen der Übersicht.
+- Zu AK18: Weil Stefan den Seitenkopf kürzer wollte, steht der Lese-Absatz (Zeile, Spalte, Zahl, Klick) jetzt direkt über der Übersicht „Alle Schultypen auf einen Blick“ statt im Seitenkopf.

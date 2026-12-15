@@ -81,7 +81,7 @@ export const GRAD_TEXT: Record<Grad, { kurz: string; klar: string; lang: string;
   voll: {
     kurz: 'voll',
     klar: 'deckt das Thema ab',
-    lang: 'Das Lehrplanthema ist Hauptthema eines Moduls oder einer Simulation. Die Klasse kann es damit vollständig erarbeiten.',
+    lang: 'Das Lehrplanthema ist Hauptthema eines Moduls oder einer Simulation, das Material behandelt die im Wortlaut genannten Teilaspekte.',
     zeichen: '●',
   },
   gut: {
