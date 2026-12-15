@@ -285,8 +285,20 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
       }
     }
     lesen()
+    // Links wie <a href="#hak"> im Seitenkopf: auch springen, wenn der Hash schon gesetzt ist.
+    const klick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="#"]')
+      const id = a?.getAttribute('href')?.slice(1)
+      if (!id || !stammById.has(id) || window.location.hash !== `#${id}`) return
+      e.preventDefault()
+      lesen()
+    }
     window.addEventListener('hashchange', lesen)
-    return () => window.removeEventListener('hashchange', lesen)
+    document.addEventListener('click', klick)
+    return () => {
+      window.removeEventListener('hashchange', lesen)
+      document.removeEventListener('click', klick)
+    }
   }, [stammById])
 
   function waehleTyp(id: string, opts?: { modul?: string | null; scrollen?: boolean }) {
