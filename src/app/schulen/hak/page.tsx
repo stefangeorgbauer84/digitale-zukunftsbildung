@@ -2,12 +2,12 @@ import type { Metadata } from 'next'
 import SchulPage from '@/components/SchulPage'
 
 export const metadata: Metadata = {
-  title: 'Finanzbildung HAK & HAS Österreich | Skills-UP! – lehrplankonform ab 2027',
-  description: 'Skills-UP! für HAK & HAS: Finanzbildung als Ergänzung zu BW und RW. Lehrplankonform, ab 2027 Pflichtfach. 15 Module, sofort einsetzbar.',
+  title: 'Finanzbildung HAK & HAS Österreich | Skills-UP! lehrplankonform',
+  description: 'Skills-UP! für HAK & HAS: Finanzbildung als Ergänzung zu BW und RW. Lehrplankonform und passend zum geplanten Fach Economic & Financial Literacy. 15 Module, sofort einsetzbar.',
   alternates: { canonical: 'https://www.digitale-zukunftsbildung.eu/schulen/hak' },
   openGraph: {
-    title: 'Finanzbildung für HAK & HAS – Skills-UP! Österreich',
-    description: 'Lehrplankonformes Finanzbildungsprogramm für HAK und HAS. Vorbereitung auf Finanzbildung als Pflichtfach ab 2027. 15 Module, sofort einsetzbar.',
+    title: 'Finanzbildung für HAK & HAS: Skills-UP! Österreich',
+    description: 'Lehrplankonformes Finanzbildungsprogramm für HAK und HAS. Vorbereitung auf das geplante Fach Economic & Financial Literacy. 15 Module, sofort einsetzbar.',
     url: 'https://www.digitale-zukunftsbildung.eu/schulen/hak',
     images: ['/fotos/skillsUP-1.jpg'],
   },
@@ -63,8 +63,8 @@ export default function HakPage() {
         },
         {
           fach: 'Economic & Financial Literacy',
-          badge: '2027 eigenes Fach',
-          kontext: 'Finanzkompetenz ist keine Spezialfähigkeit fürs Unternehmertum, sondern Grundlage für alle Erwachsenen. Kontoführung, Budgetplanung, Kreditentscheidungen, Vorsorge: Skills-UP! vermittelt das, was im Leben danach wirklich gebraucht wird.',
+          badge: 'Lehrplanentwurf 2027',
+          kontext: 'Der Lehrplanentwurf der HAK sieht dafür ein eigenes Fach mit je zwei Wochenstunden im III. und IV. Jahrgang vor, aufsteigend ab 2027/28 und damit im III. Jahrgang ab 2029/30. Finanzkompetenz ist Grundlage für alle Erwachsenen. Kontoführung, Budgetplanung, Kreditentscheidungen, Vorsorge: Skills-UP! vermittelt das, was im Leben danach wirklich gebraucht wird.',
         },
         {
           fach: 'Kommunikation & Präsentation',
@@ -126,7 +126,7 @@ export default function HakPage() {
       features={[
         {
           titel: 'Lohnzettel-Simulation',
-          nutzenfuerLehrer: 'Die Jugendlichen sehen interaktiv, wie Brutto zu Netto wird: SV-Beiträge, Lohnsteuer, Abzüge. Das ist concretes Rechnungswesen, und du musst keinen einzigen Lohnzettel selbst erklären.',
+          nutzenfuerLehrer: 'Die Jugendlichen sehen interaktiv, wie Brutto zu Netto wird: SV-Beiträge, Lohnsteuer, Abzüge. Das ist konkretes Rechnungswesen, und du musst keinen einzigen Lohnzettel selbst erklären.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>,
         },
         {
