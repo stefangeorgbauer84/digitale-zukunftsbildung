@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import {
   MODULE,
   MODUL_BY_SLUG,
@@ -39,9 +39,31 @@ const GRUPPEN: { titel: string; ids: string[] }[] = [
 
 const START = 'hak'
 
+// Einstieg je Schulform: Stufen und Material aus den stärksten Feldern der Stufen-Matrix.
+const EINSTIEG: Record<string, string> = {
+  ms: 'In der 4. Klasse mit dem Konsumfallen-Parcours und dem Übungsblatt „Dark Patterns aufdecken“. Danach passen das Phishing-Postfach und der Finfluencer-Check.',
+  'ahs-us':
+    'In der 4. Klasse mit dem Konsumfallen-Parcours und dem Übungsblatt „Dark Patterns aufdecken“. Danach passen das Phishing-Postfach und der Finfluencer-Check.',
+  ahs: 'In der 5. Klasse mit dem Konsumfallen-Parcours und dem Modul Finanzplanung, in der 6. Klasse mit dem Spar-Rechner, in der 7. und 8. Klasse mit dem Aktienmarkt-Langläufer und dem Modul Investieren.',
+  hak: 'Im II. Jahrgang mit der Gehaltsverhandlung, im III. Jahrgang mit der Arbeitnehmerveranlagung, der Bank-Simulation und dem Modul Finanzplanung, im IV. Jahrgang mit Investieren, Schulden und Altersvorsorge.',
+  has: 'In der 1. Klasse mit dem Konsumfallen-Parcours und dem Spar-Rechner, in der 2. Klasse mit der Kredit-Falle, in der 3. Klasse mit der Gehaltsverhandlung und der Arbeitnehmerveranlagung.',
+  htl: 'Im IV. Jahrgang mit dem Auto-Kauf-Kalkulator und dem Konsumfallen-Parcours, im V. Jahrgang mit der Gehaltsverhandlung für den Berufseinstieg.',
+  hlw: 'In der Fachschule ab der 2. Klasse mit dem Konsumfallen-Parcours und der Kredit-Falle, in der HLW im IV. Jahrgang mit dem Aktienmarkt-Langläufer und dem Versicherungs-Entscheider.',
+  tourismus:
+    'Im II. Jahrgang mit der Gehaltsverhandlung, im III. Jahrgang mit dem Spar-Rechner und dem Versicherungs-Entscheider, in der Fachschule in der 3. Klasse mit der Kredit-Falle.',
+  bafep:
+    'Im I. Jahrgang mit dem Konsumfallen-Parcours und dem Übungsblatt „Was kostet der Laptop wirklich?“, im III. Jahrgang mit der Gehaltsverhandlung und der Arbeitnehmerveranlagung.',
+  pts: 'Mit dem Übungsblatt „Was kostet der Laptop wirklich?“ zum Ratenkauf, der Bank-Simulation und dem Blatt „Zehn Fragen, bevor du ein Konto eröffnest“, dazu „Erste eigene Wohnung“ für den eigenen Haushaltsplan.',
+  berufsschule:
+    'Im 1. Lehrjahr mit dem Übungsblatt „Die erste Lohnabrechnung lesen“, der Gehaltsverhandlung und der Arbeitnehmerveranlagung, dazu der Auto-Kauf-Kalkulator für die ersten großen Ausgaben.',
+}
+
+// Eine Stelle zählt in der Spalte der Module, die bei ihr stehen. Simulationen oder Blätter eines
+// anderen Moduls färben die Spalte nicht mit (sonst stand Bankkonten wegen der Bank-Simulation auf ●).
+// Nur Stellen ohne Modulangabe ordnen wir über ihr Material zu.
 function trifftModul(p: Punkt, slug: string): boolean {
+  if (p.module.length) return p.module.includes(slug)
   return (
-    p.module.includes(slug) ||
     p.simulationen.some((k) => SIM_BY_KEY.get(k)?.modul === slug) ||
     p.uebungen.some((u) => UEBUNG_BY_ID.get(u)?.modul === slug)
   )
@@ -144,26 +166,20 @@ function FeldErklaerung({ typ, modul, z }: { typ: Schultyp; modul: string; z: Ze
   if (!z.grad || !m) return null
   return (
     <div className="font-body text-gray-800">
-      <p className="font-heading text-lg font-bold" style={{ color: '#1a1040' }}>
-        So lesen Sie ein Feld
-      </p>
-      <div className="mt-3 flex items-start gap-4">
+      <div className="flex items-start gap-4">
         <Kaestchen grad={z.grad}>
           <span>{z.anzahl}</span>
         </Kaestchen>
         <p>
           Das Feld <strong className="font-800">{typ.kurzname}</strong> und{' '}
-          <strong className="font-800">{m.titel}</strong> zeigt {GRAD_TEXT[z.grad].zeichen} {z.anzahl}. Das heißt: An{' '}
-          {stellen(z.anzahl)} im Lehrplan {typ.kurzname} geht es um ein Thema, zu dem dieses Modul passt. An der
-          stärksten dieser Stellen gilt: Skills-UP! {GRAD_TEXT[z.grad].klar}. Ein Klick auf das Feld zeigt weiter unten
-          jede dieser Stellen mit dem Wortlaut aus dem Lehrplan, der Seite zum Nachlesen und dem, was Skills-UP! dazu
-          bietet.
+          <strong className="font-800">{m.titel}</strong> zeigt {GRAD_TEXT[z.grad].zeichen} {z.anzahl}. Das heißt:{' '}
+          {stellen(z.anzahl)} im Lehrplan passen zu diesem Modul, und an der besten davon gilt: Skills-UP!{' '}
+          {GRAD_TEXT[z.grad].klar}.
         </p>
       </div>
       <p className="mt-3 text-sm text-gray-700">
-        Die Zahl zählt Stellen im Lehrplan, an denen das Modul eingesetzt werden kann. Passen zu einer Stelle mehrere
-        Module, zählt sie in jeder dieser Spalten. Felder mit Zahl zeigen, wo das Modul im Unterricht eingesetzt werden
-        kann.
+        Gezählt werden Sätze im Lehrplan, also Lehrplanstellen, nicht Schulen oder Klassen. Passt eine Stelle zu
+        mehreren Modulen, zählt sie in jeder dieser Spalten.
       </p>
     </div>
   )
@@ -253,6 +269,8 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
   const [filter, setFilter] = useState<string | null>(null)
   const detailRef = useRef<HTMLDivElement>(null)
   const listeRef = useRef<HTMLDivElement>(null)
+  const springe = (ref: RefObject<HTMLElement | null>) =>
+    window.setTimeout(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
 
   // Tiefe Links wie /lehrplan-mapping#hak öffnen den passenden Reiter.
   useEffect(() => {
@@ -263,6 +281,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
         setTypId(id)
         setStufeId(ALLE)
         setFilter(null)
+        springe(detailRef)
       }
     }
     lesen()
@@ -278,7 +297,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
     setStufeId(ALLE)
     setFilter(opts?.modul ?? null)
     window.history.replaceState(null, '', `#${id}`)
-    if (opts?.scrollen) detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (opts?.scrollen) springe(opts.modul ? listeRef : detailRef)
   }
 
   const stufe = stufeId === ALLE ? null : (typ.stufen.find((s) => s.id === stufeId) ?? null)
@@ -328,25 +347,30 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
               Alle Schultypen auf einen Blick
             </h2>
             <p className="mt-2 font-body text-lg text-gray-700">
-              Jede Zeile ist ein Schultyp, jede Spalte eines der {MODULE.length} Skills-UP!-Module. Im Feld steht, an
-              wie vielen Stellen der Lehrplan ein Thema verlangt, zu dem das Modul mit seinen Simulationen und
-              Übungsblättern passt. Farbe und Zeichen sagen, wie gut es an der besten dieser Stellen passt.
+              Jede Zeile ist eine Schulform, jede Spalte eines der {MODULE.length} Skills-UP!-Module. Die Zahl im Feld
+              zählt die Stellen im Lehrplan, zu denen das Modul passt. Die Farbe zeigt, wie gut es an der besten dieser
+              Stellen passt. Ein Klick auf ein Feld springt zu den Stellen im Wortlaut.
             </p>
           </div>
-          <div className="mb-8 mt-8 grid gap-8 lg:grid-cols-2">
-            <FeldErklaerung typ={beispiel.typ} modul={beispiel.modul} z={beispiel.z} />
+          <div className="mb-6 mt-6 grid gap-6 lg:grid-cols-2">
             <div>
-              <p className="font-heading text-lg font-bold" style={{ color: '#1a1040' }}>
-                Was Farbe und Zeichen bedeuten
-              </p>
-              <div className="mt-3">
-                <Legende />
-              </div>
+              <Legende />
               <div className="mt-4">
                 <EntwurfSchalter id="entwurf-ueberblick" an={mitEntwurf} setAn={setMitEntwurf} />
               </div>
             </div>
+            <details className="font-body">
+              <summary className="cursor-pointer font-heading text-lg font-bold" style={{ color: '#4a2d8a' }}>
+                Ein Feld an einem Beispiel erklärt
+              </summary>
+              <div className="mt-3">
+                <FeldErklaerung typ={beispiel.typ} modul={beispiel.modul} z={beispiel.z} />
+              </div>
+            </details>
           </div>
+          <p className="mb-2 font-body text-sm text-gray-600 md:hidden">
+            Wischen Sie in der Tabelle seitlich, um alle {MODULE.length} Module zu sehen.
+          </p>
 
           <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
             <table className="w-full min-w-[900px] border-separate border-spacing-1 p-2 text-left font-body">
@@ -483,6 +507,22 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                 )}
               </div>
 
+              {EINSTIEG[typ.schultyp_id] && (
+                <div className="mt-8">
+                  <h3 className="font-heading text-xl font-bold" style={{ color: '#1a1040' }}>
+                    So starten Sie
+                  </h3>
+                  <p className="mt-2 font-body text-gray-800">{EINSTIEG[typ.schultyp_id]}</p>
+                  <a
+                    href="/demo-anfragen"
+                    className="mt-3 inline-block font-body font-800 underline underline-offset-2"
+                    style={{ color: '#1E6B5B' }}
+                  >
+                    Testzugang für Ihre Klasse anfragen
+                  </a>
+                </div>
+              )}
+
               {typ.hinweis && (
                 <div className="mt-5 border-l-4 py-1 pl-4 font-body text-gray-800" style={{ borderColor: '#9b84d6' }}>
                   <p>{typ.hinweis}</p>
@@ -516,7 +556,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                               onClick={() => {
                                 setStufeId(e.stufe)
                                 setFilter(e.modul)
-                                listeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                                springe(listeRef)
                               }}
                               className="text-left font-body font-800 underline-offset-2 hover:underline"
                               style={{ color: '#1E6B5B' }}
@@ -591,8 +631,8 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
               </h3>
               <p className="mt-1 font-body text-sm text-gray-700">
                 Zeilen sind die Module, Spalten die Schulstufen. Die Zahl sagt, an wie vielen Stellen das Modul in
-                dieser Stufe zum Lehrplan passt, Farbe und Zeichen, wie gut an der besten Stelle. Ein Klick zeigt
-                darunter genau diese Stellen mit Wortlaut und Link zum Lehrplan.
+                dieser Stufe zum Lehrplan passt, Farbe und Zeichen, wie gut an der besten Stelle. Ein Klick springt zu
+                genau diesen Stellen mit Wortlaut und Link zum Lehrplan.
               </p>
               <div className="mt-4 overflow-x-auto">
                 <table
@@ -640,6 +680,7 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                                 onClick={() => {
                                   setStufeId(s.id)
                                   setFilter(m.slug)
+                                  springe(listeRef)
                                 }}
                               />
                             </td>
