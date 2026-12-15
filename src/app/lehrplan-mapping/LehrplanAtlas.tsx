@@ -45,7 +45,7 @@ const EINSTIEG: Record<string, string> = {
   'ahs-us':
     'In der 4. Klasse mit dem Konsumfallen-Parcours und dem Übungsblatt „Dark Patterns aufdecken“. Danach passen das Phishing-Postfach und der Finfluencer-Check.',
   ahs: 'In der 5. Klasse mit dem Konsumfallen-Parcours und dem Modul Finanzplanung, in der 6. Klasse mit dem Spar-Rechner, in der 7. und 8. Klasse mit dem Aktienmarkt-Langläufer und dem Modul Investieren.',
-  hak: 'Im II. Jahrgang mit der Gehaltsverhandlung, im III. Jahrgang mit der Arbeitnehmerveranlagung, der Bank-Simulation und dem Modul Finanzplanung, im IV. Jahrgang mit Investieren, Schulden und Altersvorsorge.',
+  hak: 'Im II. Jahrgang mit den Modulen Gehalt & Einkommen und Steuern, im III. Jahrgang mit der Gehaltsverhandlung, der Arbeitnehmerveranlagung, der Bank-Simulation und dem Modul Finanzplanung, im IV. Jahrgang mit Investieren, Schulden und Altersvorsorge.',
   has: 'In der 1. Klasse mit dem Konsumfallen-Parcours und dem Spar-Rechner, in der 2. Klasse mit der Kredit-Falle, in der 3. Klasse mit der Gehaltsverhandlung und der Arbeitnehmerveranlagung.',
   htl: 'Im IV. Jahrgang mit dem Auto-Kauf-Kalkulator und dem Konsumfallen-Parcours, im V. Jahrgang mit der Gehaltsverhandlung für den Berufseinstieg.',
   hlw: 'In der Fachschule ab der 2. Klasse mit dem Konsumfallen-Parcours und der Kredit-Falle, in der HLW im IV. Jahrgang mit dem Aktienmarkt-Langläufer und dem Versicherungs-Entscheider.',
