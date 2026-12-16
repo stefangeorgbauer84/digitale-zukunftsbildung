@@ -103,3 +103,25 @@ export const GRAD_TEXT: Record<Grad, { kurz: string; klar: string; lang: string;
     zeichen: '○',
   },
 }
+
+/** Fahrplan je Schulform (PROJ-5), aus fahrplan.json. */
+export interface FuerWen {
+  wer: string
+  wo: string
+  alter: string
+  warum: string
+}
+
+export interface FahrplanJahr {
+  schuljahr: string
+  gilt: string
+  empfehlung: string
+  beleg: { titel: string; url: string }
+}
+
+export interface Fahrplan {
+  schultyp_id: string
+  kernpunkte: string[]
+  fuer_wen: FuerWen[]
+  fahrplan: FahrplanJahr[]
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import SchulPage from '@/components/SchulPage'
+import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
   title: 'Finanzbildung HLW & Fachschulen Österreich | Skills-UP!',
@@ -41,24 +42,7 @@ export default function HlwPage() {
       icon={icon}
       lehrerProblem="Ich unterrichte Haushaltsführung, Ernährung und Konsum, aber wenn ich frage, wie sie ihr Budget planen, schauen mich viele in der Klasse ratlos an."
       intro="HLW und wirtschaftliche Fachschulen haben Alltagskompetenz im Blut. Skills-UP! ergänzt diese Stärke um das, was Jugendliche direkt nach der Schule brauchen: eine klare Vorstellung davon, wie sie mit Geld umgehen, im Haushalt, beim Einkauf und bei größeren Entscheidungen."
-      lehrplanPassung={[
-        {
-          fach: 'Haushaltswirtschaft & Ernährung',
-          kontext: 'Lebensmittelbudget, Haushaltsplanung, Preis-Leistungs-Vergleich. Skills-UP! vertieft diese Themen mit interaktiven Budgetsimulationen und realen Konsumentscheidungen.',
-        },
-        {
-          fach: 'Wirtschaft und Recht',
-          kontext: 'Verträge, Konsumentenschutz, Ratenkauf, Gewährleistung. Skills-UP! macht diese rechtlich-wirtschaftlichen Themen durch erlebbare Szenarien greifbar.',
-        },
-        {
-          fach: 'BOBI (Berufsorientierung & Bildungsinfo)',
-          kontext: 'Was kommt nach der HLW? Welches Einkommen ist realistisch? Skills-UP! verbindet Berufsorientierung mit finanzieller Lebensplanung.',
-        },
-        {
-          fach: 'Projektunterricht',
-          kontext: '"Nachhaltig wirtschaften, mein Familienbudget im Öko-Check" als Jahresprojekt: Skills-UP! liefert die Datengrundlage, Methoden und digitale Auswertung.',
-        },
-      ]}
+      lehrplan={['hlw'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Einstieg: Supermarkt-Falle',

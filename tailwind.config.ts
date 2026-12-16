@@ -34,7 +34,7 @@ const config: Config = {
         text: {
           primary: '#212529',
           secondary: '#495057',
-          muted: '#6C757D',
+          muted: '#5C636A',
         },
       },
       fontFamily: {

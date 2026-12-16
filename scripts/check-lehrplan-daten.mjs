@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Prüft die Seitendaten des Lehrplanmappings (PROJ-4, Kriterien 2 und 3).
+// Prüft die Seitendaten des Lehrplanmappings (PROJ-4, Kriterien 2 und 3; PROJ-5, Kriterium 7).
 // Aufruf: node scripts/check-lehrplan-daten.mjs [pfad-zu-befunde]
 // Mit Befunde-Pfad vergleicht es zusätzlich die Zahl der Punkte je Grad mit den Rohbefunden.
 
@@ -102,6 +102,67 @@ for (const t of daten.schultypen) {
 for (const [wo, text] of mehrwertTexte) {
   const m = NEGATIV.exec(text ?? '')
   if (m) f(`${wo}: Einschränkung „${m[0]}“ in: ${text.slice(Math.max(0, m.index - 40), m.index + 40)}`)
+}
+
+// PROJ-5: Kernpunkte, Zielgruppen und Fahrplan je Schulform (fahrplan.json).
+const SCHULJAHRE = ['2026/27', '2027/28', '2028/29', '2029/30', '2030/31']
+const TITEL = [
+  ...[...inventar.matchAll(/slug: '([^']+)', titel: '([^']+)'/g)].map((m) => ['module', m[1], m[2]]),
+  ...[...inventar.matchAll(/key: '([^']+)', titel: '([^']+)'/g)].map((m) => ['simulationen', m[1], m[2]]),
+  ...[...inventar.matchAll(/id: '(ue-[^']+)', titel: '([^']+)'/g)].map((m) => ['uebungen', m[1], m[2]]),
+]
+const HAUSREGELN = [
+  [/[\u2014\u2013\u2192\u2248]/, 'Zeichen — – → ≈'],
+  [/innen und \w+|\w+:innen|\w+\*innen|\w+Innen\b/, 'Paarform'],
+  [/\bWKO\b|Wirtschaftskammer/i, 'WKO'],
+  [/skillsup\.at/i, 'skillsup.at'],
+  [/Kryptowährung/i, 'Kryptowährung'],
+  [/geschätzt/i, 'geschätzt'],
+]
+const planDatei = join(root, 'src/app/lehrplan-mapping/daten/fahrplan.json')
+const plaene = existsSync(planDatei) ? JSON.parse(readFileSync(planDatei, 'utf8')) : []
+if (!plaene.length) f('fahrplan.json fehlt oder ist leer')
+for (const id of SCHULTYPEN) {
+  const plan = plaene.find((p) => p.schultyp_id === id)
+  const t = daten.schultypen.find((x) => x.schultyp_id === id)
+  if (!plan || !t) {
+    f(`fahrplan ${id}: fehlt`)
+    continue
+  }
+  const zugeordnet = { module: new Set(), simulationen: new Set(), uebungen: new Set() }
+  for (const s of t.stufen)
+    for (const fach of s.faecher)
+      for (const p of fach.punkte)
+        for (const art of Object.keys(zugeordnet)) for (const x of p[art]) zugeordnet[art].add(x)
+  if (!(plan.kernpunkte?.length >= 3 && plan.kernpunkte.length <= 5))
+    f(`fahrplan ${id}: ${plan.kernpunkte?.length} Kernpunkte`)
+  if (!(plan.fuer_wen?.length >= 2 && plan.fuer_wen.length <= 4))
+    f(`fahrplan ${id}: ${plan.fuer_wen?.length} Zielgruppen`)
+  const jahre = (plan.fahrplan ?? []).map((j) => j.schuljahr).join(',')
+  if (jahre !== SCHULJAHRE.join(',')) f(`fahrplan ${id}: Schuljahre ${jahre}`)
+  for (const j of plan.fahrplan ?? []) {
+    if (!/^https:\/\//.test(j.beleg?.url ?? '')) f(`fahrplan ${id}/${j.schuljahr}: Beleg ohne https-Link`)
+    if (!j.gilt || !j.empfehlung || !j.beleg?.titel) f(`fahrplan ${id}/${j.schuljahr}: Feld leer`)
+  }
+  for (const w of plan.fuer_wen ?? [])
+    if (!w.wer || !w.wo || !w.alter || !w.warum) f(`fahrplan ${id}: Zielgruppe unvollständig`)
+  const positiv = [
+    ...plan.kernpunkte.map((x, i) => [`kernpunkt ${i + 1}`, x]),
+    ...plan.fuer_wen.map((w) => [`für wen ${w.wer}`, w.warum]),
+    ...plan.fahrplan.map((j) => [`empfehlung ${j.schuljahr}`, j.empfehlung]),
+  ]
+  for (const [wo, text] of positiv) {
+    const m = NEGATIV.exec(text)
+    if (m) f(`fahrplan ${id}/${wo}: Einschränkung „${m[0]}“ in: ${text.slice(Math.max(0, m.index - 40), m.index + 40)}`)
+    for (const [art, key, titel] of TITEL)
+      if (text.includes(titel) && !zugeordnet[art].has(key))
+        f(`fahrplan ${id}/${wo}: „${titel}“ ist dieser Schulform nicht zugeordnet`)
+  }
+  const alles = JSON.stringify(plan)
+  for (const [re, name] of HAUSREGELN) {
+    const m = re.exec(alles)
+    if (m) f(`fahrplan ${id}: Hausregel ${name}: …${alles.slice(Math.max(0, m.index - 40), m.index + 40)}…`)
+  }
 }
 
 console.table(zaehlung)
