@@ -336,10 +336,10 @@ export default function HomePage() {
       <main id="main-content">
       <section aria-labelledby="hero-heading" className="relative overflow-hidden min-h-screen flex flex-col">
         {/* Peer-Video aus Skills-UP! als stumme Schleife (Modul Risiko & Krisen, Bunny 87e83acd), lokal ohne Ton.
-            Dekorativ; bei reduzierter Bewegung nur das Standbild. */}
+            Dekorativ, läuft dauerhaft in Schleife. */}
         <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'url(/videos/peer-50-euro-gespart.jpg)' }}>
           <video
-            className="w-full h-full object-cover motion-reduce:hidden"
+            className="w-full h-full object-cover"
             src="/videos/peer-50-euro-gespart.mp4"
             poster="/videos/peer-50-euro-gespart.jpg"
             autoPlay
@@ -577,72 +577,6 @@ export default function HomePage() {
                 />
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════
-          AUSZEICHNUNGEN STRIP
-      ══════════════════════════════════════════════════ */}
-      <section className="py-16" style={{ background: 'linear-gradient(135deg, #f3f1f9 0%, #e6f4f1 100%)' }}>
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-10">
-            <p className="text-xs font-body font-700 uppercase tracking-widest mb-2" style={{ color: '#6b4db0' }}>
-              Ausgezeichnet &amp; zertifiziert
-            </p>
-            <h2 className="font-heading text-2xl md:text-3xl font-bold" style={{ color: '#1a1040' }}>
-              Von unabhängigen Stellen geprüft und empfohlen.
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {/* Gütesiegel: highlight */}
-            <div className="bg-white rounded-3xl p-7 flex flex-col items-center text-center gap-4 shadow-card hover:shadow-card-hover transition-all border-2" style={{ borderColor: '#4a2d8a' }}>
-              <div className="h-28 flex items-center justify-center bg-primary-50 rounded-2xl w-full px-4">
-                <Image
-                  src="/fotos/logo-guetesiegel.png"
-                  alt="Gütesiegel Qualitäts-Lern-Apps"
-                  width={220}
-                  height={112}
-                  className="max-h-24 w-auto object-contain"
-                />
-              </div>
-              <div>
-                <span className="inline-block text-xs font-body font-700 px-3 py-1 rounded-full mb-2" style={{ background: '#4a2d8a', color: '#fff' }}>Qualitätszertifiziert</span>
-                <p className="font-body text-sm text-text-muted leading-relaxed">Erfüllt die Qualitätsstandards für den Einsatz in österreichischen Schulen. Pädagogisch geprüft, lehrplankonform, technisch stabil.</p>
-              </div>
-            </div>
-            {/* Finanzbildungsstrategie */}
-            <div className="bg-white rounded-3xl p-7 flex flex-col items-center text-center gap-4 shadow-card hover:shadow-card-hover transition-all">
-              <div className="h-28 flex items-center justify-center w-full px-2">
-                <Image
-                  src="/fotos/logo-finanzbildungsstrategie.png"
-                  alt="Nationale Finanzbildungsstrategie"
-                  width={300}
-                  height={112}
-                  className="max-h-28 w-auto object-contain"
-                />
-              </div>
-              <div>
-                <span className="inline-block text-xs font-body font-700 px-3 py-1 rounded-full mb-2" style={{ background: '#1E6B5B', color: '#fff' }}>Bundesministerium</span>
-                <p className="font-body text-sm text-text-muted leading-relaxed">Teil der Nationalen Finanzbildungsstrategie der österreichischen Bundesregierung.</p>
-              </div>
-            </div>
-            {/* MEGA Bildungsmillion */}
-            <div className="bg-white rounded-3xl p-7 flex flex-col items-center text-center gap-4 shadow-card hover:shadow-card-hover transition-all">
-              <div className="h-20 flex items-center justify-center">
-                <Image
-                  src="/fotos/MEGA%20Bildungsstiftung%20Logo.jpeg"
-                  alt="MEGA Bildungsstiftung"
-                  width={200}
-                  height={80}
-                  className="max-h-20 w-auto object-contain"
-                />
-              </div>
-              <div>
-                <span className="inline-block text-xs font-body font-700 px-3 py-1 rounded-full mb-2" style={{ background: '#A84E12', color: '#fff' }}>Top-3 Österreich</span>
-                <p className="font-body text-sm text-text-muted leading-relaxed">Ausgezeichnet unter hunderten Einreichungen österreichweit, von einer unabhängigen Jury für Innovation und pädagogischen Impact.</p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -1034,85 +968,6 @@ export default function HomePage() {
       </div>
 
       {/* ══════════════════════════════════════════════════
-          ZIELGRUPPEN
-      ══════════════════════════════════════════════════ */}
-      <section className="py-14 md:py-24 max-w-7xl mx-auto px-6">
-        <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 text-xs font-body font-700 uppercase tracking-widest text-primary-medium bg-primary-50 px-4 py-2 rounded-full mb-5">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            Für wen ist Skills-UP!?
-          </div>
-          <h2 className="font-heading text-3xl md:text-5xl font-bold" style={{ color: '#1a1040' }}>
-            Maßgeschneidert für jede Zielgruppe.
-          </h2>
-        </div>
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              emoji: '👩‍🏫',
-              title: 'Lehrkräfte',
-              color: '#4a2d8a', bg: 'linear-gradient(135deg, #4a2d8a 0%, #6b4db0 100%)',
-              points: [
-                'Fertige Module, Aufgaben und Übungsblätter',
-                'Kein Vorbereitungsaufwand, sofort startbereit',
-                'Dashboard mit Fortschritt aller Klassen',
-                'Lehrplankonform für Wirtschaft, Recht, Mathematik',
-              ],
-              cta: 'Als Lehrkraft anfragen',
-            },
-            {
-              emoji: '🧑‍🎓',
-              title: 'Jugendliche',
-              color: '#1a5c4e', bg: 'linear-gradient(135deg, #1a5c4e 0%, #2a8a76 100%)',
-              points: [
-                '17 Simulationen aus dem echten Leben',
-                'Peer-Videos auf Augenhöhe, jugendnah',
-                'Gamification mit Punkten, Quizzes und Badges',
-                'Finanzwissen, das im Alltag wirklich ankommt',
-              ],
-              cta: 'Mehr für Jugendliche',
-            },
-            {
-              emoji: '🏫',
-              title: 'Schulleitung',
-              color: '#A84E12', bg: 'linear-gradient(135deg, #b85e20 0%, #D87228 100%)',
-              points: [
-                'Schulweites Rollout in Minuten',
-                'Kein IT-Aufwand, im Browser gestartet',
-                'DSGVO-konform und EU-rechtssicher',
-                'Für AHS, BHS (HAK, HTL, HLW, BAfEP, BASOP) & PTS',
-              ],
-              cta: 'Für die Schule anfragen',
-            },
-          ].map((z) => (
-            <div key={z.title} className="rounded-3xl overflow-hidden shadow-card hover:shadow-card-hover transition-all group">
-              <div className="px-8 pt-8 pb-6 text-white" style={{ background: z.bg }}>
-                <div className="text-4xl mb-3" aria-hidden="true">{z.emoji}</div>
-                <h3 className="font-heading text-xl font-bold leading-tight">{z.title}</h3>
-              </div>
-              <div className="bg-white px-8 py-6">
-                <ul className="space-y-3 mb-6">
-                  {z.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2 text-sm font-body text-text-secondary">
-                      <svg className="shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={z.color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-                <a href="#kontakt" className="inline-flex items-center gap-1.5 text-sm font-body font-700 transition-colors hover:opacity-80" style={{ color: z.color }}>
-                  {z.cta}
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════
-          FÜR UNTERNEHMEN
-      ══════════════════════════════════════════════════ */}
-      {/* ══════════════════════════════════════════════════
           FINANZBILDUNG PFLICHTFACH 2027
       ══════════════════════════════════════════════════ */}
       <section id="pflichtfach-2027" className="py-14 bg-white">
@@ -1413,40 +1268,6 @@ export default function HomePage() {
                 schreib uns direkt.
               </a>
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════
-          ÜBER UNS TEASER: with team photo
-      ══════════════════════════════════════════════════ */}
-      <section className="py-20" style={{ background: 'linear-gradient(135deg, #f3f1f9 0%, #e6f4f1 100%)' }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="bg-white rounded-3xl p-8 md:p-14 shadow-card grid md:grid-cols-2 gap-10 items-center">
-            <div>
-              <p className="text-xs font-body font-700 uppercase tracking-widest text-primary-medium mb-3">Das Team</p>
-              <h2 className="font-heading text-3xl font-bold mb-5" style={{ color: '#1a1040' }}>
-                Menschen hinter Skills-UP!
-              </h2>
-              <p className="text-text-muted font-body text-lg leading-relaxed mb-6">
-                Unser Team kommt aus der Praxis: aus Bildung, Wirtschaft und Finanzpädagogik. Wir wissen, was Jugendliche für echte Finanzentscheidungen brauchen, und was Lehrkräften den Alltag erleichtert.
-              </p>
-              <Link href="/ueber-uns"
-                className="inline-flex items-center gap-2 text-sm font-body font-700 text-primary-dark hover:text-primary-medium transition-colors">
-                Das gesamte Team kennenlernen
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </Link>
-            </div>
-            <div className="rounded-2xl overflow-hidden shadow-md">
-              <Image
-                src="/fotos/skillsUP-8.jpg"
-                alt="Marina Winkler, MA, Skills-UP! Team"
-                width={600}
-                height={288}
-                className="w-full h-72 object-cover"
-                style={{ objectPosition: 'center 20%' }}
-              />
-            </div>
           </div>
         </div>
       </section>
