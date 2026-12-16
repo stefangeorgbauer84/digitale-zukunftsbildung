@@ -28,7 +28,7 @@ export default function NewsletterSignup() {
   }
 
   return (
-    <section className="py-14 bg-white">
+    <section id="newsletter" aria-labelledby="newsletter-heading" className="py-14 bg-white scroll-mt-20">
       <div className="max-w-3xl mx-auto px-6">
         <div className="rounded-3xl p-8 md:p-12 text-center"
           style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
@@ -38,21 +38,21 @@ export default function NewsletterSignup() {
             <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            Gratis Download
+            Newsletter
           </div>
 
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-white mb-3">
-            Lehrplanmapping PDF: kostenlos.
+          <h2 id="newsletter-heading" className="font-heading text-2xl md:text-3xl font-bold text-white mb-3">
+            Neues von Skills-UP! direkt ins Postfach
           </h2>
           <p className="font-body text-white/60 text-base mb-8 max-w-xl mx-auto leading-relaxed">
-            Welche Skills-UP!-Module passen zu welchem Fach und welcher Schulstufe? Das vollständige Lehrplanmapping für AHS, HAK, HTL, HLW, PTS und Berufsschule: als druckbares PDF, gratis.
+            Neue Module, Peer-Videos und Termine für Schulen und Berufsschulen, ein paar Mal im Jahr. Als Dankeschön gibt es das Lehrplan-Mapping für alle Schultypen als druckbares PDF.
           </p>
 
           {status === 'success' ? (
             <div className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl font-body font-700 text-sm"
               style={{ background: 'rgba(52,211,153,0.15)', border: '1px solid rgba(52,211,153,0.3)', color: '#34d399' }}>
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Super! Marina schickt dir das PDF innerhalb von 24 Stunden.
+              Danke für deine Anmeldung! Das Lehrplan-Mapping kommt innerhalb von 24 Stunden.
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="max-w-md mx-auto">
@@ -83,7 +83,7 @@ export default function NewsletterSignup() {
                   className="shrink-0 px-6 py-3 rounded-xl text-sm font-body font-700 text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
                   style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}
                 >
-                  {status === 'loading' ? 'Wird gesendet…' : 'PDF anfordern'}
+                  {status === 'loading' ? 'Wird gesendet…' : 'Newsletter abonnieren'}
                 </button>
               </div>
 
@@ -103,7 +103,7 @@ export default function NewsletterSignup() {
                     className="underline hover:text-white">
                     Datenschutzerklärung
                   </a>{' '}
-                  gelesen und stimme zu, dass meine E-Mail-Adresse zur Zusendung des PDFs verarbeitet wird.
+                  gelesen und stimme zu, dass meine E-Mail-Adresse für den Newsletter und die Zusendung des PDFs verarbeitet wird.
                 </label>
               </div>
             </form>
@@ -116,7 +116,7 @@ export default function NewsletterSignup() {
           )}
 
           <p className="text-white/65 text-xs font-body mt-4">
-            Kein Spam. Nur das PDF. Abmeldung jederzeit möglich.
+            Kein Spam. Abmeldung jederzeit möglich.
           </p>
         </div>
       </div>
