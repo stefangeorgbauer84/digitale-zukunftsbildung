@@ -66,12 +66,12 @@ export default function HtlPage() {
         },
       ]}
       module={[
-        { titel: 'Gehalt & Einkommen', lernziel: 'Brutto-Netto-Berechnung meistern, Kollektivvertrag für den Technikbereich kennen, Lohnzettel prüfen und Negativsteuer zurückholen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Einkommen', icon: moneyIcon },
-        { titel: 'Sparen & Geldentscheidungen', lernziel: 'Zinseszinseffekt und Inflation: warum früh Investieren entscheidend ist. ETF-Sparplan als konkretes Werkzeug.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Investieren', icon: piggyIcon },
-        { titel: 'Kryptowährungen & Krypto-Assets', lernziel: 'Blockchain, Bitcoin sowie Stablecoins technisch verstehen, und gleichzeitig Risiken, Steuerpflicht und MiCA-Regulierung in Österreich kennen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Tech & Finanzen', icon: chartIcon },
-        { titel: 'Altersvorsorge', lernziel: '3-Säulen-Modell kennen, Pensionslücke berechnen, ETF-Sparplan vs. staatliche Pension vergleichen, je früher, desto mehr.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Vorsorge', icon: starIcon },
-        { titel: 'Versicherungen verstehen', lernziel: 'Pflicht- von freiwilligen Versicherungen unterscheiden: Was braucht man beim Berufseinstieg wirklich? Selbstbehalt und Prämien verstehen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Versicherungen', icon: shieldIcon },
-        { titel: 'Risiko & Krisen', lernziel: 'Notgroschen aufbauen (3 Monatsgehälter), Eskalationskette von Verzug bis Pfändung kennen. Krisenbudget für den Ernstfall erstellen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Krisenmanagement', icon: chartIcon },
+        { titel: 'Gehalt & Einkommen', lernziel: 'Brutto-Netto-Berechnung meistern, Kollektivvertrag für den Technikbereich kennen, Lohnzettel prüfen und Negativsteuer zurückholen.', level: 'Einstieg', kategorie: 'Einkommen', icon: moneyIcon },
+        { titel: 'Sparen & Geldentscheidungen', lernziel: 'Zinseszinseffekt und Inflation: warum früh Investieren entscheidend ist. ETF-Sparplan als konkretes Werkzeug.', level: 'Einstieg', kategorie: 'Investieren', icon: piggyIcon },
+        { titel: 'Kryptowährungen & Krypto-Assets', lernziel: 'Blockchain, Bitcoin sowie Stablecoins technisch verstehen, und gleichzeitig Risiken, Steuerpflicht und MiCA-Regulierung in Österreich kennen.', level: 'Einstieg', kategorie: 'Tech & Finanzen', icon: chartIcon },
+        { titel: 'Altersvorsorge', lernziel: '3-Säulen-Modell kennen, Pensionslücke berechnen, ETF-Sparplan vs. staatliche Pension vergleichen, je früher, desto mehr.', level: 'Einstieg', kategorie: 'Vorsorge', icon: starIcon },
+        { titel: 'Versicherungen verstehen', lernziel: 'Pflicht- von freiwilligen Versicherungen unterscheiden: Was braucht man beim Berufseinstieg wirklich? Selbstbehalt und Prämien verstehen.', level: 'Einstieg', kategorie: 'Versicherungen', icon: shieldIcon },
+        { titel: 'Risiko & Krisen', lernziel: 'Notgroschen aufbauen (3 Monatsgehälter), Eskalationskette von Verzug bis Pfändung kennen. Krisenbudget für den Ernstfall erstellen.', level: 'Einstieg', kategorie: 'Krisenmanagement', icon: chartIcon },
       ]}
       simulationen={[
         { titel: 'Gehaltsverhandlung', untertitel: 'Marktwert recherchieren, KV-Grenzen kennen, Argumente formulieren, dein Gehalt nach der HTL ist verhandelbar.', dauer: '15–20 Min', icon: moneyIcon },
@@ -176,7 +176,7 @@ export default function HtlPage() {
         ],
       }}
       faqs={[
-        { q: 'In welchen HTL-Fächern ist Skills-UP! einsetzbar?', a: 'Angewandte Mathematik, Unternehmensführung, Betriebswirtschaft oder im Klassenvorstand. Die Module sind flexibel: 15 oder 50 Minuten, ohne Vorbereitungsaufwand für die Lehrkraft.' },
+        { q: 'In welchen HTL-Fächern ist Skills-UP! einsetzbar?', a: 'Angewandte Mathematik, Unternehmensführung, Betriebswirtschaft oder im Klassenvorstand. Die Module sind flexibel einsetzbar, ohne Vorbereitungsaufwand für die Lehrkraft.' },
         { q: 'Ist Finanzbildung an der HTL relevant?', a: 'Absolut. Wer von der HTL kommt, startet mit überdurchschnittlichen Einstiegsgehältern, aber oft ohne Wissen über Lohnzettel, Steuer oder Investieren. Skills-UP! schließt genau diese Lücke.' },
         { q: 'Wie viel technisches Setup ist nötig?', a: 'Keines. Skills-UP! läuft im Browser, ist DSGVO-konform und braucht keine Installation, kein IT-Ticket und keinen Admin-Zugang. Start in unter 2 Minuten.' },
       ]}

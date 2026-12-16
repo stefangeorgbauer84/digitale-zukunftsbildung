@@ -87,8 +87,8 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         q: 'Gibt es Kompetenzmodelle für Finanzbildung?',
-        a: 'Ja. International maßgeblich ist der Kompetenzrahmen der OECD/INFE, der Wissen, Verhalten und Einstellungen altersgestuft beschreibt. Die Lernziele von Skills-UP! orientieren sich an diesem Rahmen und sind öffentlich einsehbar.',
-        link: { href: '/lernziele', label: 'Alle Skills-UP!-Lernziele ansehen' },
+        a: 'Ja. International maßgeblich ist der Kompetenzrahmen der OECD/INFE, der Wissen, Verhalten und Einstellungen altersgestuft beschreibt. Die Lernziele von Skills-UP! orientieren sich an diesem Rahmen; ihre Zuordnung zu den österreichischen Lehrplänen ist öffentlich einsehbar.',
+        link: { href: '/lehrplan-mapping', label: 'Lehrplan-Mapping ansehen' },
       },
       {
         q: 'Ist Finanzbildung matura- bzw. prüfungsrelevant?',
@@ -124,7 +124,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         q: 'Wie starte ich ohne großen Aufwand mit Finanzbildung?',
-        a: 'Klein anfangen: ein einzelnes 15-Minuten-Modul oder eine Simulation als Einstieg in einer regulären Stunde. Danach lässt sich schrittweise ausbauen — zur Modulreihe, zum Semesterschwerpunkt oder zum fächerübergreifenden Projekt. Wichtig ist der erste konkrete Schritt, nicht das perfekte Gesamtkonzept.',
+        a: 'Klein anfangen: ein einzelnes Modul oder eine Simulation als Einstieg in einer regulären Stunde. Danach lässt sich schrittweise ausbauen: zur Modulreihe, zum Semesterschwerpunkt oder zum fächerübergreifenden Projekt. Wichtig ist der erste konkrete Schritt, nicht das perfekte Gesamtkonzept.',
       },
       {
         q: 'Welche Methoden funktionieren in der Finanzbildung am besten?',
@@ -136,7 +136,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         q: 'Was ist Microlearning und warum passt es zur Finanzbildung?',
-        a: 'Microlearning bedeutet kurze, fokussierte Lerneinheiten von etwa 5 bis 15 Minuten. Das passt zur Aufmerksamkeitsspanne, zu den Lerngewohnheiten von Jugendlichen — und in jeden Stundenrest. Skills-UP!-Module gibt es deshalb in einer 15-Minuten- und einer 50-Minuten-Version.',
+        a: 'Microlearning bedeutet kurze, fokussierte Lerneinheiten von etwa 5 bis 15 Minuten. Das passt zur Aufmerksamkeitsspanne, zu den Lerngewohnheiten von Jugendlichen und in jeden Stundenrest. Skills-UP! baut deshalb jedes Modul aus kurzen Lerneinheiten auf, ein Modul je Thema.',
       },
       {
         q: 'Ist Gamification nur Spielerei?',
@@ -356,7 +356,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         q: 'Wie viel Unterrichtszeit brauche ich mindestens?',
-        a: 'Weniger als gedacht: Schon einzelne 15-Minuten-Module wirken, weil sie ein Konzept sauber abschließen. Ideal ist eine Sequenz über ein Semester — etwa ein Modul pro Woche oder alle zwei Wochen. Ein eigenes Fach ist nicht Voraussetzung.',
+        a: 'Weniger als gedacht: Schon einzelne Module wirken, weil sie ein Konzept sauber abschließen. Ideal ist eine Sequenz über ein Semester, etwa ein Modul pro Woche oder alle zwei Wochen. Ein eigenes Fach ist nicht Voraussetzung.',
       },
       {
         q: 'Funktioniert Finanzbildung in nur 10 Minuten pro Stunde?',
@@ -464,7 +464,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         q: 'Wie läuft der Einstieg mit einer Klasse konkret ab?',
-        a: 'Demo anfragen, Zugang erhalten, Klasse anlegen, Modul starten — der gesamte Einstieg dauert wenige Minuten und braucht keine IT-Abteilung. Für den ersten Einsatz empfehlen wir ein 15-Minuten-Modul oder eine Simulation als Kennenlernrunde.',
+        a: 'Demo anfragen, Zugang erhalten, Klasse anlegen, Modul starten — der gesamte Einstieg dauert wenige Minuten und braucht keine IT-Abteilung. Für den ersten Einsatz empfehlen wir ein einzelnes Modul oder eine Simulation als Kennenlernrunde.',
         link: { href: '/demo-anfragen', label: 'Demo anfragen' },
       },
       {

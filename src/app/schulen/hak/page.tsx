@@ -69,12 +69,12 @@ export default function HakPage() {
         },
       ]}
       module={[
-        { titel: 'Gehalt & Einkommen', lernziel: 'Lohnzettel lesen, Brutto-Netto-Berechnung verstehen, Kollektivvertrag nutzen, und die Negativsteuer via FinanzOnline beantragen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Einkommen', icon: moneyIcon },
-        { titel: 'Finanzplanung', lernziel: 'Vollständigen Monats- und Jahresfinanzplan erstellen: Dauerauftrag vs. Lastschrift, Sonderzahlungen einplanen, 50-30-20-Regel anwenden.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Budgetplanung', icon: bookIcon },
-        { titel: 'Steuern in Österreich', lernziel: 'Lohnsteuer und Sozialversicherung unterscheiden, Arbeitnehmerveranlagung auf FinanzOnline durchführen, bis zu 5 Jahre rückwirkend.', dauer: '15 oder 50 Min', level: 'Mittel', kategorie: 'Steuern', icon: taxIcon },
-        { titel: 'Ratenkauf & BNPL', lernziel: 'Effektivzins berechnen, Klarna & Co. kritisch einschätzen, 14-Tage-Widerrufsrecht kennen. KSV-Eintrag verstehen und vermeiden.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Konsumentenschutz', icon: alertIcon },
-        { titel: 'Sparen & Geldentscheidungen', lernziel: 'Zinseszinseffekt und Inflation verstehen, warum das Sparbuch Kaufkraft verliert und wie ETF-Sparpläne funktionieren.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Sparen', icon: piggyIcon },
-        { titel: 'Schulden & Geld leihen', lernziel: 'Warnsignale für problematische Schulden erkennen, Inkasso-Rechte kennen und erste Anlaufstellen (AK, Schuldnerberatung) nutzen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Schuldenprävention', icon: chartIcon },
+        { titel: 'Gehalt & Einkommen', lernziel: 'Lohnzettel lesen, Brutto-Netto-Berechnung verstehen, Kollektivvertrag nutzen, und die Negativsteuer via FinanzOnline beantragen.', level: 'Einstieg', kategorie: 'Einkommen', icon: moneyIcon },
+        { titel: 'Finanzplanung', lernziel: 'Vollständigen Monats- und Jahresfinanzplan erstellen: Dauerauftrag vs. Lastschrift, Sonderzahlungen einplanen, 50-30-20-Regel anwenden.', level: 'Einstieg', kategorie: 'Budgetplanung', icon: bookIcon },
+        { titel: 'Steuern in Österreich', lernziel: 'Lohnsteuer und Sozialversicherung unterscheiden, Arbeitnehmerveranlagung auf FinanzOnline durchführen, bis zu 5 Jahre rückwirkend.', level: 'Mittel', kategorie: 'Steuern', icon: taxIcon },
+        { titel: 'Ratenkauf & BNPL', lernziel: 'Effektivzins berechnen, Klarna & Co. kritisch einschätzen, 14-Tage-Widerrufsrecht kennen. KSV-Eintrag verstehen und vermeiden.', level: 'Einstieg', kategorie: 'Konsumentenschutz', icon: alertIcon },
+        { titel: 'Sparen & Geldentscheidungen', lernziel: 'Zinseszinseffekt und Inflation verstehen, warum das Sparbuch Kaufkraft verliert und wie ETF-Sparpläne funktionieren.', level: 'Einstieg', kategorie: 'Sparen', icon: piggyIcon },
+        { titel: 'Schulden & Geld leihen', lernziel: 'Warnsignale für problematische Schulden erkennen, Inkasso-Rechte kennen und erste Anlaufstellen (AK, Schuldnerberatung) nutzen.', level: 'Einstieg', kategorie: 'Schuldenprävention', icon: chartIcon },
       ]}
       simulationen={[
         { titel: 'Arbeitnehmerveranlagung', untertitel: 'Steuerausgleich selbst durchführen: Werbungskosten, Sonderausgaben, Negativsteuer, mit FinanzOnline-Simulation.', dauer: '15–25 Min', icon: taxIcon },
@@ -190,11 +190,11 @@ export default function HakPage() {
       }}
       faqs={[
         { q: 'Überschneidet sich Skills-UP! mit dem BWL-Unterricht an der HAK?', a: 'Nein: es ergänzt ihn. BWL behandelt Unternehmensfinanzen. Skills-UP! bringt persönliche Finanzkompetenz: eigener Lohnzettel, Haushaltsbudget, Schuldenprävention. Beides ist lehrplankonform und sinnvoll kombinierbar.' },
-        { q: 'Kann ich Skills-UP! im BWRLB-Unterricht oder im Klassenvorstand einsetzen?', a: 'In beidem. Die Kurzmodule (15 Min.) eignen sich für den Einstieg in eine Unterrichtsstunde. Die Langmodule (50 Min.) funktionieren als eigenständige Einheit in BWRLB, PG oder GGP.' },
+        { q: 'Kann ich Skills-UP! im BWRLB-Unterricht oder im Klassenvorstand einsetzen?', a: 'In beidem. Jedes Modul funktioniert als eigenständige Einheit in BWRLB, PG oder GGP, oder als Einstieg in eine Unterrichtsstunde.' },
         { q: 'Gibt es HAK-spezifische Inhalte?', a: 'Ja. Module wie Lohnzettel, Haushaltsbudget und Investieren sind speziell auf die Lebenssituation von Jugendlichen an der HAK zugeschnitten: mit Bezug zu KV-Gehältern, Berufseinstieg und österreichischer Steuergesetzgebung.' },
       ]}
       verwandteSchultypen={[
-        { slug: 'ahs', label: 'AHS-Oberstufe', teaser: 'Finanzbildung für GWK, PuG und Klassenvorstand: flexibel in 15 oder 50 Minuten.' },
+        { slug: 'ahs', label: 'AHS-Oberstufe', teaser: 'Finanzbildung für GWK, PuG und Klassenvorstand: ein Modul je Thema.' },
         { slug: 'htl', label: 'HTL', teaser: 'Finanzkompetenz für technische Berufe: Gehaltsverhandlung, Depot und Karriereeinstieg.' },
         { slug: 'berufsschule', label: 'Berufsschule', teaser: 'Lehrlinge verdienen ab Tag 1. Skills-UP! erklärt Lohnzettel, SV und Budget.' },
       ]}

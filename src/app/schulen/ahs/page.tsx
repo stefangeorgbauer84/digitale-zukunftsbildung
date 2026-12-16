@@ -68,12 +68,12 @@ export default function AhsPage() {
         },
       ]}
       module={[
-        { titel: 'Finfluencer in Österreich', lernziel: 'Seriöse Finanzinformationen von problematischer Werbung unterscheiden. FMA, WAG 2018 und parasoziale Beziehungen verstehen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Medienkompetenz', icon: shieldIcon },
-        { titel: 'Konsumfallen', lernziel: 'FOMO, Anchoring und Present Bias als psychologische Kauftrigger erkennen, und die 24-Stunden-Regel als einfache Gegenmaßnahme einsetzen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Konsumpsychologie', icon: alertIcon },
-        { titel: 'Sparen & Geldentscheidungen', lernziel: 'Nominalzins vs. Realzins verstehen, Zinseszinseffekt berechnen und begreifen, warum Inflation Erspartes auffressen kann.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Sparen', icon: piggyIcon },
-        { titel: 'Kryptowährungen & Krypto-Assets', lernziel: 'Blockchain-Grundlagen, Bitcoin-Risiken und österreichische Steuerpflicht kennen. MiCA-Regulierung und FMA-Warnliste verstehen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Investieren', icon: chartIcon },
-        { titel: 'Finanzplanung', lernziel: 'Erstes Monatsbudget erstellen: Fixkosten vs. variable Kosten, 50-30-20-Regel und "Pay yourself first" als Sparstrategie.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Budgetplanung', icon: bookIcon },
-        { titel: 'Altersvorsorge', lernziel: 'Das österreichische 3-Säulen-Modell kennen und verstehen, warum früh privat vorzusorgen entscheidend ist. Zinseszins und Pensionslücke berechnen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Vorsorge', icon: starIcon },
+        { titel: 'Finfluencer in Österreich', lernziel: 'Seriöse Finanzinformationen von problematischer Werbung unterscheiden. FMA, WAG 2018 und parasoziale Beziehungen verstehen.', level: 'Einstieg', kategorie: 'Medienkompetenz', icon: shieldIcon },
+        { titel: 'Konsumfallen', lernziel: 'FOMO, Anchoring und Present Bias als psychologische Kauftrigger erkennen, und die 24-Stunden-Regel als einfache Gegenmaßnahme einsetzen.', level: 'Einstieg', kategorie: 'Konsumpsychologie', icon: alertIcon },
+        { titel: 'Sparen & Geldentscheidungen', lernziel: 'Nominalzins vs. Realzins verstehen, Zinseszinseffekt berechnen und begreifen, warum Inflation Erspartes auffressen kann.', level: 'Einstieg', kategorie: 'Sparen', icon: piggyIcon },
+        { titel: 'Kryptowährungen & Krypto-Assets', lernziel: 'Blockchain-Grundlagen, Bitcoin-Risiken und österreichische Steuerpflicht kennen. MiCA-Regulierung und FMA-Warnliste verstehen.', level: 'Einstieg', kategorie: 'Investieren', icon: chartIcon },
+        { titel: 'Finanzplanung', lernziel: 'Erstes Monatsbudget erstellen: Fixkosten vs. variable Kosten, 50-30-20-Regel und "Pay yourself first" als Sparstrategie.', level: 'Einstieg', kategorie: 'Budgetplanung', icon: bookIcon },
+        { titel: 'Altersvorsorge', lernziel: 'Das österreichische 3-Säulen-Modell kennen und verstehen, warum früh privat vorzusorgen entscheidend ist. Zinseszins und Pensionslücke berechnen.', level: 'Einstieg', kategorie: 'Vorsorge', icon: starIcon },
       ]}
       simulationen={[
         { titel: 'Konsumfallen-Parcours', untertitel: 'Erkenne FOMO, Dark Patterns, künstliche Knappheit und Abo-Fallen, mit 14-Tage-Widerrufsrecht nach FAGG.', dauer: '15–20 Min', icon: playIcon },
@@ -189,7 +189,7 @@ export default function AhsPage() {
         ],
       }}
       faqs={[
-        { q: 'In welche Fächer der AHS passt Skills-UP! konkret?', a: 'Skills-UP! ist ideal für Geographie und Wirtschaftskunde (GWK), Politische Bildung und Geschichte (PuG), den Klassenvorstand oder als Wahlpflichtfach. Die Module gibt es in 15- und 50-Minuten-Versionen, passend für Einzel- und Doppelstunden.' },
+        { q: 'In welche Fächer der AHS passt Skills-UP! konkret?', a: 'Skills-UP! ist ideal für Geographie und Wirtschaftskunde (GWK), Politische Bildung und Geschichte (PuG), den Klassenvorstand oder als Wahlpflichtfach. Ein Modul je Thema, passend für Einzel- und Doppelstunden.' },
         { q: 'Müssen Lehrkräfte Finanzwissen mitbringen?', a: 'Nein. Alle Inhalte, Erklärungen, Übungsaufgaben und Musterlösungen sind im Programm enthalten. Lehrkräfte starten ein Modul, die Klasse arbeitet selbstständig. Kein Vorbereitungsaufwand.' },
         { q: 'Ist Skills-UP! auf die Finanzbildungspflicht 2027 abgestimmt?', a: 'Ja. Alle Module sind auf die Kompetenzziele der Nationalen Finanzbildungsstrategie abgestimmt und werden laufend aktualisiert. Schulen, die jetzt starten, sind für 2027 bestens vorbereitet.' },
       ]}

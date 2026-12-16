@@ -66,12 +66,12 @@ export default function BerufsschulePage() {
         },
       ]}
       module={[
-        { titel: 'Gehalt & Einkommen', lernziel: 'Lohnzettel lesen, Brutto-Netto mit österreichischen Zahlen berechnen, Kollektivvertrag kennen, und die Negativsteuer (bis €110) via FinanzOnline holen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Einkommen', icon: moneyIcon },
-        { titel: 'Steuern in Österreich', lernziel: 'Arbeitnehmerveranlagung selbst durchführen: Was ist die Lohnsteuergrenze? Was ist die Negativsteuer? FinanzOnline in 10 Minuten nutzen.', dauer: '15 oder 50 Min', level: 'Mittel', kategorie: 'Steuern', icon: taxIcon },
-        { titel: 'Ratenkauf & BNPL', lernziel: 'Klarna, Afterpay und Ratenkauf mit realen Zahlen durchrechnen: Effektivzins, Mahngebühren, KSV-Eintrag, und Widerrufsrecht als Schutz.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Konsumentenschutz', icon: alertIcon },
-        { titel: 'Risiko & Krisen', lernziel: 'Notgroschen aufbauen (3 Monatsgehälter), Eskalationskette von Mahnung bis Pfändung kennen, und wissen, wo man kostenlos Hilfe bekommt.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Krisenmanagement', icon: piggyIcon },
-        { titel: 'Schulden & Geld leihen', lernziel: 'Warnsignale für problematische Schulden früh erkennen: Was darf Inkasso wirklich? Welche Schulden sind gefährlich? AK und Schuldnerberatung als Anlaufstelle.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Schuldenprävention', icon: chartIcon },
-        { titel: 'Finanzplanung', lernziel: 'Monatlichen Finanzplan für Lehrlinge erstellen: Lehrlingslohn einteilen, Dauerauftrag fürs Sparen einrichten, Fixkosten im Griff behalten.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Budgetplanung', icon: bookIcon },
+        { titel: 'Gehalt & Einkommen', lernziel: 'Lohnzettel lesen, Brutto-Netto mit österreichischen Zahlen berechnen, Kollektivvertrag kennen, und die Negativsteuer (bis €110) via FinanzOnline holen.', level: 'Einstieg', kategorie: 'Einkommen', icon: moneyIcon },
+        { titel: 'Steuern in Österreich', lernziel: 'Arbeitnehmerveranlagung selbst durchführen: Was ist die Lohnsteuergrenze? Was ist die Negativsteuer? FinanzOnline in 10 Minuten nutzen.', level: 'Mittel', kategorie: 'Steuern', icon: taxIcon },
+        { titel: 'Ratenkauf & BNPL', lernziel: 'Klarna, Afterpay und Ratenkauf mit realen Zahlen durchrechnen: Effektivzins, Mahngebühren, KSV-Eintrag, und Widerrufsrecht als Schutz.', level: 'Einstieg', kategorie: 'Konsumentenschutz', icon: alertIcon },
+        { titel: 'Risiko & Krisen', lernziel: 'Notgroschen aufbauen (3 Monatsgehälter), Eskalationskette von Mahnung bis Pfändung kennen, und wissen, wo man kostenlos Hilfe bekommt.', level: 'Einstieg', kategorie: 'Krisenmanagement', icon: piggyIcon },
+        { titel: 'Schulden & Geld leihen', lernziel: 'Warnsignale für problematische Schulden früh erkennen: Was darf Inkasso wirklich? Welche Schulden sind gefährlich? AK und Schuldnerberatung als Anlaufstelle.', level: 'Einstieg', kategorie: 'Schuldenprävention', icon: chartIcon },
+        { titel: 'Finanzplanung', lernziel: 'Monatlichen Finanzplan für Lehrlinge erstellen: Lehrlingslohn einteilen, Dauerauftrag fürs Sparen einrichten, Fixkosten im Griff behalten.', level: 'Einstieg', kategorie: 'Budgetplanung', icon: bookIcon },
       ]}
       simulationen={[
         { titel: 'Arbeitnehmerveranlagung', untertitel: 'Steuerausgleich Schritt für Schritt durchführen: Negativsteuer beantragen, Werbungskosten eintragen, mit FinanzOnline-Simulation.', dauer: '15–25 Min', icon: taxIcon },
@@ -188,7 +188,7 @@ export default function BerufsschulePage() {
         ],
       }}
       faqs={[
-        { q: 'Eignet sich Skills-UP! für Berufsschulen mit Blockwochen-Unterricht?', a: 'Besonders gut. In Block-Schulwochen fehlt die Zeit für lange Vorbereitung. Skills-UP! ist sofort startbereit: Modul öffnen, Klasse starten lassen, fertig. Die Kurzversion dauert 15 Minuten, die Langversion 50 Minuten.' },
+        { q: 'Eignet sich Skills-UP! für Berufsschulen mit Blockwochen-Unterricht?', a: 'Besonders gut. In Block-Schulwochen fehlt die Zeit für lange Vorbereitung. Skills-UP! ist sofort startbereit: Modul öffnen, Klasse starten lassen, fertig.' },
         { q: 'Gibt es Inhalte speziell für Lehrlinge?', a: 'Ja. Lohnzettel und Sozialversicherung, Geringfügigkeitsgrenze, Lehrlingsentgelt nach KV, Schuldenprävention und Notgroschen, das sind Module, die gezielt auf die Lebenssituation von Lehrlingen ausgerichtet sind.' },
         { q: 'Können auch Ausbildungsbetriebe Skills-UP! nutzen?', a: 'Ja. Für Unternehmen mit Lehrlingsprogrammen gibt es ein eigenes Angebot. TGW Logistics und OVOS nutzen Skills-UP! bereits im betrieblichen Lehrlingsprogramm.' },
       ]}

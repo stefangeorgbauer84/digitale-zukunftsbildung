@@ -68,12 +68,12 @@ export default function BafepPage() {
         },
       ]}
       module={[
-        { titel: 'Konsumfallen', lernziel: 'FOMO, Present Bias, Dark Patterns verstehen, und als pädagogische Fachkraft wissen, wie Konsumpsychologie auf Jugendliche wirkt.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Pädagogik & Konsum', icon: alertIcon },
-        { titel: 'Schulden & Geld leihen', lernziel: 'Soziale Folgen von Schulden verstehen: Inkasso, Eskalationskette, Schuldnerberatung. Gesprächsgrundlage für Familien- und Sozialarbeit.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Soziale Kompetenz', icon: chartIcon },
-        { titel: 'Finanzplanung', lernziel: 'Persönliches Monatsbudget erstellen, und die Methode kennenlernen, um sie später einfach mit Kindern, Jugendlichen oder Familien zu üben.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Lebenskompetenz', icon: bookIcon },
-        { titel: 'Finfluencer in Österreich', lernziel: 'Parasoziale Beziehungen und Medienmanipulation verstehen. FMA-Regulierung und Prebunking als Medienkompetenz für die Arbeit mit Jugendlichen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Medienkompetenz', icon: shieldIcon },
-        { titel: 'Risiko & Krisen', lernziel: 'Notgroschen, Krisenbudget, Eskalationskette, finanzielle Risikolagen frühzeitig erkennen und geeignete Stellen kennen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Krisenmanagement', icon: chartIcon },
-        { titel: 'Ratenkauf & BNPL', lernziel: 'BNPL-Risiken mit echten Zahlen verstehen: warum Jugendliche besonders gefährdet sind und wie man das Thema pädagogisch aufgreift.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Konsumentenschutz', icon: alertIcon },
+        { titel: 'Konsumfallen', lernziel: 'FOMO, Present Bias, Dark Patterns verstehen, und als pädagogische Fachkraft wissen, wie Konsumpsychologie auf Jugendliche wirkt.', level: 'Einstieg', kategorie: 'Pädagogik & Konsum', icon: alertIcon },
+        { titel: 'Schulden & Geld leihen', lernziel: 'Soziale Folgen von Schulden verstehen: Inkasso, Eskalationskette, Schuldnerberatung. Gesprächsgrundlage für Familien- und Sozialarbeit.', level: 'Einstieg', kategorie: 'Soziale Kompetenz', icon: chartIcon },
+        { titel: 'Finanzplanung', lernziel: 'Persönliches Monatsbudget erstellen, und die Methode kennenlernen, um sie später einfach mit Kindern, Jugendlichen oder Familien zu üben.', level: 'Einstieg', kategorie: 'Lebenskompetenz', icon: bookIcon },
+        { titel: 'Finfluencer in Österreich', lernziel: 'Parasoziale Beziehungen und Medienmanipulation verstehen. FMA-Regulierung und Prebunking als Medienkompetenz für die Arbeit mit Jugendlichen.', level: 'Einstieg', kategorie: 'Medienkompetenz', icon: shieldIcon },
+        { titel: 'Risiko & Krisen', lernziel: 'Notgroschen, Krisenbudget, Eskalationskette, finanzielle Risikolagen frühzeitig erkennen und geeignete Stellen kennen.', level: 'Einstieg', kategorie: 'Krisenmanagement', icon: chartIcon },
+        { titel: 'Ratenkauf & BNPL', lernziel: 'BNPL-Risiken mit echten Zahlen verstehen: warum Jugendliche besonders gefährdet sind und wie man das Thema pädagogisch aufgreift.', level: 'Einstieg', kategorie: 'Konsumentenschutz', icon: alertIcon },
       ]}
       simulationen={[
         { titel: 'Konsumfallen-Parcours', untertitel: 'FOMO, künstliche Knappheit, Abo-Fallen, selbst erleben, was Jugendliche täglich erleben.', dauer: '15–20 Min', icon: playIcon },

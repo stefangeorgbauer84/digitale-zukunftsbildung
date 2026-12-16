@@ -66,12 +66,12 @@ export default function HlwPage() {
         },
       ]}
       module={[
-        { titel: 'Finanzplanung', lernziel: 'Haushaltsbudget erstellen: Fixkosten vs. variable Kosten, 50-30-20-Regel, Sonderzahlungen einplanen, die 5 häufigsten Budgetfehler vermeiden.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Budgetplanung', icon: bookIcon },
-        { titel: 'Konsumfallen', lernziel: 'Psychologische Kauftrigger (FOMO, Anchoring, Scarcity) erkennen, und verstehen, wie Werbung und Dark Patterns Kaufentscheidungen steuern.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Konsumpsychologie', icon: alertIcon },
-        { titel: 'Ratenkauf & BNPL', lernziel: 'Klarna, Afterpay und Co. kritisch bewerten: Effektivzins berechnen, Widerrufsrecht kennen, KSV-Eintrag verstehen und vermeiden.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Konsumentenschutz', icon: alertIcon },
-        { titel: 'Versicherungen verstehen', lernziel: 'Haushaltsversicherung, Haftpflicht, Kfz-Pflicht, was braucht man wirklich? Selbstbehalt und Prämien sinnvoll vergleichen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Versicherungen', icon: shieldIcon },
-        { titel: 'Schulden & Geld leihen', lernziel: 'Warnsignale für problematische Schulden früh erkennen, Inkasso-Rechte kennen. AK und Schuldnerberatung als kostenlose Hilfe.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Schuldenprävention', icon: chartIcon },
-        { titel: 'Risiko & Krisen', lernziel: 'Notgroschen aufbauen, Eskalationskette von Verzug bis Pfändung kennen. Krisenbudget für unerwartete Ausgaben.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Krisenmanagement', icon: chartIcon },
+        { titel: 'Finanzplanung', lernziel: 'Haushaltsbudget erstellen: Fixkosten vs. variable Kosten, 50-30-20-Regel, Sonderzahlungen einplanen, die 5 häufigsten Budgetfehler vermeiden.', level: 'Einstieg', kategorie: 'Budgetplanung', icon: bookIcon },
+        { titel: 'Konsumfallen', lernziel: 'Psychologische Kauftrigger (FOMO, Anchoring, Scarcity) erkennen, und verstehen, wie Werbung und Dark Patterns Kaufentscheidungen steuern.', level: 'Einstieg', kategorie: 'Konsumpsychologie', icon: alertIcon },
+        { titel: 'Ratenkauf & BNPL', lernziel: 'Klarna, Afterpay und Co. kritisch bewerten: Effektivzins berechnen, Widerrufsrecht kennen, KSV-Eintrag verstehen und vermeiden.', level: 'Einstieg', kategorie: 'Konsumentenschutz', icon: alertIcon },
+        { titel: 'Versicherungen verstehen', lernziel: 'Haushaltsversicherung, Haftpflicht, Kfz-Pflicht, was braucht man wirklich? Selbstbehalt und Prämien sinnvoll vergleichen.', level: 'Einstieg', kategorie: 'Versicherungen', icon: shieldIcon },
+        { titel: 'Schulden & Geld leihen', lernziel: 'Warnsignale für problematische Schulden früh erkennen, Inkasso-Rechte kennen. AK und Schuldnerberatung als kostenlose Hilfe.', level: 'Einstieg', kategorie: 'Schuldenprävention', icon: chartIcon },
+        { titel: 'Risiko & Krisen', lernziel: 'Notgroschen aufbauen, Eskalationskette von Verzug bis Pfändung kennen. Krisenbudget für unerwartete Ausgaben.', level: 'Einstieg', kategorie: 'Krisenmanagement', icon: chartIcon },
       ]}
       simulationen={[
         { titel: 'Konsumfallen-Parcours', untertitel: 'FOMO, Dark Patterns, künstliche Knappheit und Abo-Fallen erleben. Konsumentenschutz nach FAGG kennenlernen.', dauer: '15–20 Min', icon: playIcon },

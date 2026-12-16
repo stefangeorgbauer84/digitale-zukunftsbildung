@@ -99,7 +99,6 @@ export default function SiteFooter() {
                 { label: 'Aktuelles', href: '/aktuelles' },
                 { label: 'Materialien & Tipps', href: '/blog' },
                 { label: 'Aktiengame', href: '/aktiengame' },
-                { label: 'Alle Lernziele', href: '/lernziele' },
                 { label: 'Demo anfragen', href: '/demo-anfragen' },
                 { label: 'Kurse & Angebote', href: '/#angebote' },
                 { label: 'Impressum', href: '/impressum' },

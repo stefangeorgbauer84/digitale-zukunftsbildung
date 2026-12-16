@@ -68,12 +68,12 @@ export default function TourismusPage() {
         },
       ]}
       module={[
-        { titel: 'Saisoneinkommen & Budget', lernziel: 'Schwankendes Einkommen über das Jahr planen, Gastgewerbe-KV verstehen, Rücklagen für die Zwischensaison berechnen. Liquidität wie im Betrieb, nur fürs eigene Leben.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Einkommen', icon: sunIcon },
-        { titel: 'Trinkgeld & Zusatzeinkommen', lernziel: 'Trinkgeld richtig einordnen: steuerliche Behandlung in Österreich, faire Aufteilung im Team, und warum man es nicht als Dauereinkommen verplanen sollte.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Einkommen', icon: moneyIcon },
-        { titel: 'Sparen & Rücklagen', lernziel: 'Zinseszins, Inflation und der Notgroschen für die Off-Season. Warum Tourismusbeschäftigte größere Reserven brauchen und wie ein Sparplan trotz schwankendem Einkommen funktioniert.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Vorsorge', icon: piggyIcon },
-        { titel: 'Arbeiten im Ausland', lernziel: 'Saison im Ausland, Kreuzfahrt oder Hotelkette: Währung, Lebenshaltungskosten, Steuer und Sozialversicherung über die Grenze realistisch einschätzen.', dauer: '15 oder 50 Min', level: 'Mittel', kategorie: 'Karriere', icon: globeIcon },
-        { titel: 'Selbstständigkeit & eigener Betrieb', lernziel: 'Vom Traum zum Plan: Eigenkapital, laufende Kosten, Privatentnahme. Wie hängt das Betriebsergebnis mit dem eigenen Lebensunterhalt zusammen?', dauer: '15 oder 50 Min', level: 'Mittel', kategorie: 'Unternehmertum', icon: chartIcon },
-        { titel: 'Versicherungen & Absicherung', lernziel: 'Welche Versicherungen brauchen Beschäftigte mit Saisonverträgen wirklich? Arbeitslosengeld in der Zwischensaison, Selbstbehalt und Prämien verstehen.', dauer: '15 oder 50 Min', level: 'Einstieg', kategorie: 'Versicherungen', icon: shieldIcon },
+        { titel: 'Saisoneinkommen & Budget', lernziel: 'Schwankendes Einkommen über das Jahr planen, Gastgewerbe-KV verstehen, Rücklagen für die Zwischensaison berechnen. Liquidität wie im Betrieb, nur fürs eigene Leben.', level: 'Einstieg', kategorie: 'Einkommen', icon: sunIcon },
+        { titel: 'Trinkgeld & Zusatzeinkommen', lernziel: 'Trinkgeld richtig einordnen: steuerliche Behandlung in Österreich, faire Aufteilung im Team, und warum man es nicht als Dauereinkommen verplanen sollte.', level: 'Einstieg', kategorie: 'Einkommen', icon: moneyIcon },
+        { titel: 'Sparen & Rücklagen', lernziel: 'Zinseszins, Inflation und der Notgroschen für die Off-Season. Warum Tourismusbeschäftigte größere Reserven brauchen und wie ein Sparplan trotz schwankendem Einkommen funktioniert.', level: 'Einstieg', kategorie: 'Vorsorge', icon: piggyIcon },
+        { titel: 'Arbeiten im Ausland', lernziel: 'Saison im Ausland, Kreuzfahrt oder Hotelkette: Währung, Lebenshaltungskosten, Steuer und Sozialversicherung über die Grenze realistisch einschätzen.', level: 'Mittel', kategorie: 'Karriere', icon: globeIcon },
+        { titel: 'Selbstständigkeit & eigener Betrieb', lernziel: 'Vom Traum zum Plan: Eigenkapital, laufende Kosten, Privatentnahme. Wie hängt das Betriebsergebnis mit dem eigenen Lebensunterhalt zusammen?', level: 'Mittel', kategorie: 'Unternehmertum', icon: chartIcon },
+        { titel: 'Versicherungen & Absicherung', lernziel: 'Welche Versicherungen brauchen Beschäftigte mit Saisonverträgen wirklich? Arbeitslosengeld in der Zwischensaison, Selbstbehalt und Prämien verstehen.', level: 'Einstieg', kategorie: 'Versicherungen', icon: shieldIcon },
       ]}
       simulationen={[
         { titel: 'Saison-Budget-Planer', untertitel: 'Einkommen über eine ganze Saison verteilen, Trinkgeld einplanen und Rücklagen für die Flaute bilden. Liquiditätsplanung fürs eigene Leben.', dauer: '20–25 Min', icon: sunIcon },
@@ -177,7 +177,7 @@ export default function TourismusPage() {
         ],
       }}
       faqs={[
-        { q: 'In welchen Fächern der Tourismusschule ist Skills-UP! einsetzbar?', a: 'Betriebswirtschaft, Rechnungswesen und Controlling, Tourismusmarketing, Persönlichkeitsbildung oder in der Begleitung zum Pflichtpraktikum. Die Module sind flexibel, 15 oder 50 Minuten, ohne Vorbereitungsaufwand für die Lehrkraft.' },
+        { q: 'In welchen Fächern der Tourismusschule ist Skills-UP! einsetzbar?', a: 'Betriebswirtschaft, Rechnungswesen und Controlling, Tourismusmarketing, Persönlichkeitsbildung oder in der Begleitung zum Pflichtpraktikum. Die Module sind flexibel einsetzbar, ohne Vorbereitungsaufwand für die Lehrkraft.' },
         { q: 'Warum braucht es eigene Finanzbildung für den Tourismus?', a: 'Weil das Einkommen in dieser Branche anders funktioniert: Saisonarbeit, Trinkgeld, Off-Season und oft Arbeit im Ausland. Jugendliche lernen zwar, einen Betrieb zu kalkulieren, aber selten, wie sie ihr eigenes schwankendes Einkommen über das Jahr managen. Genau das deckt Skills-UP! ab.' },
         { q: 'Baut das auf dem betriebswirtschaftlichen Unterricht auf?', a: 'Ja. Die Klasse kann bereits kalkulieren und Einnahmen-Ausgaben-Rechnungen lesen. Skills-UP! überträgt dieses Denken direkt auf die private Finanzplanung, vom Betriebsergebnis zur eigenen Liquidität.' },
         { q: 'Wie viel technisches Setup ist nötig?', a: 'Keines. Skills-UP! läuft im Browser, ist DSGVO-konform und braucht keine Installation, kein IT-Ticket und keinen Admin-Zugang. Start in unter 2 Minuten.' },

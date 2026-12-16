@@ -57,8 +57,8 @@ const formate = [
   },
   {
     nr: '02',
-    titel: 'Das Kurzmodul (15 Min.)',
-    beschreibung: 'Skills-UP! hat alle Module in einer 15-Minuten-Version. Die Jugendlichen arbeiten digital, selbstständig.',
+    titel: 'Ein Skills-UP!-Modul',
+    beschreibung: 'Skills-UP! hat ein fertiges Modul je Thema. Die Jugendlichen arbeiten digital, selbstständig.',
     beispiele: [
       'Lohnzettel lesen: 3 Lohnzettel, 3 Fehler finden: wer findet alle?',
       'Budgetplanung: Mit 1.200 € Netto auskommen: was passt, was nicht?',
@@ -168,7 +168,7 @@ export default function Finanzbildung10MinutenPage() {
               <div className="p-8 md:p-10 flex flex-col md:flex-row items-center gap-6">
                 <div className="flex-1">
                   <p className="font-heading text-xl font-bold text-white mb-2">Module für alle drei Formate: fertig aufbereitet.</p>
-                  <p className="font-body text-white/60 text-sm leading-relaxed">Skills-UP! liefert alle Materialien für Kurzmodule, Einstiegsfragen und Rückfragerunden. Sofort, ohne Vorbereitung.</p>
+                  <p className="font-body text-white/60 text-sm leading-relaxed">Skills-UP! liefert alle Materialien für Module, Einstiegsfragen und Rückfragerunden. Sofort, ohne Vorbereitung.</p>
                 </div>
                 <div className="flex gap-3 shrink-0 flex-wrap justify-center">
                   <Link href="/schulen"

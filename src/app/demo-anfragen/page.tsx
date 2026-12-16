@@ -78,7 +78,7 @@ export default function DemoAnfragenPage() {
                   },
                   {
                     icon: <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>,
-                    title: 'Für alle 7 Schultypen',
+                    title: 'Für alle Schultypen',
                     text: 'AHS, HAK, HTL, HLW, BAfEP, PTS, Berufsschule: lehrplankonform.',
                   },
                   {

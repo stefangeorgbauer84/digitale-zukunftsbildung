@@ -9,7 +9,6 @@ const links = [
   { href: '/#angebote', label: 'Bildungsprogramm' },
   { href: '/schulen', label: 'Für Schulen' },
   { href: '/lehrplan-mapping', label: 'Lehrplanmapping' },
-  { href: '/lernziele', label: 'Lernziele' },
   { href: '/#unternehmen', label: 'Für Unternehmen' },
   { href: '/ueber-uns', label: 'Über uns' },
   { href: '/aktuelles', label: 'Aktuelles' },

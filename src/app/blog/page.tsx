@@ -107,7 +107,6 @@ export default function BlogIndex() {
                 {[
                   { href: '/faq', label: '100 Fragen & Antworten (FAQ)' },
                   { href: '/lehrplan-mapping', label: 'Lehrplanmapping' },
-                  { href: '/lernziele', label: 'Alle Lernziele' },
                   { href: '/aktuelles', label: 'Aktuelles & Bildungspolitik' },
                   { href: '/demo', label: 'Gratis Demo starten' },
                 ].map((l) => (

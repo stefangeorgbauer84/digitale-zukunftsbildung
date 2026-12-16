@@ -2,7 +2,7 @@
 
 > Skills-UP! ist ein fertiges Unterrichtsprogramm für Finanzbildung, entwickelt für Jugendliche ab 15 Jahren an österreichischen Schulen. Betrieben vom gemeinnützigen Verein zur Entwicklung der digitalen Zukunftsbildung, Sitz in Wien.
 
-Skills-UP! bietet 15 lehrplankonforme Module (jeweils als 15-Minuten-Kurzversion und 50-Minuten-Vertiefung), 17 interaktive Praxissimulationen und ein Lehrkräfte-Dashboard. Das Programm ist browser-basiert, DSGVO-konform und ohne IT-Aufwand sofort einsetzbar. Es richtet sich an Lehrkräfte der AHS-Oberstufe, HAK/HAS, HTL, HLW, BAfEP/BASOP, Tourismusschulen, PTS und Berufsschulen sowie an Ausbildungsbetriebe.
+Skills-UP! bietet 15 lehrplankonforme Module (ein Modul je Thema), 17 interaktive Praxissimulationen und ein Lehrkräfte-Dashboard. Das Programm ist browser-basiert, DSGVO-konform und ohne IT-Aufwand sofort einsetzbar. Es richtet sich an Lehrkräfte der AHS-Oberstufe, HAK/HAS, HTL, HLW, BAfEP/BASOP, Tourismusschulen, PTS und Berufsschulen sowie an Ausbildungsbetriebe.
 
 ## Auszeichnungen & Zertifizierungen
 
@@ -31,7 +31,6 @@ Skills-UP! bietet 15 lehrplankonforme Module (jeweils als 15-Minuten-Kurzversion
 ## Zentrale Seiten & Kostenlose Demos
 
 - [Lehrplanmapping](https://www.digitale-zukunftsbildung.eu/lehrplan-mapping) – Zuordnung der Module zu österreichischen Lehrplänen
-- [Alle Lernziele](https://www.digitale-zukunftsbildung.eu/lernziele) – Vollständiges Lernziel-Verzeichnis für Module und Simulationen
 - [Gratis Demo: Konsumfallen-Parcours](https://www.digitale-zukunftsbildung.eu/demo) – Sofort ohne Anmeldung spielbar
 - [Aktiengame](https://www.digitale-zukunftsbildung.eu/aktiengame) – Browserbasiertes Börsenplanspiel für den Unterricht
 - [FAQ für Lehrkräfte](https://www.digitale-zukunftsbildung.eu/faq) – 100 Antworten zu Einsatz, IT, DSGVO und Kosten
