@@ -7,10 +7,10 @@ import Link from 'next/link'
 import WillkommenVideos from '@/components/WillkommenVideos'
 import BunnyVideoSektion, { type BunnyVideo } from '@/components/BunnyVideoSektion'
 // Eine Quelle für alle Zahlen: dieselben Werte wie die Wirkungsmessung (Vereinsangaben + Plattform-Kennzahlen)
-import { VEREIN, KPI_NAMEN, wert, fmt } from '@/app/wirkungsmessung/daten'
+import { VEREIN, GESAMTZAHLEN, KPI_NAMEN, wert, fmt } from '@/app/wirkungsmessung/daten'
 
 const LERNENDE = fmt(wert(KPI_NAMEN.reg))
-const REICHWEITE = `${fmt(VEREIN.lehrlinge)} Lehrlinge direkt begleitet, ${fmt(VEREIN.lizenzen)} Lizenzen abgeschlossen, ${LERNENDE} Lernende auf der Plattform`
+const REICHWEITE = `Seit 2021 ${fmt(GESAMTZAHLEN.jugendliche)} Jugendliche erreicht und ${fmt(GESAMTZAHLEN.lehrkraefte)} Lehrkräfte eingebunden`
 
 export const metadata: Metadata = {
   title: 'Über uns – Team & Mission | Skills-UP! Finanzbildung Österreich',
@@ -165,9 +165,9 @@ export default function UeberUns() {
           {/* Haupt-Zahl prominent */}
           <div className="rounded-3xl p-8 mb-6 text-center"
             style={{ background: 'linear-gradient(135deg, #4a2d8a 0%, #2a8a76 100%)' }}>
-            <p className="font-heading text-6xl md:text-7xl font-bold text-white leading-none mb-2">{LERNENDE}</p>
-            <p className="font-heading font-700 text-white/80 text-lg">Lernende auf der Plattform registriert</p>
-            <p className="font-body text-white/55 text-sm mt-1">Seit April 2026, Tendenz stark steigend</p>
+            <p className="font-heading text-6xl md:text-7xl font-bold text-white leading-none mb-2">{fmt(GESAMTZAHLEN.jugendliche)}</p>
+            <p className="font-heading font-700 text-white/80 text-lg">Jugendliche erreicht seit der Gründung 2021</p>
+            <p className="font-body text-white/70 text-sm mt-1 max-w-2xl mx-auto">{GESAMTZAHLEN.erklaerung} Auf der Plattform aktuell {LERNENDE} Konten.</p>
           </div>
 
           {/* Detail-Zahlen 3+3 Grid */}
@@ -188,9 +188,9 @@ export default function UeberUns() {
                 icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>,
               },
               {
-                zahl: fmt(VEREIN.lehrkraefte),
+                zahl: fmt(GESAMTZAHLEN.lehrkraefte),
                 label: 'Lehrkräfte eingebunden',
-                sub: `Davon ${fmt(VEREIN.lehrkraefteBerufsschule)} an Berufsschulen`,
+                sub: `Seit 2021, davon ${fmt(VEREIN.lehrkraefteBerufsschule)} an Berufsschulen`,
                 color: '#D87228', bg: '#fdf0e6',
                 icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
               },
