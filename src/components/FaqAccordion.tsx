@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'Was sind die Praxissimulationen genau?',
-    a: 'Über 10 interaktive Szenarien aus dem echten Leben: virtuelles Depot eröffnen, Kontoüberweisung, Budgetplanung, Gehaltsverhandlung, Ratenkauf-Falle, Scam erkennen, Krypto-Mythen, Versicherungen und Notgroschen-Aufbau. Alles risikofrei in geschützter Umgebung. Lernen durch echtes Tun.',
+    a: '17 Simulationen aus dem echten Leben: virtuelles Depot eröffnen, Kontoüberweisung, Budgetplanung, Gehaltsverhandlung, Ratenkauf-Falle, Scam erkennen, Krypto-Mythen, Versicherungen und Notgroschen-Aufbau. Alles risikofrei in geschützter Umgebung. Lernen durch echtes Tun.',
   },
   {
     q: 'Muss etwas installiert werden? Ist es DSGVO-konform?',
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'Wie ist das Programm didaktisch aufgebaut?',
-    a: 'Skills-UP! kombiniert Microlearning (kurze Lerneinheiten), jugendnahe Peer-Videos, Gamification (Punkte, Quizzes, Badges) und ein Lehrkräfte-Dashboard. Jedes der 15 Module gibt es in einer Kurzversion (15 Minuten) und einer Langversion (50 Minuten), flexibel für jede Unterrichtssituation.',
+    a: 'Skills-UP! kombiniert Microlearning (kurze Lerneinheiten), jugendnahe Peer-Videos, Gamification (Punkte, Quizzes, Badges) und ein Lehrkräfte-Dashboard. Es gibt 15 Module, eines je Thema, flexibel für jede Unterrichtssituation.',
   },
   {
     q: 'Ist Skills-UP! ausgezeichnet oder zertifiziert?',

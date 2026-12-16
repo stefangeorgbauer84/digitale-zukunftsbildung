@@ -153,7 +153,7 @@ export default function InflationUnterrichtsmaterial() {
                 {
                   zeit: '15 Min',
                   titel: 'Skills-UP!-Modul „Sparen & Geldentscheidungen“',
-                  text: 'Das fertige 15-Minuten-Modul erklärt Nominalzins vs. Realzins und zeigt, warum Inflation Erspartes „auffrisst“. Die Jugendlichen arbeiten selbstständig im Browser, das Quiz sichert das Verständnis. Sie starten es mit einem Klick.',
+                  text: 'Das fertige Modul erklärt Nominalzins vs. Realzins und zeigt, warum Inflation Erspartes „auffrisst“. Die Jugendlichen arbeiten selbstständig im Browser, das Quiz sichert das Verständnis. Sie starten es mit einem Klick.',
                 },
                 {
                   zeit: '50 Min',

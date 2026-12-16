@@ -8,7 +8,6 @@ import AktiengameCTA from '@/components/AktiengameCTA'
 import SiteFooter from '@/components/SiteFooter'
 import VideoSection from '@/components/VideoSection'
 import BunnyVideoSektion, { type BunnyVideo } from '@/components/BunnyVideoSektion'
-import LernzieleTeaser from '@/components/LernzieleTeaser'
 import ContactForm from '@/components/ContactForm'
 import LehrplanKurz from '@/components/LehrplanKurz'
 import type { Kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
@@ -22,7 +21,6 @@ export interface UnterrichtsEinheit {
 export interface Modul {
   titel: string
   lernziel: string
-  dauer: string
   level: 'Einstieg' | 'Mittel'
   kategorie: string
   icon: React.ReactNode
@@ -273,13 +271,6 @@ export default function SchulPage({
         } satisfies BunnyVideo]}
       />
 
-      {/* ── Lernziele Teaser ────────────────────────────────── */}
-      <LernzieleTeaser
-        anzahl={6}
-        offset={3}
-        headline="Was Jugendliche nach Skills-UP! wirklich können."
-        eyebrow="Konkrete Lernziele aus den Modulen"
-      />
 
       {/* ── Lehrer-Testimonial ───────────────────────────────── */}
             {(lehrerFoto || lehrerZitat) && (
@@ -458,7 +449,7 @@ export default function SchulPage({
               <div>
                 <p className="font-heading font-700 text-base mb-2" style={{ color: '#1a1040' }}>15 fertige Module</p>
                 <p className="font-body text-sm text-text-muted leading-relaxed">
-                  Jedes Modul ist eine komplett ausgearbeitete Unterrichtseinheit: Lernziele, Aufgaben, Reflexionsfragen und Hinweise für Lehrkräfte sind dabei. Kurzversion (15 Min) oder Langversion (50 Min), je nach Stunde.
+                  Jedes Modul ist eine komplett ausgearbeitete Unterrichtseinheit: Lernziele, Aufgaben, Reflexionsfragen und Hinweise für Lehrkräfte sind dabei. Ein Modul je Thema, passend für eine Unterrichtsstunde.
                 </p>
               </div>
               <ul className="space-y-1.5 mt-auto">
@@ -615,7 +606,7 @@ export default function SchulPage({
           {/* Module */}
           <div className="mb-14">
             <p className="font-heading font-700 text-sm uppercase tracking-widest mb-5" style={{ color: farbe }}>
-              Lernmodule, je 15 oder 50 Minuten
+              Lernmodule, ein Modul je Thema
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {module.map((m) => (
@@ -627,10 +618,6 @@ export default function SchulPage({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-                        <span className="text-xs font-body font-700 px-2 py-0.5 rounded-full"
-                          style={{ background: farbeHell, color: farbe }}>
-                          {m.dauer}
-                        </span>
                         <span className="text-xs font-body text-text-muted">{m.level}</span>
                       </div>
                       <p className="font-heading font-700 text-sm leading-tight" style={{ color: '#1a1040' }}>{m.titel}</p>
@@ -1013,7 +1000,7 @@ export default function SchulPage({
               <div className="p-6 bg-white">
                 <ul className="space-y-4">
                   {[
-                    { titel: 'Eigenes Tempo', text: 'Module in 15 oder 50 Minuten: du entscheidest, wann du wie viel lernst.' },
+                    { titel: 'Eigenes Tempo', text: 'Ein Modul je Thema: du entscheidest, wann du wie viel lernst.' },
                     { titel: 'Echte Szenarien', text: 'Nur österreichische Zahlen, Gesetze und Alltagssituationen, keine Theorie aus dem Lehrbuch.' },
                     { titel: 'Sicher scheitern', text: 'Fehler machen ohne echtes Geld zu riskieren. Die Simulation zeigt, was im echten Leben passiert wäre.' },
                     { titel: 'Sofort sichtbarer Fortschritt', text: 'Nach jedem Quiz siehst du direkt, was du kannst und was noch fehlt.' },

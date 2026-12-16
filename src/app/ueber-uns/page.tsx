@@ -6,21 +6,26 @@ import SiteFooter from '@/components/SiteFooter'
 import Link from 'next/link'
 import WillkommenVideos from '@/components/WillkommenVideos'
 import BunnyVideoSektion, { type BunnyVideo } from '@/components/BunnyVideoSektion'
+// Eine Quelle für alle Zahlen: dieselben Werte wie die Wirkungsmessung (Vereinsangaben + Plattform-Kennzahlen)
+import { VEREIN, KPI_NAMEN, wert, fmt } from '@/app/wirkungsmessung/daten'
+
+const LERNENDE = fmt(wert(KPI_NAMEN.reg))
+const REICHWEITE = `${fmt(VEREIN.lehrlinge)} Lehrlinge direkt begleitet, ${fmt(VEREIN.lizenzen)} Lizenzen abgeschlossen, ${LERNENDE} Lernende auf der Plattform`
 
 export const metadata: Metadata = {
   title: 'Über uns – Team & Mission | Skills-UP! Finanzbildung Österreich',
-  description: 'Skills-UP! erreicht heute über 1.830 Jugendliche in österreichischen Schulen. Gütesiegel Lern-Apps, Top-3 MEGA Bildungsmillion 2025. Lern das Team und die Mission hinter dem Programm kennen.',
+  description: `Skills-UP!: ${REICHWEITE}. Gütesiegel Lern-Apps, Top-3 MEGA Bildungsmillion 2025. Lern das Team und die Mission hinter dem Programm kennen.`,
   alternates: { canonical: 'https://www.digitale-zukunftsbildung.eu/ueber-uns' },
   openGraph: {
     title: 'Über uns – Team & Mission | Skills-UP! Österreich',
-    description: 'Über 1.830 Jugendliche, Gütesiegel Lern-Apps, Top-3 MEGA Bildungsmillion 2025. Das Team hinter Skills-UP!',
+    description: `${REICHWEITE}. Gütesiegel Lern-Apps, Top-3 MEGA Bildungsmillion 2025. Das Team hinter Skills-UP!`,
     url: 'https://www.digitale-zukunftsbildung.eu/ueber-uns',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Über uns – Skills-UP! Finanzbildung Österreich',
-    description: 'Über 1.830 Jugendliche. Gütesiegel Lern-Apps. Top-3 MEGA Bildungsmillion 2025.',
+    description: `${REICHWEITE}. Gütesiegel Lern-Apps. Top-3 MEGA Bildungsmillion 2025.`,
   },
 }
 
@@ -142,7 +147,7 @@ export default function UeberUns() {
             <span className="text-[#e4d4ff]">fit fürs echte Leben.</span>
           </h1>
           <p className="text-white/75 font-body text-xl max-w-2xl leading-relaxed">
-            Skills-UP! hat bereits 1.830 junge Menschen erreicht: 443 Lehrlinge direkt, 1.387 Lizenzen über den Marktplatz Lernapps. Gegründet 2021, ausgezeichnet 2025.
+            Skills-UP! in Zahlen: {REICHWEITE}. Gegründet 2021, ausgezeichnet 2025.
           </p>
         </div>
 
@@ -160,39 +165,39 @@ export default function UeberUns() {
           {/* Haupt-Zahl prominent */}
           <div className="rounded-3xl p-8 mb-6 text-center"
             style={{ background: 'linear-gradient(135deg, #4a2d8a 0%, #2a8a76 100%)' }}>
-            <p className="font-heading text-6xl md:text-7xl font-bold text-white leading-none mb-2">1.830</p>
-            <p className="font-heading font-700 text-white/80 text-lg">erreichte junge Menschen</p>
-            <p className="font-body text-white/55 text-sm mt-1">Stand 2026: Tendenz stark steigend</p>
+            <p className="font-heading text-6xl md:text-7xl font-bold text-white leading-none mb-2">{LERNENDE}</p>
+            <p className="font-heading font-700 text-white/80 text-lg">Lernende auf der Plattform registriert</p>
+            <p className="font-body text-white/55 text-sm mt-1">Seit April 2026, Tendenz stark steigend</p>
           </div>
 
           {/* Detail-Zahlen 3+3 Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {[
               {
-                zahl: '443',
+                zahl: fmt(VEREIN.lehrlinge),
                 label: 'Lehrlinge direkt erreicht',
-                sub: '240 davon allein im Jahr 2026',
+                sub: `${fmt(VEREIN.lehrlingeJahr[VEREIN.lehrlingeJahr.length - 1].n)} davon allein im Jahr 2026`,
                 color: '#4a2d8a', bg: '#f3f1f9',
                 icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
               },
               {
-                zahl: '4',
+                zahl: fmt(VEREIN.berufsschulen),
                 label: 'Berufsschulen',
-                sub: '12 Workshops durchgeführt',
+                sub: `${fmt(VEREIN.workshops)} Workshops durchgeführt`,
                 color: '#2a8a76', bg: '#e6f4f1',
                 icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>,
               },
               {
-                zahl: '24',
+                zahl: fmt(VEREIN.lehrkraefte),
                 label: 'Lehrkräfte eingebunden',
-                sub: 'Geben Finanzbildung aktiv weiter',
+                sub: `Davon ${fmt(VEREIN.lehrkraefteBerufsschule)} an Berufsschulen`,
                 color: '#D87228', bg: '#fdf0e6',
                 icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
               },
               {
-                zahl: '1.387',
-                label: 'Lizenzen',
-                sub: 'Über Marktplatz Lernapps',
+                zahl: fmt(VEREIN.lizenzen),
+                label: 'Lizenzen abgeschlossen',
+                sub: `Marktplatz Lern-Apps, dazu ${fmt(VEREIN.lizenzenNeu)} neu erteilt im Herbst 2026`,
                 color: '#6b4db0', bg: '#ede9f7',
                 icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>,
               },
@@ -225,7 +230,7 @@ export default function UeberUns() {
             ))}
           </div>
           <p className="text-center text-xs font-body text-text-muted mt-5">
-            Alle Zahlen verifiziert, Stand Juni 2026. Der Verein ist außerdem Partner im Erasmus+ Projekt{' '}
+            Vereinszahlen Stand Juni 2026, Plattformzahlen laufend aktualisiert. Der Verein ist außerdem Partner im Erasmus+ Projekt{' '}
             <Link href="/aktuelles/l2bgreen-lernplattform-oeffentlich" className="font-700 underline underline-offset-2 text-primary-dark hover:opacity-80">L2BGreen</Link>.
           </p>
         </div>

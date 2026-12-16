@@ -28,7 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/blog/inflation-einfach-erklaert-unterrichtsmaterial`, lastModified: new Date('2026-08-01'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/lehrplan-mapping`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
     ...SCHULFORM_IDS.map((id) => ({ url: `${base}/lehrplan-mapping/${id}`, lastModified, changeFrequency: 'monthly' as const, priority: 0.8 })),
-    { url: `${base}/lernziele`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/demo-anfragen`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/demo`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/aktiengame`, lastModified, changeFrequency: 'monthly', priority: 0.7 },

@@ -66,12 +66,12 @@ export default function PtsPage() {
         },
       ]}
       module={[
-        { titel: 'Gehalt & Einkommen', lernziel: 'Lohnzettel lesen, Brutto-Netto verstehen, und mit der Negativsteuer bis zu €110 vom Finanzamt zurückbekommen. Für Lehrlinge direkt relevant.', dauer: '15 Min', level: 'Einstieg', kategorie: 'Einkommen', icon: moneyIcon },
-        { titel: 'Finanzplanung', lernziel: 'Ersten Monatsplan erstellen: Lehrlingslohn, Fixkosten, Freizeit, Sparen. Die 50-30-20-Regel und "Pay yourself first" als einfache Strategie.', dauer: '15 Min', level: 'Einstieg', kategorie: 'Budgetplanung', icon: bookIcon },
-        { titel: 'Ratenkauf & BNPL', lernziel: 'Klarna und Co. mit echten Zahlen bewerten: Effektivzins, Mahngebühren, KSV-Eintrag, und das 14-Tage-Widerrufsrecht als Schutz kennen.', dauer: '15 Min', level: 'Einstieg', kategorie: 'Konsumentenschutz', icon: alertIcon },
-        { titel: 'Konsumfallen', lernziel: 'FOMO, Ankerpreise und Flash-Sales erkennen, 24-Stunden-Regel als einfachste Gegenstrategie für Impulskäufe.', dauer: '15 Min', level: 'Einstieg', kategorie: 'Konsumpsychologie', icon: alertIcon },
-        { titel: 'Sparen & Geldentscheidungen', lernziel: 'Zinseszins verstehen und Sparziel berechnen: Führerschein, Moped, erste Wohnung, wie lange dauert das beim aktuellen Lehrlingslohn?', dauer: '15 Min', level: 'Einstieg', kategorie: 'Sparziele', icon: piggyIcon },
-        { titel: 'Risiko & Krisen', lernziel: 'Notgroschen aufbauen: Was ist ein Notgroschen? Warum braucht man ihn? Wie baut man ihn realistisch mit einem Lehrlingslohn auf?', dauer: '15 Min', level: 'Einstieg', kategorie: 'Krisenvorsorge', icon: piggyIcon },
+        { titel: 'Gehalt & Einkommen', lernziel: 'Lohnzettel lesen, Brutto-Netto verstehen, und mit der Negativsteuer bis zu €110 vom Finanzamt zurückbekommen. Für Lehrlinge direkt relevant.', level: 'Einstieg', kategorie: 'Einkommen', icon: moneyIcon },
+        { titel: 'Finanzplanung', lernziel: 'Ersten Monatsplan erstellen: Lehrlingslohn, Fixkosten, Freizeit, Sparen. Die 50-30-20-Regel und "Pay yourself first" als einfache Strategie.', level: 'Einstieg', kategorie: 'Budgetplanung', icon: bookIcon },
+        { titel: 'Ratenkauf & BNPL', lernziel: 'Klarna und Co. mit echten Zahlen bewerten: Effektivzins, Mahngebühren, KSV-Eintrag, und das 14-Tage-Widerrufsrecht als Schutz kennen.', level: 'Einstieg', kategorie: 'Konsumentenschutz', icon: alertIcon },
+        { titel: 'Konsumfallen', lernziel: 'FOMO, Ankerpreise und Flash-Sales erkennen, 24-Stunden-Regel als einfachste Gegenstrategie für Impulskäufe.', level: 'Einstieg', kategorie: 'Konsumpsychologie', icon: alertIcon },
+        { titel: 'Sparen & Geldentscheidungen', lernziel: 'Zinseszins verstehen und Sparziel berechnen: Führerschein, Moped, erste Wohnung, wie lange dauert das beim aktuellen Lehrlingslohn?', level: 'Einstieg', kategorie: 'Sparziele', icon: piggyIcon },
+        { titel: 'Risiko & Krisen', lernziel: 'Notgroschen aufbauen: Was ist ein Notgroschen? Warum braucht man ihn? Wie baut man ihn realistisch mit einem Lehrlingslohn auf?', level: 'Einstieg', kategorie: 'Krisenvorsorge', icon: piggyIcon },
       ]}
       simulationen={[
         { titel: 'Gehaltsverhandlung', untertitel: 'KV-Mindestlohn für 50+ Lehrberufe recherchieren, Argumente formulieren, dein Gehalt als Lehrling ist verhandelbar.', dauer: '15–20 Min', icon: moneyIcon },
@@ -177,7 +177,7 @@ export default function PtsPage() {
         ],
       }}
       faqs={[
-        { q: 'In welche PTS-Fächer passt Skills-UP!?', a: 'Berufsorientierung, Lebenskunde und der Klassenvorstand sind die natürlichen Einsatzorte. Die Kurzmodule (15 Min.) sind ideal für Einstiegssequenzen, die Langmodule für projektartige Einheiten.' },
+        { q: 'In welche PTS-Fächer passt Skills-UP!?', a: 'Berufsorientierung, Lebenskunde und der Klassenvorstand sind die natürlichen Einsatzorte. Die Module passen für Einstiegssequenzen ebenso wie für projektartige Einheiten.' },
         { q: 'Ist Skills-UP! für Klassen mit unterschiedlichen Lernständen geeignet?', a: 'Ja. PTS-Klassen sind oft heterogen. Skills-UP! arbeitet mit Videos, interaktiven Szenarien und Gamification, das funktioniert unabhängig vom Lesestand und erreicht auch Jugendliche, die mit klassischen Texten schwerer erreicht werden.' },
         { q: 'Was passiert nach der PTS? Gibt es Übergangsinhalte zur Berufsschule?', a: 'Die Module zu Lehrlingsentgelt, Lohnzettel und Budgetplanung sind direkt auf die Situation nach der PTS ausgerichtet. Jugendliche, die in eine Lehre wechseln, lernen genau das, was sie ab dem ersten Arbeitstag brauchen.' },
       ]}

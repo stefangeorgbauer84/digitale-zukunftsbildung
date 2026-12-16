@@ -51,6 +51,8 @@ const nextConfig = {
     return [
       // Solange /wirkungsmessung passwortgeschützt ist, nicht dorthin weiterleiten (sonst 401).
       { source: '/aktuelles/wirkungsbericht-skills-up', destination: '/aktuelles', permanent: false },
+      // Lernziele-Seite am 16.12.2026 entfernt; die Lehrplan-Zuordnung ersetzt sie
+      { source: '/lernziele', destination: '/lehrplan-mapping', permanent: true },
       {
         // Vercel-Deployment-URL ist sonst als Duplikat der Domain indexierbar
         source: '/:path*',

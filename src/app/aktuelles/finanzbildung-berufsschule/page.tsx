@@ -109,7 +109,7 @@ export default function FinanzbildungBerufsschulePage() {
               Berufsschulen haben etwas, das andere Schulformen nicht haben: Lehrlinge, die bereits im Arbeitsverhältnis stehen. Finanzbildung ist für sie kein abstraktes Zukunftsthema, sondern sofort anwendbar. Wenn Lehrlinge in der Schule lernen, wie sie ihren Lohnzettel lesen, und am nächsten Tag die erste Abrechnung vom Betrieb bekommen, entsteht ein Lerneffekt, der sitzt.
             </p>
             <p className="font-body text-gray-700 leading-relaxed mb-6">
-              Die Herausforderung: Berufsschulen haben wenig Unterrichtszeit: oft nur ein paar Wochen im Jahr, in denen Lehrlinge überhaupt in der Schule sind. Das schafft Druck. Es braucht Material, das in 15 oder 50 Minuten funktioniert, ohne dass Lehrkräfte stundenlang vorbereiten müssen.
+              Die Herausforderung: Berufsschulen haben wenig Unterrichtszeit: oft nur ein paar Wochen im Jahr, in denen Lehrlinge überhaupt in der Schule sind. Das schafft Druck. Es braucht Material, das in einer Unterrichtsstunde funktioniert, ohne dass Lehrkräfte stundenlang vorbereiten müssen.
             </p>
 
             <h2 className="font-heading text-2xl md:text-3xl font-bold mb-4 mt-10" style={{ color: '#1a1040' }}>

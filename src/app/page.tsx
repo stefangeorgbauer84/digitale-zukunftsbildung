@@ -9,10 +9,11 @@ import FaqAccordion from '@/components/FaqAccordion'
 import VideoSection from '@/components/VideoSection'
 import BunnyVideoSektion, { type BunnyVideo } from '@/components/BunnyVideoSektion'
 import AktiengameCTA from '@/components/AktiengameCTA'
-import LernzieleTeaser from '@/components/LernzieleTeaser'
 import KonsumfallenCTA from '@/components/KonsumfallenCTA'
 import ContactForm from '@/components/ContactForm'
 import NewsletterSignup from '@/components/NewsletterSignup'
+// Reichweite aus derselben Quelle wie Wirkungsmessung und Über uns (keine Summe: Lizenzen und Konten können dieselben Personen zählen)
+import { VEREIN, KPI_NAMEN, wert, fmt } from '@/app/wirkungsmessung/daten'
 
 export const metadata: Metadata = {
   title: 'Skills-UP! | Finanzbildung für Schulen in Österreich',
@@ -59,11 +60,11 @@ const angebote = [
     ),
     gradient: 'linear-gradient(135deg, #4a2d8a 0%, #6b4db0 100%)',
     title: '15 Module Finanzwissen',
-    tag: '15 oder 50 Min',
-    zielgruppe: 'Kurz- & Langversion',
+    tag: 'Ein Modul je Thema',
+    zielgruppe: 'Mit Peer-Videos',
     maxPersonen: 'Lehrplankonform',
     foerderbar: true,
-    text: 'Von Geldbiografie und Lohnabrechnung über Budgetplanung bis zu Schuldenprävention und Krypto-Mythen. Jedes Modul gibt es in zwei Längen, flexibel einsetzbar.',
+    text: 'Von Geldbiografie und Lohnabrechnung über Budgetplanung bis zu Schuldenprävention und Krypto-Mythen. Ein Modul je Thema, flexibel im Unterricht einsetzbar.',
   },
   {
     icon: (
@@ -149,10 +150,10 @@ const trustFacts = [
 export default function HomePage() {
   const platformFeatures = [
     {
-      icon: (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>),
+      icon: (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>),
       gradient: 'linear-gradient(135deg, #4a2d8a 0%, #6b4db0 100%)', bg: '#f3f1f9', accent: '#4a2d8a',
-      title: 'Dual-Modus Lernen', badge: 'Flexibel',
-      desc: 'Action-Modus (15 min) für unterwegs, Deep-Dive (50 min) für intensive Sessions. Jedes Modul in beiden Varianten verfügbar.',
+      title: 'Lehrplankonform', badge: 'Belegt',
+      desc: 'Jedes Modul ist den Lehrplänen der Schultypen zugeordnet, mit Fundstelle und Wortlaut im Lehrplan-Mapping.',
     },
     {
       icon: (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>),
@@ -164,7 +165,7 @@ export default function HomePage() {
       icon: (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>),
       gradient: 'linear-gradient(135deg, #1a5c4e 0%, #2a8a76 100%)', bg: '#e6f4f1', accent: '#1a5c4e',
       title: 'Microlearning', badge: 'Kurz & effektiv',
-      desc: 'Kurze Lerneinheiten statt langer Vorträge. Jedes Thema ist in 15 Minuten erfassbar, perfekt für eine Unterrichtsstunde oder zwischendurch.',
+      desc: 'Kurze Lerneinheiten statt langer Vorträge. Jedes Thema passt in eine Unterrichtsstunde oder lässt sich zwischendurch bearbeiten.',
     },
     {
       icon: (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>),
@@ -294,7 +295,7 @@ export default function HomePage() {
       {
         '@type': 'Question',
         name: 'Was sind die Praxissimulationen genau?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Über 10 interaktive Szenarien aus dem echten Leben: virtuelles Depot eröffnen, Kontoüberweisung, Budgetplanung, Gehaltsverhandlung, Ratenkauf-Falle, Scam erkennen, Krypto-Mythen, Versicherungen und Notgroschen-Aufbau.' },
+        acceptedAnswer: { '@type': 'Answer', text: '17 Simulationen aus dem echten Leben: virtuelles Depot eröffnen, Kontoüberweisung, Budgetplanung, Gehaltsverhandlung, Ratenkauf-Falle, Scam erkennen, Krypto-Mythen, Versicherungen und Notgroschen-Aufbau.' },
       },
       {
         '@type': 'Question',
@@ -334,9 +335,23 @@ export default function HomePage() {
       ══════════════════════════════════════════════════ */}
       <main id="main-content">
       <section aria-labelledby="hero-heading" className="relative overflow-hidden min-h-screen flex flex-col">
-        {/* Mesh gradient */}
+        {/* Peer-Video aus Skills-UP! als stumme Schleife (Modul Risiko & Krisen, Bunny 87e83acd), lokal ohne Ton.
+            Dekorativ; bei reduzierter Bewegung nur das Standbild. */}
+        <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'url(/videos/peer-50-euro-gespart.jpg)' }}>
+          <video
+            className="w-full h-full object-cover motion-reduce:hidden"
+            src="/videos/peer-50-euro-gespart.mp4"
+            poster="/videos/peer-50-euro-gespart.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
+        </div>
+        {/* Mesh gradient über dem Video */}
         <div
-          className="absolute inset-0 animate-gradient-shift"
+          className="absolute inset-0 animate-gradient-shift opacity-[0.76]"
           style={{
             background: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 25%, #6b4db0 55%, #1a5c4e 85%, #0d4036 100%)',
             backgroundSize: '200% 200%',
@@ -489,6 +504,20 @@ export default function HomePage() {
       ══════════════════════════════════════════════════ */}
       <section className="py-14 bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-6">
+          <h2 className="sr-only">Skills-UP! in Zahlen</h2>
+          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 mb-12">
+            {[
+              [fmt(VEREIN.lehrlinge), 'Lehrlinge direkt begleitet'],
+              [fmt(VEREIN.lizenzen), 'Lizenzen abgeschlossen'],
+              [fmt(wert(KPI_NAMEN.reg)), 'Lernende auf der Plattform'],
+              [fmt(VEREIN.lehrkraefte), 'Lehrkräfte eingebunden'],
+            ].map(([n, t]) => (
+              <div key={t} className="flex flex-col-reverse border-l-2 pl-4" style={{ borderColor: '#6b4db0' }}>
+                <dt className="font-body text-sm text-text-secondary mt-2 leading-snug">{t}</dt>
+                <dd className="font-heading text-3xl md:text-4xl font-bold tabular-nums leading-none" style={{ color: '#4a2d8a' }}>{n}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {trustFacts.map((f) => (
               <div key={f.headline} className="flex items-start gap-4 p-5 rounded-2xl" style={{ background: f.bg }}>
@@ -623,7 +652,7 @@ export default function HomePage() {
       ══════════════════════════════════════════════════ */}
       <section id="schulen" className="py-14 md:py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-14">
+          <div className="text-center mb-10">
             <div className="flex justify-center mb-4">
               <Image src="/capybara-mascot.png" alt="" width={64} height={64} className="drop-shadow-lg" aria-hidden="true" />
             </div>
@@ -651,104 +680,30 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* ── Gruppe 1: Oberstufe ── */}
-          <div className="mb-10">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-body font-700"
-                style={{ background: '#4a2d8a', color: '#fff' }}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                </svg>
-                Oberstufe: 10. bis 12. Schulstufe
-              </div>
-              <p className="text-xs font-body text-text-muted hidden sm:block">AHS, HAK, HTL, HLW, BAfEP, BASOP</p>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-              {[
-                { slug: 'ahs', label: 'AHS-Oberstufe', sub: '9.–12. Schulstufe', farbe: '#4a2d8a', bg: '#ede9f8',
-                  icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> },
-                { slug: 'hak', label: 'HAK & HAS', sub: 'Wirtschaft & Finanzen', farbe: '#6b4db0', bg: '#ede9f7',
-                  icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> },
-                { slug: 'htl', label: 'HTL', sub: 'Technik & Beruf', farbe: '#1E6B5B', bg: '#e6f4f1',
-                  icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M5.34 17.66l-1.41 1.41M2 12h2m16 0h2M5.34 6.34L3.93 4.93m14.14 14.14l-1.41-1.41M12 2v2m0 16v2"/></svg> },
-                { slug: 'hlw', label: 'HLW & Fachschulen', sub: 'Alltag & Lebensführung', farbe: '#1a5c4e', bg: '#e6f4f1',
-                  icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> },
-                { slug: 'bafep', label: 'BAfEP & BASOP', sub: 'Pädagogik', farbe: '#4a2d8a', bg: '#f3f1f9',
-                  icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> },
-                { slug: null, label: 'Alle Schultypen', sub: 'Übersicht & Vergleich', farbe: '#ffffff', bg: 'linear-gradient(135deg, #4a2d8a, #6b4db0)',
-                  icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> },
-              ].map((s) => (
-                <Link key={s.slug ?? 'alle-ob'} href={s.slug ? `/schulen/${s.slug}` : '/schulen'}
-                  className="group rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-card flex flex-col gap-3"
-                  style={{ background: s.slug ? s.bg : s.bg }}>
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: s.slug ? s.farbe : 'rgba(255,255,255,0.25)', color: '#fff' }}>
-                    {s.icon}
-                  </div>
-                  <div>
-                    <p className="font-heading font-700 text-sm leading-tight mb-0.5"
-                      style={{ color: s.slug ? '#1a1040' : '#fff' }}>{s.label}</p>
-                    <p className="font-body text-xs"
-                      style={{ color: s.slug ? s.farbe : 'rgba(255,255,255,0.7)' }}>{s.sub}</p>
-                  </div>
-                  <div className="flex items-center gap-1 text-xs font-body font-700 group-hover:gap-2 transition-all mt-auto"
-                    style={{ color: s.slug ? s.farbe : 'rgba(255,255,255,0.9)' }}>
-                    Mehr
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-                    </svg>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* ── Gruppe 2: PTS & Berufsschule ── */}
-          <div className="rounded-3xl p-6 md:p-8" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #0f3d2d 100%)' }}>
-            <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
-              <div className="shrink-0">
-                <div className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-body font-700 mb-3 w-fit"
-                  style={{ background: 'rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.85)', border: '1px solid rgba(255,255,255,0.15)' }}>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          {/* Schultypen kompakt: Details stehen auf /schulen/<typ> */}
+          <ul className="flex flex-wrap justify-center gap-3">
+            {[
+              { slug: 'ahs', label: 'AHS-Oberstufe' },
+              { slug: 'hak', label: 'HAK & HAS' },
+              { slug: 'htl', label: 'HTL' },
+              { slug: 'hlw', label: 'HLW & Fachschulen' },
+              { slug: 'bafep', label: 'BAfEP & BASOP' },
+              { slug: 'tourismus', label: 'Tourismusschulen' },
+              { slug: 'pts', label: 'PTS' },
+              { slug: 'berufsschule', label: 'Berufsschule' },
+            ].map((s) => (
+              <li key={s.slug}>
+                <Link href={`/schulen/${s.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-body text-sm font-700 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-card"
+                  style={{ color: '#4a2d8a', border: '1px solid #e2dcf3' }}>
+                  {s.label}
+                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
                   </svg>
-                  PTS & Berufsschule: 9. Schulstufe & Lehre
-                </div>
-                <h3 className="font-heading text-xl font-bold text-white mb-2">Lernen, das direkt in die Arbeitswelt führt.</h3>
-                <p className="text-white/60 font-body text-sm max-w-md leading-relaxed">
-                  Für Jugendliche an der PTS und für Lehrlinge ist Finanzbildung kein abstraktes Thema: Lohnzettel, erster Kredit und Haushaltsgeld sind unmittelbar real. Skills-UP! ist speziell auf diese Lebenswelt zugeschnitten.
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-4 shrink-0 md:ml-auto">
-                {[
-                  { slug: 'pts', label: 'PTS', sub: '9. Schulstufe', farbe: '#D87228', bg: 'rgba(255,255,255,0.08)',
-                    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> },
-                  { slug: 'berufsschule', label: 'Berufsschule', sub: 'Lehre & Ausbildung', farbe: '#2A8A76', bg: 'rgba(255,255,255,0.08)',
-                    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> },
-                ].map((s) => (
-                  <Link key={s.slug} href={`/schulen/${s.slug}`}
-                    className="group rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 flex flex-col gap-3"
-                    style={{ background: s.bg, border: '1px solid rgba(255,255,255,0.12)' }}>
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white"
-                      style={{ background: s.farbe }}>
-                      {s.icon}
-                    </div>
-                    <div>
-                      <p className="font-heading font-700 text-sm text-white leading-tight mb-0.5">{s.label}</p>
-                      <p className="font-body text-xs" style={{ color: s.farbe }}>{s.sub}</p>
-                    </div>
-                    <div className="flex items-center gap-1 text-xs font-body font-700 group-hover:gap-2 transition-all mt-auto text-white/60 group-hover:text-white">
-                      Mehr
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-                      </svg>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -804,14 +759,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      {/* ── Lernziele Teaser (weitere 6, andere Themen) ─── */}
-      <LernzieleTeaser
-        anzahl={6}
-        offset={6}
-        headline="Von Steuern bis Investieren: alles was zählt."
-        eyebrow="Lernziele aus 15 Modulen"
-      />
 
       {/* ══════════════════════════════════════════════════
           AKTIENGAME CTA

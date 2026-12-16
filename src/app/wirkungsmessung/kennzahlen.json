@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-18",
+ "stand": "2026-12-16",
  "quartale": [
   "2026-Q2",
   "2026-Q3",
@@ -26,13 +26,13 @@
      "hinweis": ""
     },
     "2026-Q4": {
-     "wert": 520.0,
+     "wert": 768.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 520.0,
+     "wert": 768.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
@@ -58,13 +58,13 @@
      "hinweis": ""
     },
     "2026-Q4": {
-     "wert": 442.0,
+     "wert": 690.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 520.0,
+     "wert": 768.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
@@ -90,13 +90,13 @@
      "hinweis": "Testkonten nicht markiert"
     },
     "2026-Q4": {
-     "wert": 135.0,
+     "wert": 163.0,
      "basis": null,
      "status": "eingeschränkt",
      "hinweis": "Testkonten nicht markiert"
     },
     "Gesamt": {
-     "wert": 135.0,
+     "wert": 163.0,
      "basis": null,
      "status": "eingeschränkt",
      "hinweis": "Testkonten nicht markiert"
@@ -122,13 +122,13 @@
      "hinweis": ""
     },
     "2026-Q4": {
-     "wert": 28.0,
+     "wert": 42.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 31.0,
+     "wert": 45.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
@@ -154,13 +154,13 @@
      "hinweis": ""
     },
     "2026-Q4": {
-     "wert": 342.0,
+     "wert": 503.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 382.0,
+     "wert": 542.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
@@ -186,14 +186,14 @@
      "hinweis": ""
     },
     "2026-Q4": {
-     "wert": 65.8,
-     "basis": 520,
+     "wert": 65.5,
+     "basis": 768,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 73.5,
-     "basis": 520,
+     "wert": 70.6,
+     "basis": 768,
      "status": "gemessen",
      "hinweis": ""
     }
@@ -218,14 +218,14 @@
      "hinweis": ""
     },
     "2026-Q4": {
-     "wert": 8.2,
-     "basis": 342,
+     "wert": 35.0,
+     "basis": 503,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 12.3,
-     "basis": 382,
+     "wert": 35.1,
+     "basis": 542,
      "status": "gemessen",
      "hinweis": ""
     }
@@ -250,13 +250,13 @@
      "hinweis": ""
     },
     "2026-Q4": {
-     "wert": 340.0,
+     "wert": 497.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 379.0,
+     "wert": 535.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
@@ -282,14 +282,14 @@
      "hinweis": ""
     },
     "2026-Q4": {
-     "wert": 1.5,
-     "basis": 340,
+     "wert": 2.0,
+     "basis": 497,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 1.7,
-     "basis": 379,
+     "wert": 2.1,
+     "basis": 535,
      "status": "gemessen",
      "hinweis": ""
     }
@@ -314,14 +314,14 @@
      "hinweis": ""
     },
     "2026-Q4": {
-     "wert": 21.8,
-     "basis": 340,
+     "wert": 32.4,
+     "basis": 497,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 25.6,
-     "basis": 379,
+     "wert": 33.3,
+     "basis": 535,
      "status": "gemessen",
      "hinweis": ""
     }
@@ -346,13 +346,13 @@
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
     },
     "2026-Q4": {
-     "wert": 202.0,
+     "wert": 337.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 204.0,
+     "wert": 339.0,
      "basis": null,
      "status": "eingeschränkt",
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
@@ -378,13 +378,13 @@
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
     },
     "2026-Q4": {
-     "wert": 205.0,
+     "wert": 343.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 207.0,
+     "wert": 345.0,
      "basis": null,
      "status": "eingeschränkt",
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
@@ -410,14 +410,14 @@
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
     },
     "2026-Q4": {
-     "wert": 39.4,
-     "basis": 520,
+     "wert": 44.7,
+     "basis": 768,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 39.8,
-     "basis": 520,
+     "wert": 44.9,
+     "basis": 768,
      "status": "eingeschränkt",
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
     }
@@ -442,13 +442,13 @@
      "hinweis": "bis 12.08.2026 Abschluss auch ohne Quiz möglich"
     },
     "2026-Q4": {
-     "wert": 202.0,
+     "wert": 337.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 224.0,
+     "wert": 359.0,
      "basis": null,
      "status": "eingeschränkt",
      "hinweis": "bis 12.08.2026 Abschluss auch ohne Quiz möglich"
@@ -474,13 +474,13 @@
      "hinweis": "bis 12.08.2026 Abschluss auch ohne Quiz möglich"
     },
     "2026-Q4": {
-     "wert": 6.0,
+     "wert": 87.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 14.0,
+     "wert": 97.0,
      "basis": null,
      "status": "eingeschränkt",
      "hinweis": "bis 12.08.2026 Abschluss auch ohne Quiz möglich"
@@ -506,14 +506,14 @@
      "hinweis": "bis 12.08.2026 Abschluss auch ohne Quiz möglich"
     },
     "2026-Q4": {
-     "wert": 53.7,
-     "basis": 495,
+     "wert": 66.0,
+     "basis": 1005,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 52.4,
-     "basis": 632,
+     "wert": 63.7,
+     "basis": 1142,
      "status": "eingeschränkt",
      "hinweis": "bis 12.08.2026 Abschluss auch ohne Quiz möglich"
     }
@@ -538,14 +538,14 @@
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
     },
     "2026-Q4": {
-     "wert": 79.6,
-     "basis": 269,
+     "wert": 77.1,
+     "basis": 673,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 79.2,
-     "basis": 274,
+     "wert": 77.0,
+     "basis": 678,
      "status": "eingeschränkt",
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
     }
@@ -570,14 +570,14 @@
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
     },
     "2026-Q4": {
-     "wert": 83.0,
-     "basis": 269,
+     "wert": 82.5,
+     "basis": 673,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 82.9,
-     "basis": 274,
+     "wert": 82.5,
+     "basis": 678,
      "status": "eingeschränkt",
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
     }
@@ -602,14 +602,14 @@
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
     },
     "2026-Q4": {
-     "wert": 48.4,
-     "basis": 52,
+     "wert": 45.8,
+     "basis": 151,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 48.1,
-     "basis": 54,
+     "wert": 45.7,
+     "basis": 153,
      "status": "eingeschränkt",
      "hinweis": "Quizversuche erst ab 12.08.2026 gespeichert"
     }
@@ -634,14 +634,14 @@
      "hinweis": "kleine Fallzahl (15)"
     },
     "2026-Q4": {
-     "wert": 97.5,
-     "basis": 81,
+     "wert": 97.4,
+     "basis": 151,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 94.8,
-     "basis": 96,
+     "wert": 95.8,
+     "basis": 166,
      "status": "gemessen",
      "hinweis": ""
     }
@@ -666,14 +666,14 @@
      "hinweis": "bis 12.08.2026 Abschluss auch ohne Quiz möglich"
     },
     "2026-Q4": {
-     "wert": 21.8,
-     "basis": 266,
+     "wert": 22.4,
+     "basis": 663,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 20.3,
-     "basis": 331,
+     "wert": 21.6,
+     "basis": 728,
      "status": "eingeschränkt",
      "hinweis": "bis 12.08.2026 Abschluss auch ohne Quiz möglich"
     }
@@ -698,14 +698,14 @@
      "hinweis": "kleine Fallzahl (19)"
     },
     "2026-Q4": {
-     "wert": 12.6,
-     "basis": 222,
+     "wert": 14.4,
+     "basis": 291,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 14.0,
-     "basis": 222,
+     "wert": 15.5,
+     "basis": 291,
      "status": "gemessen",
      "hinweis": ""
     }
@@ -730,13 +730,13 @@
      "hinweis": ""
     },
     "2026-Q4": {
-     "wert": 11.0,
+     "wert": 13.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 11.0,
+     "wert": 13.0,
      "basis": null,
      "status": "gemessen",
      "hinweis": ""
@@ -788,20 +788,20 @@
      "hinweis": "kleine Fallzahl (18)"
     },
     "2026-Q3": {
-     "wert": 50.0,
+     "wert": 53.8,
      "basis": 26,
      "status": "gemessen",
      "hinweis": ""
     },
     "2026-Q4": {
-     "wert": 14.7,
-     "basis": 340,
+     "wert": 10.0,
+     "basis": 500,
      "status": "gemessen",
      "hinweis": ""
     },
     "Gesamt": {
-     "wert": 13.6,
-     "basis": 369,
+     "wert": 9.5,
+     "basis": 528,
      "status": "gemessen",
      "hinweis": ""
     }
