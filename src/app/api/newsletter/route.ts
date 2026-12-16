@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
       from: 'Skills-UP! Website <info@digitale-zukunftsbildung.eu>',
       to: [process.env.CONTACT_EMAIL ?? 'info@digitale-zukunftsbildung.eu'],
       subject: `Neue Newsletter-Anmeldung: ${email}`,
-      text: `Neue Anmeldung für das Lehrplanmapping:\n\nE-Mail: ${email}\n\nDiese Person möchte das kostenlose Lehrplanmapping-PDF erhalten.`,
+      text: `Neue Anmeldung für den Newsletter:\n\nE-Mail: ${email}\n\nBitte in die Newsletter-Liste aufnehmen und das Lehrplanmapping-PDF schicken.`,
     })
     if (error) {
       return NextResponse.json({ error: 'Fehler beim Senden' }, { status: 502 })
