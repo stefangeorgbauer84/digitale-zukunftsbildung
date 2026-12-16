@@ -12,6 +12,7 @@ const links = [
   { href: '/#unternehmen', label: 'Für Unternehmen' },
   { href: '/ueber-uns', label: 'Über uns' },
   { href: '/aktuelles', label: 'Aktuelles' },
+  { href: '/#newsletter', label: 'Newsletter' },
   { href: '/#kontakt', label: 'Kontakt' },
 ]
 
