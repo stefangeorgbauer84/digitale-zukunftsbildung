@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import SchulPage from '@/components/SchulPage'
+import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
   title: 'Finanzbildung BAfEP & BASOP Österreich | Skills-UP! – Wissen weitergeben',
@@ -43,28 +44,7 @@ export default function BafepPage() {
       icon={icon}
       lehrerProblem="Ich bilde Fachkräfte der Elementarpädagogik und Sozialpädagogik aus. Geld ist in ihrem späteren Berufsfeld ständig ein Thema, aber in der Ausbildung kommt Finanzkompetenz kaum vor."
       intro="BAfEP und BASOP bilden Menschen aus, die später mit Kindern, Jugendlichen und Familien arbeiten. Skills-UP! ist hier doppelt wirksam: Die angehenden Fachkräfte stärken ihre eigene Finanzkompetenz, und lernen gleichzeitig, wie man über Geld spricht und Finanzkompetenz weitervermittelt."
-      lehrplanPassung={[
-        {
-          fach: 'Persönlichkeitsbildung & Selbstkompetenz',
-          kontext: 'Die eigene Geldbiografie, finanzielle Glaubenssätze, Konsumgewohnheiten. Skills-UP! bietet Anlässe für tiefe Selbstreflexion, die in der Pädagogik-Ausbildung oft fehlen.',
-        },
-        {
-          fach: 'Pädagogik & Didaktik',
-          kontext: 'Wie erkläre ich einem Kind, was ein Budget ist? Wie spreche ich mit Eltern über Geldprobleme? Skills-UP! gibt angehenden Fachkräften methodische Werkzeuge für diese Gespräche.',
-        },
-        {
-          fach: 'Praktikum & Berufsfeld',
-          kontext: 'Im Praktikum erleben angehende Fachkräfte an der BAfEP, wie sehr Geld im Alltag von Familien eine Rolle spielt. Skills-UP! gibt ihnen Hintergrundwissen und Gesprächskompetenz für genau diese Situationen.',
-        },
-        {
-          fach: 'Projektarbeit & Abschlussarbeiten',
-          kontext: '"Finanzbildung im Kindergarten, wie man Kindern Geldverständnis beibringt" ist ein starkes Abschlussthema. Skills-UP! liefert die inhaltliche Basis und Praxismethoden.',
-        },
-        {
-          fach: 'Sozialkunde & Gesellschaft (BASOP)',
-          kontext: 'Armut, soziale Ungleichheit, Schulden als gesellschaftliche Themen. Skills-UP! verbindet persönliche Finanzkompetenz mit sozialer Reflexion.',
-        },
-      ]}
+      lehrplan={['bafep'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Geldbiografie',

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import SchulPage from '@/components/SchulPage'
+import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
   title: 'Finanzbildung HTL Österreich | Skills-UP! – Berufseinstieg, Gehaltsverhandlung',
@@ -41,28 +42,7 @@ export default function HtlPage() {
       icon={icon}
       lehrerProblem="Nach der HTL kriegen meine Jugendlichen 3.500 € brutto, und viele wissen nicht, was das bedeutet. Nicht was übrig bleibt, nicht wie sie damit bauen."
       intro="Wer die HTL abschließt, startet in technische Berufe mit überdurchschnittlichen Gehältern, oft direkt nach der Matura. Skills-UP! bereitet die Jugendlichen darauf vor, diesen Vorteil finanziell klug zu nutzen: klar strukturiert, datenbasiert und ohne Finanzmärchen."
-      lehrplanPassung={[
-        {
-          fach: 'ITPR (Informationsmanagement & Projektentwicklung)',
-          kontext: 'Finanzplanung als Projekt: Die Jugendlichen entwickeln ihren persönlichen Finanzplan für die ersten zwei Jahre nach der HTL, mit realen Zahlen, strukturiert wie ein technisches Projekt.',
-        },
-        {
-          fach: 'Allgemeinbildung (AB)',
-          kontext: 'Skills-UP! passt ideal in AB-Stunden: gesellschaftliche Relevanz, persönliche Kompetenz, kein Lehraufwand. Du öffnest die App, die Jugendlichen arbeiten selbstständig.',
-        },
-        {
-          fach: 'Projektunterricht (5. Jahrgang)',
-          kontext: '"Mein Finanzstart nach der HTL" als Abschlussprojekt: Die Jugendlichen kalkulieren Gehalt, Miete, Sparziele, Investitionsmöglichkeiten. Praxisnah, messbar, präsentierbar.',
-        },
-        {
-          fach: 'Klassenvorstand / Abschlussklasse',
-          kontext: 'In der Maturavorbereitung vergisst man leicht: Was kommt nach der HTL? Eine Skills-UP!-Einheit zum Thema "Berufseinstieg und Finanzen" ist perfekt für die letzte Klassenvorstandsstunde.',
-        },
-        {
-          fach: 'Mathematik (Anwendung)',
-          kontext: 'Zinseszins, Investitionsrechnung, Prozentrechnung, in Skills-UP! haben diese Konzepte echte Bedeutung. Ideal als Anwendungsaufgabe für mathematisch starke Jugendliche.',
-        },
-      ]}
+      lehrplan={['htl'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Einstieg: Gehaltscheck',

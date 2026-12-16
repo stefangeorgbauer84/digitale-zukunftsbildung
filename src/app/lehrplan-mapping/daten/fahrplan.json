@@ -1,0 +1,911 @@
+[
+  {
+    "schultyp_id": "ms",
+    "kernpunkte": [
+      "Seit 2026/27 gilt der Lehrplan 2023 auch in der 4. Klasse: Wirtschafts-, Finanz- und Verbraucherbildung ist übergreifendes Thema mit sechs Kompetenzzielen.",
+      "Kompetenzziel 1 (mit Geld umgehen, Bankmodalitäten vergleichen) deckt Skills-UP! mit Finanzplanung, Sparen & Geldentscheidungen, Bankkonten in Österreich und Schulden & Geld leihen voll ab.",
+      "In Digitaler Grundbildung passen Phishing & Finanzbetrug, Konsumfallen und Finfluencer in Österreich genau zu Betrugsschutz, Konsumentenrecht und Social Media.",
+      "In Bildungs- und Berufsorientierung trägt Gehalt & Einkommen das Thema Arbeitsbewertung und Entlohnung, mit Lohnabrechnung und Gehaltsverhandlung."
+    ],
+    "fuer_wen": [
+      {
+        "wer": "Lehrkräfte für Digitale Grundbildung",
+        "wo": "4. Klasse",
+        "alter": "13 bis 14 Jahre",
+        "warum": "Drei Lehrplanpunkte zu Betrugsschutz, Konsumentenrecht und Social Media sind mit „Phishing-Postfach“, „Konsumfallen-Parcours“ und „Finfluencer-Check“ voll abgedeckt."
+      },
+      {
+        "wer": "Lehrkräfte, die das übergreifende Thema Wirtschafts-, Finanz- und Verbraucherbildung umsetzen",
+        "wo": "4. Klasse, fächerübergreifend",
+        "alter": "13 bis 14 Jahre",
+        "warum": "Budget, Konto, Sparen, Verträge und Verbraucherrechte sind Kern der Module der Welten Grundlagen und Schützen & Überstehen."
+      },
+      {
+        "wer": "Lehrkräfte für Geografie und wirtschaftliche Bildung",
+        "wo": "4. Klasse, Kompetenzbereich Das eigene Ich in einer vernetzten Welt",
+        "alter": "13 bis 14 Jahre",
+        "warum": "Wünsche, Bedürfnisse und finanzielle Rahmenbedingungen bearbeitet die Klasse in Finanzplanung, „Mission Führerschein“ und im „Geldtyp-Test“."
+      },
+      {
+        "wer": "Lehrkräfte für Bildungs- und Berufsorientierung",
+        "wo": "4. Klasse",
+        "alter": "13 bis 14 Jahre",
+        "warum": "Arbeitsbewertung und Entlohnung werden mit Gehalt & Einkommen, der Gehaltsverhandlung und dem Übungsblatt „Die erste Lohnabrechnung lesen“ greifbar."
+      }
+    ],
+    "fahrplan": [
+      {
+        "schuljahr": "2026/27",
+        "gilt": "Die Fassung 2023 des Lehrplans gilt seit 1. September 2026 erstmals in der 4. Klasse (8. Schulstufe), mit dem übergreifenden Thema Wirtschafts-, Finanz- und Verbraucherbildung.",
+        "empfehlung": "In Digitaler Grundbildung der 4. Klasse mit Phishing & Finanzbetrug, dem „Phishing-Postfach“ und dem Übungsblatt „Täuschend echte Nachricht“ beginnen, danach Finanzplanung mit „Mission Führerschein“.",
+        "beleg": {
+          "titel": "Lehrpläne der Mittelschulen, BGBl. II Nr. 185/2012 idgF (RIS)",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007850"
+        }
+      },
+      {
+        "schuljahr": "2027/28",
+        "gilt": "Der Lehrplan 2023 gilt weiter in allen vier Klassen. Im RIS ist mit Stand 16.12.2026 für die Mittelschule keine Änderung mit Inkrafttreten 2027 kundgemacht.",
+        "empfehlung": "Mit dem neuen Jahrgang der 4. Klasse das übergreifende Thema über Bankkonten in Österreich, die „Bank-Simulation“ und das Übungsblatt „Zehn Fragen, bevor du ein Konto eröffnest“ aufbauen.",
+        "beleg": {
+          "titel": "Lehrpläne der Mittelschulen, BGBl. II Nr. 185/2012 idgF (RIS)",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007850"
+        }
+      },
+      {
+        "schuljahr": "2028/29",
+        "gilt": "Der Lehrplan 2023 gilt weiter. Eine kundgemachte Änderung für dieses Schuljahr ist im RIS mit Stand 16.12.2026 nicht vorhanden.",
+        "empfehlung": "In Bildungs- und Berufsorientierung der 4. Klasse Gehalt & Einkommen mit der Gehaltsverhandlung einsetzen, als Vorbereitung auf Polytechnische Schule, Lehre oder BHS.",
+        "beleg": {
+          "titel": "Lehrpläne der Mittelschulen, BGBl. II Nr. 185/2012 idgF (RIS)",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007850"
+        }
+      },
+      {
+        "schuljahr": "2029/30",
+        "gilt": "Der Lehrplan 2023 gilt weiter. Eine kundgemachte Änderung für dieses Schuljahr ist im RIS mit Stand 16.12.2026 nicht vorhanden.",
+        "empfehlung": "In Digitaler Grundbildung der 4. Klasse Konsumfallen mit dem „Konsumfallen-Parcours“ und dem Übungsblatt „Dark Patterns aufdecken“ zum Konsumentenrecht einsetzen.",
+        "beleg": {
+          "titel": "Lehrpläne der Mittelschulen, BGBl. II Nr. 185/2012 idgF (RIS)",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007850"
+        }
+      },
+      {
+        "schuljahr": "2030/31",
+        "gilt": "Der Lehrplan 2023 gilt weiter. Eine kundgemachte Änderung für dieses Schuljahr ist im RIS mit Stand 16.12.2026 nicht vorhanden.",
+        "empfehlung": "In Geografie und wirtschaftlicher Bildung der 4. Klasse Finanzplanung mit dem Übungsblatt „Zwölf Monate vorausdenken“ nutzen, damit Jugendliche ihr Budget in die nächste Schule mitnehmen.",
+        "beleg": {
+          "titel": "Lehrpläne der Mittelschulen, BGBl. II Nr. 185/2012 idgF (RIS)",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007850"
+        }
+      }
+    ]
+  },
+  {
+    "schultyp_id": "ahs-us",
+    "kernpunkte": [
+      "Seit 2026/27 gilt der Lehrplan 2023 in der 4. Klasse: Wirtschafts-, Finanz- und Verbraucherbildung ist übergreifendes Thema mit sechs Kompetenzzielen.",
+      "Ab 2027/28 gilt für die 4. Klasse die Neufassung BGBl. II Nr. 323/2026; die sechs Kompetenzziele der Sekundarstufe I bleiben wortgleich.",
+      "Kompetenzziel 1 (mit Geld umgehen, Bankmodalitäten vergleichen) deckt Skills-UP! mit Finanzplanung, Sparen & Geldentscheidungen, Bankkonten in Österreich und Schulden & Geld leihen voll ab.",
+      "Digitale Grundbildung verlangt Betrugsschutz und Konsumentenrecht: dafür passen Phishing & Finanzbetrug, Konsumfallen und Ratenkauf & BNPL."
+    ],
+    "fuer_wen": [
+      {
+        "wer": "Lehrkräfte für Digitale Grundbildung",
+        "wo": "4. Klasse",
+        "alter": "13 bis 14 Jahre",
+        "warum": "Drei Lehrplanpunkte zu Betrugsschutz, Konsumentenrecht und Social Media sind mit „Phishing-Postfach“, „Konsumfallen-Parcours“ und „Finfluencer-Check“ voll abgedeckt."
+      },
+      {
+        "wer": "Lehrkräfte, die das übergreifende Thema Wirtschafts-, Finanz- und Verbraucherbildung umsetzen",
+        "wo": "4. Klasse, fächerübergreifend",
+        "alter": "13 bis 14 Jahre",
+        "warum": "Budget, Konto, Sparen, Verträge und Verbraucherrechte sind Kern der Module der Welten Grundlagen und Schützen & Überstehen."
+      },
+      {
+        "wer": "Lehrkräfte für Geographie und wirtschaftliche Bildung",
+        "wo": "4. Klasse, Kompetenzbereich Das eigene Ich in einer vernetzten Welt",
+        "alter": "13 bis 14 Jahre",
+        "warum": "Wünsche, Bedürfnisse und finanzielle Rahmenbedingungen bearbeitet die Klasse in Finanzplanung, „Mission Führerschein“ und im „Geldtyp-Test“."
+      },
+      {
+        "wer": "Lehrkräfte für Bildungs- und Berufsorientierung",
+        "wo": "4. Klasse",
+        "alter": "13 bis 14 Jahre",
+        "warum": "Arbeitsbewertung und Entlohnung werden mit Gehalt & Einkommen, der Gehaltsverhandlung und dem Übungsblatt „Die erste Lohnabrechnung lesen“ greifbar."
+      }
+    ],
+    "fahrplan": [
+      {
+        "schuljahr": "2026/27",
+        "gilt": "Die Fassung 2023 der Anlage A gilt seit 1. September 2026 erstmals in der 4. Klasse (8. Schulstufe). Die Neufassung BGBl. II Nr. 323/2026 ist kundgemacht, gilt ab 2027/28.",
+        "empfehlung": "In Digitaler Grundbildung der 4. Klasse mit Phishing & Finanzbetrug, dem „Phishing-Postfach“ und dem Übungsblatt „Nach dem Klick: die ersten zehn Minuten“ beginnen.",
+        "beleg": {
+          "titel": "Lehrpläne der AHS, BGBl. Nr. 88/1985 idgF (RIS)",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008568"
+        }
+      },
+      {
+        "schuljahr": "2027/28",
+        "gilt": "Die Neufassung der Anlage A (BGBl. II Nr. 323/2026) gilt ab 1. September 2027 in der 1. bis 5. Klasse, also auch in der 4. Klasse. Kompetenzziele des übergreifenden Themas sowie die GWB-Bereiche Europa und Das eigene Ich bleiben wortgleich; das WIKU erhält in der 3. und 4. Klasse den Pflichtgegenstand Wirtschaft, Innovation und Nachhaltigkeit.",
+        "empfehlung": "In Geographie und wirtschaftlicher Bildung der 4. Klasse (Das eigene Ich) Finanzplanung mit dem „Geldtyp-Test“ und dem Übungsblatt „Ein Ziel, das hält: SMART im eigenen Alltag“ einsetzen.",
+        "beleg": {
+          "titel": "BGBl. II Nr. 323/2026, Art. III § 2 Abs. 33",
+          "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/BGBLA_2026_II_323.html"
+        }
+      },
+      {
+        "schuljahr": "2028/29",
+        "gilt": "Die Neufassung gilt weiter in der 4. Klasse. Für Sonderformen mit Anlage A/m2 und A/sp tritt sie in der 4. Klasse am 1. September 2028 in Kraft.",
+        "empfehlung": "In Bildungs- und Berufsorientierung der 4. Klasse Gehalt & Einkommen mit der Gehaltsverhandlung einsetzen; die Klasse kommt damit vorbereitet in die neue Oberstufe oder eine BHS.",
+        "beleg": {
+          "titel": "BGBl. II Nr. 323/2026, Art. III § 2 Abs. 33",
+          "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/BGBLA_2026_II_323.html"
+        }
+      },
+      {
+        "schuljahr": "2029/30",
+        "gilt": "Die Neufassung gilt weiter in der 4. Klasse; in der Oberstufe gilt sie bereits für die 5. bis 7. Klasse.",
+        "empfehlung": "In Digitaler Grundbildung der 4. Klasse Konsumfallen mit dem „Konsumfallen-Parcours“ und dem Übungsblatt „Dark Patterns aufdecken“ zum Konsumentenrecht einsetzen.",
+        "beleg": {
+          "titel": "BGBl. II Nr. 323/2026, Art. III § 2 Abs. 33",
+          "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/BGBLA_2026_II_323.html"
+        }
+      },
+      {
+        "schuljahr": "2030/31",
+        "gilt": "Die Neufassung gilt weiter in der 4. Klasse; ab diesem Schuljahr gilt sie in allen acht Klassen der AHS.",
+        "empfehlung": "Im übergreifenden Thema der 4. Klasse Bankkonten in Österreich mit der „Bank-Simulation“ und dem Übungsblatt „Zehn Fragen, bevor du ein Konto eröffnest“ als Abschluss der Unterstufe nutzen.",
+        "beleg": {
+          "titel": "BGBl. II Nr. 323/2026, Art. III § 2 Abs. 33",
+          "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/BGBLA_2026_II_323.html"
+        }
+      }
+    ]
+  },
+  {
+    "schultyp_id": "ahs",
+    "kernpunkte": [
+      "2026/27 gilt in der 5. bis 8. Klasse der bisherige Lehrplan; Finanzbildung sitzt vor allem in Geographie und wirtschaftlicher Bildung und im WIKU.",
+      "Die Neufassung BGBl. II Nr. 323/2026 gilt ab 2027/28 aufsteigend: 5. Klasse 2027/28 bis 8. Klasse 2030/31, mit dem Gegenstand Geografie und wirtschaftliche Bildung.",
+      "Neu sind verbindliche Kompetenzziele zur Finanzbildung für das Ende der Sekundarstufe II, etwa Spar- und Investitionsstrategien und Schuldenprävention.",
+      "Der neue GWB-Lehrplan nennt Finanzmärkte mit Aktien, ETFs und Kryptowerten (7. Klasse) und Lohnzettel, Kredit und Haushaltsbudget (8. Klasse).",
+      "Skills-UP! deckt die Lebensbereiche Haushalt, Arbeit und Staat heute schon mit 15 Modulen ab, vom „Spar-Rechner“ bis zum „Aktienmarkt-Langläufer“."
+    ],
+    "fuer_wen": [
+      {
+        "wer": "Lehrkräfte für Geographie und wirtschaftliche Bildung",
+        "wo": "5. und 7. Klasse",
+        "alter": "14 bis 17 Jahre",
+        "warum": "Privater Haushalt, Arbeitswelt sowie Wirtschafts- und Sozialpolitik passen zu Finanzplanung, Gehalt & Einkommen, Steuern in Österreich und Altersvorsorge."
+      },
+      {
+        "wer": "Lehrkräfte für Haushaltsökonomie und Ernährung im Wirtschaftskundlichen Realgymnasium",
+        "wo": "5. Klasse",
+        "alter": "14 bis 15 Jahre",
+        "warum": "Finanzmanagement im Privathaushalt und Konsumentenrecht sind mit Finanzplanung, „Erste eigene Wohnung“ und Konsumfallen voll abgedeckt."
+      },
+      {
+        "wer": "Lehrkräfte für GWB als Wahlpflichtgegenstand und im WIKU",
+        "wo": "7. und 8. Klasse",
+        "alter": "16 bis 18 Jahre",
+        "warum": "Finanzmärkte und Anlageformen nach Risiko und Chance bearbeitet die Klasse mit Investieren, Krypto & Kryptoassets und dem „Aktienmarkt-Langläufer“."
+      },
+      {
+        "wer": "Lehrkräfte für Mathematik",
+        "wo": "6. Klasse",
+        "alter": "15 bis 16 Jahre",
+        "warum": "Exponentialfunktionen und geometrische Reihen werden mit „Spar-Rechner“ und „Altersvorsorge-Simulator“ an echten Geldfragen geübt."
+      }
+    ],
+    "fahrplan": [
+      {
+        "schuljahr": "2026/27",
+        "gilt": "In der 5. bis 8. Klasse gilt der bisherige Lehrplan (BGBl. Nr. 88/1985 idF BGBl. II Nr. 204/2024). Die Neufassung BGBl. II Nr. 323/2026 ist kundgemacht, gilt ab 2027/28.",
+        "empfehlung": "In GWB der 5. Klasse Finanzplanung mit „Mission Führerschein“ einsetzen, in GWB der 7. Klasse Steuern in Österreich und den „Altersvorsorge-Simulator“ zur Wirtschafts- und Sozialpolitik.",
+        "beleg": {
+          "titel": "Lehrpläne der AHS, BGBl. Nr. 88/1985 idgF (RIS)",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008568"
+        }
+      },
+      {
+        "schuljahr": "2027/28",
+        "gilt": "Kundgemacht, gilt ab 1. September 2027 in der 5. Klasse (auch ORG): neuer Lehrplan Geografie und wirtschaftliche Bildung mit dem Lernfeld Leben und Wirtschaften in der Digitalität (Onlinehandel, Desinformation, digitale Betrugsformen). 6. bis 8. Klasse bleiben beim bisherigen Lehrplan.",
+        "empfehlung": "In GWB der 5. Klasse Konsumfallen mit dem „Konsumfallen-Parcours“ und Phishing & Finanzbetrug mit dem „Phishing-Postfach“ zum neuen Lernfeld Digitalität einsetzen.",
+        "beleg": {
+          "titel": "BGBl. II Nr. 323/2026, Art. III § 2 Abs. 33",
+          "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/BGBLA_2026_II_323.html"
+        }
+      },
+      {
+        "schuljahr": "2028/29",
+        "gilt": "Kundgemacht, gilt ab 1. September 2028 in der 6. Klasse: GWB mit Sozialpartnerschaft, Unternehmen und Innovation. 7. und 8. Klasse bleiben beim bisherigen Lehrplan.",
+        "empfehlung": "In Mathematik der 6. Klasse den „Spar-Rechner“ und das Übungsblatt „Früh beginnen: was Zeit wirklich bringt“ für Exponentialfunktionen und Reihen nutzen.",
+        "beleg": {
+          "titel": "BGBl. II Nr. 323/2026, Art. III § 2 Abs. 33",
+          "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/BGBLA_2026_II_323.html"
+        }
+      },
+      {
+        "schuljahr": "2029/30",
+        "gilt": "Kundgemacht, gilt ab 1. September 2029 in der 7. Klasse: GWB-Lernfelder Finanzmärkte (Aktien, Anleihen, ETFs, Kryptowerte, Kredite) sowie Wirtschaftspolitik (Steuern, Pensionen, Sozialversicherung).",
+        "empfehlung": "In GWB der 7. Klasse Investieren mit dem „Aktienmarkt-Langläufer“ und Krypto & Kryptoassets mit dem Übungsblatt „Drei Angebote im Betrugscheck“ einsetzen.",
+        "beleg": {
+          "titel": "BGBl. II Nr. 323/2026, Art. III § 2 Abs. 33",
+          "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/BGBLA_2026_II_323.html"
+        }
+      },
+      {
+        "schuljahr": "2030/31",
+        "gilt": "Kundgemacht, gilt ab 1. September 2030 in der 8. Klasse: Lernfeld Selbstbestimmte Lebensplanung mit Lohnzettel, Arbeitnehmerveranlagung, Versicherungen, Kredit, Haushaltsbudget und Verbraucherrechten. Damit gilt die Neufassung in allen Klassen.",
+        "empfehlung": "In GWB der 8. Klasse Gehalt & Einkommen mit dem Übungsblatt „Die erste Lohnabrechnung lesen“, die Simulation „Arbeitnehmerveranlagung“ und die „Kredit-Falle“ einsetzen.",
+        "beleg": {
+          "titel": "BGBl. II Nr. 323/2026, Art. III § 2 Abs. 33",
+          "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_323/BGBLA_2026_II_323.html"
+        }
+      }
+    ]
+  },
+  {
+    "schultyp_id": "hak",
+    "kernpunkte": [
+      "Im Schuljahr 2026/27 gilt an der HAK der Lehrplan 2014. Finanzbildung steht in Betriebswirtschaft, Unternehmensrechnung, Angewandter Mathematik, Recht und Volkswirtschaft.",
+      "Am engsten passt Skills-UP! zur Arbeitnehmerveranlagung in Unternehmensrechnung im II. Jahrgang und zur privaten Einnahmen-Ausgaben-Rechnung in Betriebswirtschaft im III. Jahrgang.",
+      "Laut Begutachtungsentwurf soll der neue Lehrplan ab 1.9.2027 aufsteigend gelten, beginnend mit dem I. Jahrgang.",
+      "Der Entwurf sieht Economic & Financial Literacy mit je 2 Wochenstunden vor: im III. Jahrgang ab 2029/30, im IV. Jahrgang ab 2030/31.",
+      "Zu Versicherung, Anlage, Kredit und Haushaltsplanung im IV. Jahrgang des Entwurfs (K4.1 bis K4.4) bietet Skills-UP! passende Module, Simulationen und Übungsblätter."
+    ],
+    "fuer_wen": [
+      {
+        "wer": "Lehrkräfte für Betriebswirtschaft",
+        "wo": "III. und IV. Jahrgang",
+        "alter": "16 bis 18 Jahre",
+        "warum": "Der Lehrplan verlangt private Einnahmen-Ausgaben-Rechnung, Kreditgespräche, Bank- und Versicherungsverträge aus Konsumentensicht und eine Veranlagungsstrategie."
+      },
+      {
+        "wer": "Lehrkräfte für Unternehmensrechnung",
+        "wo": "II. Jahrgang",
+        "alter": "15 bis 16 Jahre",
+        "warum": "Die Arbeitnehmerveranlagung mit FinanzOnline ist ein Lehrplanziel und deckt sich mit der Simulation „Arbeitnehmerveranlagung“ und dem Modul Steuern in Österreich."
+      },
+      {
+        "wer": "Lehrkräfte für Angewandte Mathematik",
+        "wo": "III. Jahrgang",
+        "alter": "16 bis 17 Jahre",
+        "warum": "Zinseszins, Schuldtilgung und Effektivzinssatz werden mit „Spar-Rechner“ und „Kredit-Falle“ an Alltagsentscheidungen greifbar."
+      },
+      {
+        "wer": "Lehrkräfte für Economic & Financial Literacy (laut Begutachtungsentwurf)",
+        "wo": "III. Jahrgang ab 2029/30, IV. Jahrgang ab 2030/31",
+        "alter": "16 bis 18 Jahre",
+        "warum": "Die Kompetenzbereiche Konsum, Geld & Versicherung sowie Arbeit & Steuern decken sich in vielen Kompetenzen mit den Modulen von Skills-UP!."
+      }
+    ],
+    "fahrplan": [
+      {
+        "schuljahr": "2026/27",
+        "gilt": "Der Lehrplan 2014 (Anlage A1) gilt im I. bis V. Jahrgang. Finanzbildung steht in Betriebswirtschaft, Unternehmensrechnung, Angewandter Mathematik, Recht, Volkswirtschaft und im Ausbildungsschwerpunkt Finanz- und Risikomanagement.",
+        "empfehlung": "Im II. Jahrgang Unternehmensrechnung mit dem Modul Steuern in Österreich, der Simulation „Arbeitnehmerveranlagung“ und dem Übungsblatt „Von brutto zu frei verfügbar, und wofür das Geld weggeht“ arbeiten. Im III. Jahrgang Betriebswirtschaft die private Einnahmen-Ausgaben-Rechnung mit dem Modul Finanzplanung und der Simulation „Erste eigene Wohnung“ üben.",
+        "beleg": {
+          "titel": "Lehrplan der Handelsakademie, Anlage A1, BGBl. Nr. 895/1994 idF BGBl. II Nr. 250/2021",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234935/NOR40234935.pdf"
+        }
+      },
+      {
+        "schuljahr": "2027/28",
+        "gilt": "Laut Begutachtungsentwurf soll ab 1.9.2027 der I. Jahrgang nach dem neuen Lehrplan unterrichtet werden; der II. bis V. Jahrgang bleibt beim Lehrplan 2014. Stand 16.12.2026 ist der Entwurf noch nicht kundgemacht.",
+        "empfehlung": "Im IV. Jahrgang Betriebswirtschaft die Veranlagungsstrategie mit dem Modul Investieren, der Simulation „Aktienmarkt-Langläufer“ und dem Übungsblatt „Welt-ETF, Branchen-ETF oder eigene Aktienauswahl?“ erarbeiten. Im III. Jahrgang Angewandte Mathematik Zinseszins und Tilgung mit „Spar-Rechner“ und „Kredit-Falle“ rechnen.",
+        "beleg": {
+          "titel": "Begutachtungsentwurf Lehrpläne HAK und HAS (Begutachtung 14.07. bis 11.08.2026), § 4 Abs. 16",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&Dokumentnummer=BEGUT_F124F893_9CEA_4984_A71C_6B9A6F90A321"
+        }
+      },
+      {
+        "schuljahr": "2028/29",
+        "gilt": "Laut Begutachtungsentwurf sollen der I. und II. Jahrgang nach dem neuen Lehrplan unterrichtet werden; der III. bis V. Jahrgang bleibt beim Lehrplan 2014, auch im Ausbildungsschwerpunkt Finanz- und Risikomanagement.",
+        "empfehlung": "Im III. Jahrgang Ausbildungsschwerpunkt Finanz- und Risikomanagement Girokonto und Zahlungsverkehr mit dem Modul Bankkonten in Österreich, der „Bank-Simulation“ und dem Übungsblatt „Zehn Fragen, bevor du ein Konto eröffnest“ behandeln. Im IV. Jahrgang Recht den Konsumentenschutz mit dem „Konsumfallen-Parcours“ anwenden.",
+        "beleg": {
+          "titel": "Begutachtungsentwurf Lehrpläne HAK und HAS (Begutachtung 14.07. bis 11.08.2026), § 4 Abs. 16",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&Dokumentnummer=BEGUT_F124F893_9CEA_4984_A71C_6B9A6F90A321"
+        }
+      },
+      {
+        "schuljahr": "2029/30",
+        "gilt": "Laut Begutachtungsentwurf erreicht der neue Lehrplan den III. Jahrgang: Economic & Financial Literacy beginnt dort mit 2 Wochenstunden, Finanz- & Risikomanagement wird schulautonome betriebswirtschaftliche Vertiefung. Der IV. und V. Jahrgang bleibt beim Lehrplan 2014.",
+        "empfehlung": "Im III. Jahrgang Economic & Financial Literacy, Bereich Arbeit & Steuern (A3.2, A3.3), mit den Modulen Gehalt & Einkommen und Steuern in Österreich, der Simulation „Gehaltsverhandlung“ und dem Übungsblatt „Die erste Lohnabrechnung lesen“ starten. Im Bereich Konsum, Geld & Versicherung (K3.1) das Übungsblatt „Dark Patterns aufdecken“ einsetzen.",
+        "beleg": {
+          "titel": "Begutachtungsentwurf Lehrpläne HAK und HAS (Begutachtung 14.07. bis 11.08.2026), § 4 Abs. 16",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&Dokumentnummer=BEGUT_F124F893_9CEA_4984_A71C_6B9A6F90A321"
+        }
+      },
+      {
+        "schuljahr": "2030/31",
+        "gilt": "Laut Begutachtungsentwurf erreicht der neue Lehrplan den IV. Jahrgang: Economic & Financial Literacy mit 2 Wochenstunden. Der V. Jahrgang bleibt beim Lehrplan 2014 und folgt laut Entwurf 2031/32.",
+        "empfehlung": "Im IV. Jahrgang Economic & Financial Literacy die Kompetenzen K4.1 bis K4.4 mit den Modulen Versicherungen verstehen, Altersvorsorge, Krypto & Kryptoassets und Schulden & Geld leihen bearbeiten, dazu „Versicherungs-Entscheider“, „Altersvorsorge-Simulator“, „Cryptogame (Klassenspiel)“ und „Zwölf Monate vorausdenken“.",
+        "beleg": {
+          "titel": "Begutachtungsentwurf Lehrpläne HAK und HAS (Begutachtung 14.07. bis 11.08.2026), § 4 Abs. 16",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&Dokumentnummer=BEGUT_F124F893_9CEA_4984_A71C_6B9A6F90A321"
+        }
+      }
+    ]
+  },
+  {
+    "schultyp_id": "has",
+    "kernpunkte": [
+      "Im Schuljahr 2026/27 gilt an der HAS der Lehrplan 2014. Anlage, Kredit, Versicherung, Steuern und Überschuldung stehen in Betriebswirtschaft der 3. Klasse.",
+      "Die Arbeitnehmerveranlagung in Betriebswirtschaft der 2. Klasse passt direkt zur Simulation „Arbeitnehmerveranlagung“ und zum Modul Steuern in Österreich.",
+      "Laut Begutachtungsentwurf soll ab 2027/28 aufsteigend der Pflichtgegenstand Rechnungswesen und Finanzbildung mit dem Fachbereich Private Finanzentscheidungen kommen.",
+      "Der Entwurf bringt dazu Betriebswirtschaft und volkswirtschaftliche Grundlagen (Fachbereich Konsum und Gesellschaft) und eine Projektwerkstatt mit Konsumwelt, Medienwelt und Gestaltung.",
+      "Zu Verträgen, Ratenkauf, Haushaltsplan, Schulden und Gehaltsabrechnung im Entwurf bietet Skills-UP! in allen drei Klassen Module, Simulationen und Übungsblätter."
+    ],
+    "fuer_wen": [
+      {
+        "wer": "Lehrkräfte für Betriebswirtschaft",
+        "wo": "2. und 3. Klasse",
+        "alter": "15 bis 17 Jahre",
+        "warum": "Der Lehrplan 2014 verlangt Arbeitnehmerveranlagung, Anlageformen, Kredit und Leasing, private Versicherungen und den Umgang mit Überschuldung."
+      },
+      {
+        "wer": "Lehrkräfte für Rechnungswesen und Finanzbildung (laut Begutachtungsentwurf)",
+        "wo": "1. Klasse ab 2027/28, 2. Klasse ab 2028/29, 3. Klasse ab 2029/30",
+        "alter": "14 bis 17 Jahre",
+        "warum": "Der Fachbereich Private Finanzentscheidungen deckt sich mit den Modulen zu Ratenkauf, Sparen, Schulden, Gehalt und Steuern."
+      },
+      {
+        "wer": "Lehrkräfte für Betriebswirtschaft und volkswirtschaftliche Grundlagen (laut Begutachtungsentwurf)",
+        "wo": "1. bis 3. Klasse",
+        "alter": "14 bis 17 Jahre",
+        "warum": "Der Fachbereich Konsum und Gesellschaft behandelt Verträge, Verbraucherschutz, Medien, Kredit und Vorsorge, passend zu Konsumfallen, „Finfluencer-Check“ und Altersvorsorge."
+      },
+      {
+        "wer": "Teams der Projektwerkstatt (laut Begutachtungsentwurf)",
+        "wo": "1. bis 3. Klasse, Module Konsumwelt, Medienwelt und Gestaltung",
+        "alter": "14 bis 17 Jahre",
+        "warum": "Die Simulationen „Konsumfallen-Parcours“, „Phishing-Postfach“ und Gehaltsverhandlung eignen sich als Projektaufgaben für fächerübergreifendes Arbeiten."
+      }
+    ],
+    "fahrplan": [
+      {
+        "schuljahr": "2026/27",
+        "gilt": "Der Lehrplan 2014 (Anlage B1) gilt in der 1. bis 3. Klasse. Finanzbildung steht vor allem in Betriebswirtschaft der 2. und 3. Klasse und in Volkswirtschaft und Recht der 3. Klasse.",
+        "empfehlung": "In der 2. Klasse Betriebswirtschaft die Arbeitnehmerveranlagung mit dem Modul Steuern in Österreich, der Simulation „Arbeitnehmerveranlagung“ und dem Übungsblatt „Von brutto zu frei verfügbar, und wofür das Geld weggeht“ durchführen. In der 3. Klasse Betriebswirtschaft Kredit und Versicherung mit „Kredit-Falle“ und „Versicherungs-Entscheider“ behandeln.",
+        "beleg": {
+          "titel": "Lehrplan der Handelsschule, Anlage B1, BGBl. Nr. 895/1994 idF BGBl. II Nr. 250/2021",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234952/NOR40234952.pdf"
+        }
+      },
+      {
+        "schuljahr": "2027/28",
+        "gilt": "Laut Begutachtungsentwurf soll ab 1.9.2027 die 1. Klasse nach dem neuen Lehrplan unterrichtet werden, mit Rechnungswesen und Finanzbildung, Betriebswirtschaft und volkswirtschaftlichen Grundlagen und Projektwerkstatt. Die 2. und 3. Klasse bleibt beim Lehrplan 2014; Stand 16.12.2026 ist der Entwurf noch nicht kundgemacht.",
+        "empfehlung": "In der 1. Klasse Rechnungswesen und Finanzbildung (F1.4) Verträge und Ratenkauf mit dem Modul Ratenkauf & BNPL und dem Übungsblatt „Was kostet der Laptop wirklich?“ vergleichen. In der Projektwerkstatt, Modul Konsumwelt, den „Konsumfallen-Parcours“ als Projektaufgabe einsetzen.",
+        "beleg": {
+          "titel": "Begutachtungsentwurf Lehrpläne HAK und HAS (Begutachtung 14.07. bis 11.08.2026), § 4 Abs. 16",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&Dokumentnummer=BEGUT_F124F893_9CEA_4984_A71C_6B9A6F90A321"
+        }
+      },
+      {
+        "schuljahr": "2028/29",
+        "gilt": "Laut Begutachtungsentwurf sollen die 1. und 2. Klasse nach dem neuen Lehrplan unterrichtet werden; die 3. Klasse bleibt beim Lehrplan 2014.",
+        "empfehlung": "In der 2. Klasse Rechnungswesen und Finanzbildung (F2.2, F2.3) Anlage und Schulden mit den Modulen Sparen & Geldentscheidungen und Schulden & Geld leihen, dem „Spar-Rechner“ und dem Übungsblatt „Theresas Überblick: was bleibt am Monatsende?“ bearbeiten. In Betriebswirtschaft und volkswirtschaftliche Grundlagen (K2.4, K2.5) den „Finfluencer-Check“ einsetzen.",
+        "beleg": {
+          "titel": "Begutachtungsentwurf Lehrpläne HAK und HAS (Begutachtung 14.07. bis 11.08.2026), § 4 Abs. 16",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&Dokumentnummer=BEGUT_F124F893_9CEA_4984_A71C_6B9A6F90A321"
+        }
+      },
+      {
+        "schuljahr": "2029/30",
+        "gilt": "Laut Begutachtungsentwurf erreicht der neue Lehrplan die 3. Klasse; damit gilt er in allen drei Klassen der Handelsschule.",
+        "empfehlung": "In der 3. Klasse Rechnungswesen und Finanzbildung (F3.4, F3.5) Gehaltsabrechnung und Arbeitnehmerveranlagung mit dem Modul Gehalt & Einkommen, dem Übungsblatt „Die erste Lohnabrechnung lesen“ und der Simulation „Arbeitnehmerveranlagung“ üben. In Betriebswirtschaft und volkswirtschaftliche Grundlagen (K3.1) Vorsorge mit dem „Altersvorsorge-Simulator“ vergleichen.",
+        "beleg": {
+          "titel": "Begutachtungsentwurf Lehrpläne HAK und HAS (Begutachtung 14.07. bis 11.08.2026), § 4 Abs. 16",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&Dokumentnummer=BEGUT_F124F893_9CEA_4984_A71C_6B9A6F90A321"
+        }
+      },
+      {
+        "schuljahr": "2030/31",
+        "gilt": "Laut Begutachtungsentwurf gilt der neue Lehrplan weiter in allen drei Klassen; der erste Jahrgang nach neuem Lehrplan ist 2029/30 in der 3. Klasse angekommen.",
+        "empfehlung": "Aufbauend auf 2029/30 in der 3. Klasse Betriebswirtschaft und volkswirtschaftliche Grundlagen, Fachbereich Projektwerkstatt, Modul Gestaltung (P3.1), Verbraucherkredite und KSV-Auskunft mit dem Modul Ratenkauf & BNPL und der „Kredit-Falle“ behandeln. In der Projektwerkstatt, Modul Arbeitswelt (P3.33), die Gehaltsverhandlung spielen.",
+        "beleg": {
+          "titel": "Begutachtungsentwurf Lehrpläne HAK und HAS (Begutachtung 14.07. bis 11.08.2026), § 4 Abs. 16",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Begut&Dokumentnummer=BEGUT_F124F893_9CEA_4984_A71C_6B9A6F90A321"
+        }
+      }
+    ]
+  },
+  {
+    "schultyp_id": "htl",
+    "kernpunkte": [
+      "Finanzbildung steht in der HTL im Pflichtgegenstand Wirtschaft und Recht (IV. und V. Jahrgang): Konsumentenschutz, Steuerrecht, Lohnabrechnung, Finanzierung.",
+      "In der HTL Informatik übernimmt Betriebswirtschaft und Management diese Aufgabe; Anknüpfungen gibt es außerdem in Angewandter Mathematik und in Geografie, Geschichte und Politischer Bildung.",
+      "Der Lehrplan 2015 (BGBl. II Nr. 262/2015 idF BGBl. II Nr. 383/2021) gilt 2026/27 in allen fünf Jahrgängen.",
+      "Das Bildungsministerium kündigt im Bildungsmanifest neue HTL-Lehrpläne an; bis zur Kundmachung im RIS bleibt der Lehrplan 2015 die Grundlage.",
+      "Am dichtesten passen Konsumentenschutz im IV. Jahrgang und Lohnabrechnung mit Kollektivvertrag im V. Jahrgang zu den Modulen, Simulationen und Übungsblättern von Skills-UP!."
+    ],
+    "fuer_wen": [
+      {
+        "wer": "Lehrkräfte für Wirtschaft und Recht (Elektrotechnik, Maschinenbau, Informationstechnologie)",
+        "wo": "IV. Jahrgang",
+        "alter": "17 bis 18 Jahre",
+        "warum": "Konsumentenschutz, Fernabsatz, Schulden und Steuerrecht stehen im Lehrplan und passen zu „Konsumfallen“, „Schulden & Geld leihen“ und „Steuern in Österreich“."
+      },
+      {
+        "wer": "Lehrkräfte für Wirtschaft und Recht (Elektrotechnik, Maschinenbau, Informationstechnologie)",
+        "wo": "V. Jahrgang",
+        "alter": "18 bis 19 Jahre",
+        "warum": "Lohn- und Gehaltsabrechnung, Kollektivvertrag und Sozialpartner entsprechen „Gehalt & Einkommen“ samt Gehaltsverhandlung."
+      },
+      {
+        "wer": "Lehrkräfte für Betriebswirtschaft und Management (HTL Informatik)",
+        "wo": "III. bis V. Jahrgang",
+        "alter": "16 bis 19 Jahre",
+        "warum": "Gehalt, Steuern, Konsum und Ratenkauf sind Lehrplaninhalte, die „Steuern in Österreich“ und „Ratenkauf & BNPL“ unmittelbar bedienen."
+      },
+      {
+        "wer": "Lehrkräfte für Angewandte Mathematik",
+        "wo": "I. bis III. Jahrgang",
+        "alter": "14 bis 17 Jahre",
+        "warum": "Zinseszins, Inflation und Kreditrechnung eignen sich für „Sparen & Geldentscheidungen“ mit dem „Spar-Rechner“."
+      }
+    ],
+    "fahrplan": [
+      {
+        "schuljahr": "2026/27",
+        "gilt": "Der Lehrplan 2015 (BGBl. II Nr. 262/2015 idF BGBl. II Nr. 383/2021) gilt in allen Jahrgängen. Das Bildungsministerium kündigt neue HTL-Lehrpläne an; ein Termin ist im RIS noch nicht kundgemacht.",
+        "empfehlung": "IV. Jahrgang, Wirtschaft und Recht, Konsumentenschutz: „Konsumfallen“ mit dem „Konsumfallen-Parcours“ und dem Übungsblatt „Dark Patterns aufdecken“.",
+        "beleg": {
+          "titel": "Lehrpläne HTL 2015, Anlage 1, BGBl. II Nr. 262/2015 idF BGBl. II Nr. 383/2021",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237785/NOR40237785.pdf"
+        }
+      },
+      {
+        "schuljahr": "2027/28",
+        "gilt": "Der Lehrplan 2015 gilt weiter in allen Jahrgängen. Neue HTL-Lehrpläne treten erst mit ihrer Kundmachung in Kraft; Stand 16.12.2026 liegt im RIS weder Verordnung noch Begutachtungsentwurf vor.",
+        "empfehlung": "Aufbauend auf dem „Konsumfallen-Parcours“ des Vorjahres: IV. Jahrgang, Steuerrecht in Wirtschaft und Recht mit „Steuern in Österreich“, der Simulation „Arbeitnehmerveranlagung“ und dem Übungsblatt „Von brutto zu frei verfügbar, und wofür das Geld weggeht“.",
+        "beleg": {
+          "titel": "Lehrpläne HTL 2015, Anlage 1, BGBl. II Nr. 262/2015 idF BGBl. II Nr. 383/2021",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237785/NOR40237785.pdf"
+        }
+      },
+      {
+        "schuljahr": "2028/29",
+        "gilt": "Der Lehrplan 2015 gilt weiter, bis neue HTL-Lehrpläne kundgemacht sind. Welche Jahrgänge sie zuerst erreichen, legt die Verordnung fest.",
+        "empfehlung": "V. Jahrgang, Wirtschaft und Recht, Lohnabrechnung und Kollektivvertrag: „Gehalt & Einkommen“, „Gehaltsverhandlung“ und das Übungsblatt „Kollektivvertrag-Detektiv: Arbeitszeit und Überstunden“. Die Klasse knüpft an Steuerrecht aus dem IV. Jahrgang an.",
+        "beleg": {
+          "titel": "Lehrpläne HTL 2015, Anlage 1, BGBl. II Nr. 262/2015 idF BGBl. II Nr. 383/2021",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237785/NOR40237785.pdf"
+        }
+      },
+      {
+        "schuljahr": "2029/30",
+        "gilt": "Der Lehrplan 2015 gilt weiter, bis neue HTL-Lehrpläne kundgemacht sind.",
+        "empfehlung": "IV. Jahrgang, Verbraucherseite der Exekution und Insolvenz: „Schulden & Geld leihen“ mit der „Kredit-Falle“ und dem Übungsblatt „Was kostet geliehenes Geld?“. In der HTL Informatik passt „Ratenkauf & BNPL“ mit dem Übungsblatt „Was kostet der Laptop wirklich?“.",
+        "beleg": {
+          "titel": "Lehrpläne HTL 2015, Anlage 1, BGBl. II Nr. 262/2015 idF BGBl. II Nr. 383/2021",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237785/NOR40237785.pdf"
+        }
+      },
+      {
+        "schuljahr": "2030/31",
+        "gilt": "Der Lehrplan 2015 gilt weiter, bis neue HTL-Lehrpläne kundgemacht sind.",
+        "empfehlung": "V. Jahrgang, Wirtschaft und Recht, Finanzierung und Geldanlage: „Investieren“ mit „Aktienmarkt-Langläufer“ und dem Übungsblatt „Welt-ETF, Branchen-ETF oder eigene Aktienauswahl?“, aufbauend auf Kredit und Schulden aus dem Vorjahr.",
+        "beleg": {
+          "titel": "Lehrpläne HTL 2015, Anlage 1, BGBl. II Nr. 262/2015 idF BGBl. II Nr. 383/2021",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237785/NOR40237785.pdf"
+        }
+      }
+    ]
+  },
+  {
+    "schultyp_id": "hlw",
+    "kernpunkte": [
+      "Finanzbildung steht in der HLW im IV. Jahrgang in Betriebswirtschaft und Projektmanagement (Versicherungen, Anlageformen, Börsen) und im V. Jahrgang in Recht.",
+      "In der Fachschule für wirtschaftliche Berufe deckt die 2. Klasse Umgang mit Geld und Schuldenfalle ab, die 3. Klasse Lohnsteuer und Arbeitnehmerveranlagung.",
+      "Der Lehrplan BGBl. II Nr. 340/2015 idF BGBl. II Nr. 250/2021 gilt 2026/27 in allen Jahrgängen und Klassen.",
+      "Die Lehrplanentwicklung für die Wirtschaftlichen Berufe läuft; bis zur Kundmachung im RIS bleibt der geltende Lehrplan die verbindliche Grundlage.",
+      "Versicherungen auswählen, Börsen und Lohnsteuer mit FinanzOnline lassen sich mit Modulen und Simulationen von Skills-UP! nah am Lehrplanwortlaut unterrichten."
+    ],
+    "fuer_wen": [
+      {
+        "wer": "Lehrkräfte für Betriebswirtschaft und Projektmanagement",
+        "wo": "IV. Jahrgang HLW",
+        "alter": "17 bis 18 Jahre",
+        "warum": "Versicherungen auswählen und Börsen stehen im Lehrplan und passen zu „Versicherungen verstehen“ und „Investieren“."
+      },
+      {
+        "wer": "Lehrkräfte für Betriebswirtschaft (Fachschule für wirtschaftliche Berufe)",
+        "wo": "2. Klasse",
+        "alter": "15 bis 16 Jahre",
+        "warum": "Umgang mit Geld, Konsum und Schuldenfalle sind Lehrplaninhalte und passen zu „Konsumfallen“ und „Schulden & Geld leihen“."
+      },
+      {
+        "wer": "Lehrkräfte für Rechnungswesen und Recht (Fachschule für wirtschaftliche Berufe)",
+        "wo": "3. Klasse",
+        "alter": "16 bis 17 Jahre",
+        "warum": "Lohnsteuer und Arbeitnehmerveranlagung mit Formularen entsprechen „Steuern in Österreich“ mit der Simulation „Arbeitnehmerveranlagung“."
+      },
+      {
+        "wer": "Lehrkräfte für Recht und Angewandte Mathematik",
+        "wo": "V. Jahrgang HLW",
+        "alter": "18 bis 19 Jahre",
+        "warum": "Kredit, Schulden und Vorsorge sind rechnerisch und rechtlich verankert und passen zu „Schulden & Geld leihen“ und „Altersvorsorge“."
+      }
+    ],
+    "fahrplan": [
+      {
+        "schuljahr": "2026/27",
+        "gilt": "Es gilt weiter der Lehrplan BGBl. II Nr. 340/2015 idF BGBl. II Nr. 250/2021 (Anlage A5 HLW, Anlage A3 Fachschule), in allen Jahrgängen und Klassen.",
+        "empfehlung": "Fachschule, 2. Klasse, Betriebswirtschaft: „Konsumfallen“ mit dem „Konsumfallen-Parcours“ und dem Übungsblatt „Gleich viel Geld, anderes Gefühl“.",
+        "beleg": {
+          "titel": "Lehrpläne der humanberuflichen Schulen, BGBl. II Nr. 340/2015 idF BGBl. II Nr. 250/2021, Anlagen A3 und A5",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235022/NOR40235022.pdf"
+        }
+      },
+      {
+        "schuljahr": "2027/28",
+        "gilt": "Der Lehrplan gilt weiter in allen Jahrgängen und Klassen. Die Lehrplanentwicklung der Wirtschaftlichen Berufe läuft: Rückmeldungen der Schulen sollen bis Anfang 2027 eingearbeitet werden; ein Begutachtungsentwurf liegt im RIS mit Stand 16.12.2026 noch nicht vor.",
+        "empfehlung": "Fachschule, 3. Klasse, Rechnungswesen: „Steuern in Österreich“ mit der Simulation „Arbeitnehmerveranlagung“ und dem Übungsblatt „Von brutto zu frei verfügbar, und wofür das Geld weggeht“, aufbauend auf dem Konsumthema der 2. Klasse.",
+        "beleg": {
+          "titel": "HUM, Lehrplanentwicklung Wirtschaftliche Berufe",
+          "url": "https://www.hum.at/index.php/aktuelle-lehrplanentwicklung/lehrplanentwicklung-wirtschaftliche-berufe"
+        }
+      },
+      {
+        "schuljahr": "2028/29",
+        "gilt": "Der Lehrplan gilt weiter, bis ein neuer Lehrplan kundgemacht ist. Ab wann und in welchen Jahrgängen er gilt, legt die Verordnung fest.",
+        "empfehlung": "HLW, IV. Jahrgang, Betriebswirtschaft und Projektmanagement: „Versicherungen verstehen“ mit dem „Versicherungs-Entscheider“ und dem Übungsblatt „Eine Haushalts- und Haftpflichtversicherung lesen“.",
+        "beleg": {
+          "titel": "Lehrpläne der humanberuflichen Schulen, BGBl. II Nr. 340/2015 idF BGBl. II Nr. 250/2021, Anlagen A3 und A5",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235022/NOR40235022.pdf"
+        }
+      },
+      {
+        "schuljahr": "2029/30",
+        "gilt": "Der Lehrplan gilt weiter, bis ein neuer Lehrplan kundgemacht ist.",
+        "empfehlung": "HLW, IV. Jahrgang, Anlageformen und Börsen: „Investieren“ mit „Aktienmarkt-Langläufer“ und dem Übungsblatt „Begleitblatt zum Börsespiel: Fachwörter und Wertschwankungen“, aufbauend auf Versicherungen aus dem Vorjahr.",
+        "beleg": {
+          "titel": "Lehrpläne der humanberuflichen Schulen, BGBl. II Nr. 340/2015 idF BGBl. II Nr. 250/2021, Anlagen A3 und A5",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235022/NOR40235022.pdf"
+        }
+      },
+      {
+        "schuljahr": "2030/31",
+        "gilt": "Der Lehrplan gilt weiter, bis ein neuer Lehrplan kundgemacht ist.",
+        "empfehlung": "HLW, V. Jahrgang, Recht: „Schulden & Geld leihen“ mit der „Kredit-Falle“ und dem Übungsblatt „Theresas Überblick: was bleibt am Monatsende?“, aufbauend auf Geldanlage und Vorsorge aus dem IV. Jahrgang.",
+        "beleg": {
+          "titel": "Lehrpläne der humanberuflichen Schulen, BGBl. II Nr. 340/2015 idF BGBl. II Nr. 250/2021, Anlagen A3 und A5",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235022/NOR40235022.pdf"
+        }
+      }
+    ]
+  },
+  {
+    "schultyp_id": "tourismus",
+    "kernpunkte": [
+      "Finanzbildung steht in der HLT im III. Jahrgang in Betriebs- und Volkswirtschaft (Versicherungen, Haushaltsplan, Börsen) und im II. Jahrgang in Rechnungswesen (Lohnzettel, Arbeitnehmerveranlagung).",
+      "In Hotel- und Tourismusfachschule deckt die 3. Klasse Schulden, Geldanlage, Versicherungen und Steuern ab, die 2. Klasse den Lohn- und Gehaltszettel.",
+      "Der Lehrplan BGBl. II Nr. 340/2015 idF BGBl. II Nr. 250/2021 gilt 2026/27 in allen Jahrgängen und Klassen.",
+      "Das Bildungsministerium kündigte am 12.06.2026 neue Lehrpläne für die touristischen Schulen ab 2027/28 an, darunter den Gegenstand Wirtschaft, Finanzmanagement und unternehmerisches Handeln.",
+      "Bis zur Kundmachung bleibt der geltende Lehrplan die Grundlage, auf der Skills-UP! Versicherungen, Gehalt, Steuern und Geldanlage lehrplannah abdeckt."
+    ],
+    "fuer_wen": [
+      {
+        "wer": "Lehrkräfte für Betriebs- und Volkswirtschaft (HLT)",
+        "wo": "III. Jahrgang",
+        "alter": "16 bis 17 Jahre",
+        "warum": "Versicherungen, Haushaltsplan, Geldanlage und Börsen stehen im Lehrplan und passen zu „Versicherungen verstehen“, „Finanzplanung“ und „Investieren“."
+      },
+      {
+        "wer": "Lehrkräfte für Rechnungswesen und Controlling (HLT)",
+        "wo": "II. Jahrgang",
+        "alter": "15 bis 16 Jahre",
+        "warum": "Lohn- und Gehaltszettel sowie Arbeitnehmerveranlagung sind wörtlich Lehrplaninhalt und entsprechen „Gehalt & Einkommen“ und „Steuern in Österreich“."
+      },
+      {
+        "wer": "Lehrkräfte für Betriebs- und Volkswirtschaft, Rechnungswesen und Recht (Hotelfachschule, Tourismusfachschule)",
+        "wo": "3. Klasse",
+        "alter": "16 bis 17 Jahre",
+        "warum": "Schulden, Sparen, Versicherungen und Steuern bilden einen geschlossenen Block, abgedeckt durch „Schulden & Geld leihen“, „Sparen & Geldentscheidungen“ und „Versicherungen verstehen“."
+      },
+      {
+        "wer": "Lehrkräfte für Rechnungswesen (Hotelfachschule, Tourismusfachschule)",
+        "wo": "2. Klasse",
+        "alter": "15 bis 16 Jahre",
+        "warum": "Der Lohn- und Gehaltszettel wird mit „Gehalt & Einkommen“ und dem Übungsblatt „Die erste Lohnabrechnung lesen“ nah am Lehrplan geübt."
+      }
+    ],
+    "fahrplan": [
+      {
+        "schuljahr": "2026/27",
+        "gilt": "Der Lehrplan BGBl. II Nr. 340/2015 idF BGBl. II Nr. 250/2021 (Anlagen B1, B2, B3) gilt in allen Jahrgängen und Klassen.",
+        "empfehlung": "HLT, II. Jahrgang, Rechnungswesen und Controlling: „Gehalt & Einkommen“ mit der Simulation „Gehaltsverhandlung“ und dem Übungsblatt „Die erste Lohnabrechnung lesen“.",
+        "beleg": {
+          "titel": "Lehrpläne der humanberuflichen Schulen, BGBl. II Nr. 340/2015 idF BGBl. II Nr. 250/2021, Anlagen B1, B2 und B3",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235035/NOR40235035.pdf"
+        }
+      },
+      {
+        "schuljahr": "2027/28",
+        "gilt": "Laut Ankündigung des Bildungsministeriums vom 12.06.2026 treten mit 2027/28 neue Lehrpläne für HLT und Fachschulen in Kraft, mit dem Gegenstand Wirtschaft, Finanzmanagement und unternehmerisches Handeln. Kundgemacht ist der neue Lehrplan mit Stand 16.12.2026 noch nicht; bis dahin gilt der Lehrplan 2015.",
+        "empfehlung": "HLT, III. Jahrgang, Betriebs- und Volkswirtschaft: „Versicherungen verstehen“ mit dem „Versicherungs-Entscheider“ und dem Übungsblatt „Eine Haushalts- und Haftpflichtversicherung lesen“. Die Klasse knüpft an den Gehaltszettel aus dem II. Jahrgang an.",
+        "beleg": {
+          "titel": "Aussendung des Bildungsministeriums vom 12.06.2026: neue Lehrpläne für die touristischen Schulen ab 2027/28",
+          "url": "https://www.ots.at/presseaussendung/OTS_20260612_OTS0097/zukunftsfitte-ausbildung-fuer-das-tourismusland-oesterreich-neue-lehrplaene-fuer-die-touristischen-schulen-ab-2027"
+        }
+      },
+      {
+        "schuljahr": "2028/29",
+        "gilt": "Welche Jahrgänge nach dem neuen Lehrplan unterrichtet werden, legt die Verordnung fest. Für alle anderen gilt der Lehrplan 2015 weiter.",
+        "empfehlung": "HLT, III. Jahrgang, Haushaltsplan: „Finanzplanung“ mit der Simulation „Erste eigene Wohnung“ und dem Übungsblatt „Zwölf Monate vorausdenken“, aufbauend auf Versicherungen aus dem Vorjahr.",
+        "beleg": {
+          "titel": "Aussendung des Bildungsministeriums vom 12.06.2026: neue Lehrpläne für die touristischen Schulen ab 2027/28",
+          "url": "https://www.ots.at/presseaussendung/OTS_20260612_OTS0097/zukunftsfitte-ausbildung-fuer-das-tourismusland-oesterreich-neue-lehrplaene-fuer-die-touristischen-schulen-ab-2027"
+        }
+      },
+      {
+        "schuljahr": "2029/30",
+        "gilt": "Für Jahrgänge, die der neue Lehrplan noch nicht erreicht, gilt der Lehrplan 2015 weiter. Maßgeblich ist die Kundmachung im RIS.",
+        "empfehlung": "HLT, III. Jahrgang, Geldanlage und Börsen: „Investieren“ mit „Aktienmarkt-Langläufer“ und dem Übungsblatt „Begleitblatt zum Börsespiel: Fachwörter und Wertschwankungen“, aufbauend auf dem Haushaltsplan des Vorjahres.",
+        "beleg": {
+          "titel": "Lehrpläne der humanberuflichen Schulen, BGBl. II Nr. 340/2015 idF BGBl. II Nr. 250/2021, Anlagen B1, B2 und B3",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235035/NOR40235035.pdf"
+        }
+      },
+      {
+        "schuljahr": "2030/31",
+        "gilt": "Für Jahrgänge, die der neue Lehrplan noch nicht erreicht, gilt der Lehrplan 2015 weiter. Maßgeblich ist die Kundmachung im RIS.",
+        "empfehlung": "Hotelfachschule und Tourismusfachschule, 3. Klasse: „Schulden & Geld leihen“ mit der „Kredit-Falle“ und den Übungsblättern „Was kostet geliehenes Geld?“ und „Theresas Überblick: was bleibt am Monatsende?“. HLT, V. Jahrgang, Recht, setzt das fort.",
+        "beleg": {
+          "titel": "Lehrpläne der humanberuflichen Schulen, BGBl. II Nr. 340/2015 idF BGBl. II Nr. 250/2021, Anlagen B1, B2 und B3",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235033/NOR40235033.pdf"
+        }
+      }
+    ]
+  },
+  {
+    "schultyp_id": "bafep",
+    "kernpunkte": [
+      "Finanzbildung gehört an BAfEP und BASOP zum Unterrichtsprinzip Wirtschaftserziehung und Verbraucherbildung und steht in Geografie und Wirtschaftskunde, Ethik, Informatik und Recht.",
+      "Am dichtesten passt der III. Jahrgang in Geografie und Wirtschaftskunde mit Steuer- und Budgetpolitik, Konsumverhalten und Sozialpartnerschaft.",
+      "Die BASOP bietet mit Konsumverhalten im IV. Jahrgang und Arbeitgeber- und Arbeitnehmerrecht im V. Jahrgang viele Anknüpfungspunkte.",
+      "Der Lehrplan BAfEP in der Fassung BGBl. II Nr. 121/2023 gilt seit 2025/26 in allen fünf Jahrgängen, der Lehrplan BASOP (BGBl. II Nr. 250/2021) ebenso.",
+      "Bis zur Kundmachung im RIS bleiben diese Lehrpläne die Grundlage; Skills-UP! lässt sich Jahr für Jahr an die Jahrgänge anlegen."
+    ],
+    "fuer_wen": [
+      {
+        "wer": "Lehrkräfte für Geografie und Wirtschaftskunde",
+        "wo": "III. Jahrgang BAfEP und BASOP",
+        "alter": "16 bis 17 Jahre",
+        "warum": "Steuer- und Budgetpolitik, Konsumverhalten und Sozialpartnerschaft passen zu „Steuern in Österreich“, „Konsumfallen“ und „Gehalt & Einkommen“."
+      },
+      {
+        "wer": "Lehrkräfte für Geografie und Wirtschaftskunde",
+        "wo": "IV. Jahrgang BASOP",
+        "alter": "17 bis 18 Jahre",
+        "warum": "Das eigene Konsumverhalten ist ein Ziel des Lehrplans und lässt sich mit „Konsumfallen“ und dem „Konsumfallen-Parcours“ bearbeiten."
+      },
+      {
+        "wer": "Lehrkräfte für Sozialmanagement und Recht (BASOP)",
+        "wo": "V. Jahrgang",
+        "alter": "18 bis 19 Jahre",
+        "warum": "Arbeitgeber- und Arbeitnehmerrecht entspricht „Gehalt & Einkommen“ mit dem Übungsblatt „Kollektivvertrag-Detektiv: Arbeitszeit und Überstunden“."
+      },
+      {
+        "wer": "Alle Lehrkräfte (Unterrichtsprinzip Wirtschaftserziehung und Verbraucherbildung)",
+        "wo": "I. Jahrgang",
+        "alter": "14 bis 15 Jahre",
+        "warum": "Das Unterrichtsprinzip gilt in allen Gegenständen; „Bankkonten in Österreich“, „Finfluencer in Österreich“ und „Phishing & Finanzbetrug“ bieten dafür fertige Bausteine."
+      }
+    ],
+    "fahrplan": [
+      {
+        "schuljahr": "2026/27",
+        "gilt": "Es gilt weiter der Lehrplan BAfEP (BGBl. II Nr. 204/2016, Anlage 1 idF BGBl. II Nr. 121/2023; I. bis III. Jahrgang seit 2023/24, IV. seit 2024/25, V. seit 2025/26 aufsteigend in Kraft) und der Lehrplan BASOP (Anlage 2 idF BGBl. II Nr. 250/2021), in allen Jahrgängen.",
+        "empfehlung": "I. Jahrgang, Unterrichtsprinzip Wirtschaftserziehung: „Bankkonten in Österreich“ mit der „Bank-Simulation“ und dem Übungsblatt „Zehn Fragen, bevor du ein Konto eröffnest“.",
+        "beleg": {
+          "titel": "Lehrpläne BAfEP und BASOP 2016, BGBl. II Nr. 204/2016, Anlage 1 idF BGBl. II Nr. 121/2023, § 3 Inkrafttreten",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Bundesnormen&Dokumentnummer=NOR40252441"
+        }
+      },
+      {
+        "schuljahr": "2027/28",
+        "gilt": "Es gilt weiter der Lehrplan BAfEP (BGBl. II Nr. 204/2016, Anlage 1 idF BGBl. II Nr. 121/2023; I. bis III. Jahrgang seit 2023/24, IV. seit 2024/25, V. seit 2025/26 aufsteigend in Kraft) und der Lehrplan BASOP (Anlage 2 idF BGBl. II Nr. 250/2021), in allen Jahrgängen. Die Überarbeitung der sozialberuflichen Schulen ist laut HUM angekündigt; ein Termin wird dort nicht genannt.",
+        "empfehlung": "II. Jahrgang, Grundlagen der Informatik und Medien: „Phishing & Finanzbetrug“ mit dem „Phishing-Postfach“ und dem Übungsblatt „Täuschend echte Nachricht“, aufbauend auf dem Bankkonto-Thema des I. Jahrgangs.",
+        "beleg": {
+          "titel": "HUM, Lehrplanentwicklung (Überarbeitung sozialberuflicher Schulen angekündigt)",
+          "url": "https://www.hum.at/index.php/aktuelle-lehrplanentwicklung"
+        }
+      },
+      {
+        "schuljahr": "2028/29",
+        "gilt": "Es gilt weiter der Lehrplan BAfEP (BGBl. II Nr. 204/2016, Anlage 1 idF BGBl. II Nr. 121/2023; I. bis III. Jahrgang seit 2023/24, IV. seit 2024/25, V. seit 2025/26 aufsteigend in Kraft) und der Lehrplan BASOP (Anlage 2 idF BGBl. II Nr. 250/2021), in allen Jahrgängen.",
+        "empfehlung": "III. Jahrgang, Geografie und Wirtschaftskunde: „Steuern in Österreich“ mit der Simulation „Arbeitnehmerveranlagung“ und dem Übungsblatt „Von brutto zu frei verfügbar, und wofür das Geld weggeht“, aufbauend auf Datenschutz und Betrug aus dem II. Jahrgang.",
+        "beleg": {
+          "titel": "Lehrpläne BAfEP und BASOP 2016, BGBl. II Nr. 204/2016, Anlage 1 idF BGBl. II Nr. 121/2023, § 3 Inkrafttreten",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Bundesnormen&Dokumentnummer=NOR40252443"
+        }
+      },
+      {
+        "schuljahr": "2029/30",
+        "gilt": "Es gilt weiter der Lehrplan BAfEP (BGBl. II Nr. 204/2016, Anlage 1 idF BGBl. II Nr. 121/2023; I. bis III. Jahrgang seit 2023/24, IV. seit 2024/25, V. seit 2025/26 aufsteigend in Kraft) und der Lehrplan BASOP (Anlage 2 idF BGBl. II Nr. 250/2021), in allen Jahrgängen.",
+        "empfehlung": "IV. Jahrgang, Geografie und Wirtschaftskunde: „Investieren“ mit „Aktienmarkt-Langläufer“ und dem Übungsblatt „Begleitblatt zum Börsespiel: Fachwörter und Wertschwankungen“; an der BASOP zusätzlich „Konsumfallen“.",
+        "beleg": {
+          "titel": "Lehrpläne BAfEP und BASOP 2016, BGBl. II Nr. 204/2016, Anlage 1 idF BGBl. II Nr. 121/2023, § 3 Inkrafttreten",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Bundesnormen&Dokumentnummer=NOR40252443"
+        }
+      },
+      {
+        "schuljahr": "2030/31",
+        "gilt": "Es gilt weiter der Lehrplan BAfEP (BGBl. II Nr. 204/2016, Anlage 1 idF BGBl. II Nr. 121/2023; I. bis III. Jahrgang seit 2023/24, IV. seit 2024/25, V. seit 2025/26 aufsteigend in Kraft) und der Lehrplan BASOP (Anlage 2 idF BGBl. II Nr. 250/2021), in allen Jahrgängen.",
+        "empfehlung": "V. Jahrgang, Organisation, Management und Recht (BAfEP) und Sozialmanagement und Recht (BASOP): „Gehalt & Einkommen“ mit „Gehaltsverhandlung“ und dem Übungsblatt „Kollektivvertrag-Detektiv: Arbeitszeit und Überstunden“; an der BAfEP zusätzlich „Versicherungen verstehen“.",
+        "beleg": {
+          "titel": "Lehrpläne BAfEP und BASOP 2016, BGBl. II Nr. 204/2016, Anlage 1 idF BGBl. II Nr. 121/2023, § 3 Inkrafttreten",
+          "url": "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=Bundesnormen&Dokumentnummer=NOR40252443"
+        }
+      }
+    ]
+  },
+  {
+    "schultyp_id": "pts",
+    "kernpunkte": [
+      "Politische Bildung, Wirtschaft und Ökologie verlangt Haushaltsführung, Zahlungsarten und Versicherungen; Skills-UP! deckt Haushaltsführung und Versicherungen voll ab.",
+      "Im Cluster Dienstleistungen stehen Umgang mit Geld, Bankdienstleistungen und private Haushaltsplanung im Lehrplan, dazu passen Schulden, Bankkonten und Finanzplanung.",
+      "Anlage 1/PTS gilt seit 1. November 2024, die Fassung BGBl. II Nr. 178/2025 seit 1. September 2025; bis 2030/31 gilt der Lehrplan laut RIS weiter.",
+      "Die Simulationen „Erste eigene Wohnung“ und „Mission Führerschein“ bereiten Jugendliche der 9. Schulstufe auf die ersten Geldentscheidungen als Lehrling vor."
+    ],
+    "fuer_wen": [
+      {
+        "wer": "Lehrkräfte für Politische Bildung, Wirtschaft und Ökologie",
+        "wo": "9. Schulstufe, alle Fachbereiche",
+        "alter": "14 bis 15 Jahre",
+        "warum": "Haushaltsführung und Versicherungsformen sind Lehrstoff; Finanzplanung und Versicherungen verstehen decken beides voll ab."
+      },
+      {
+        "wer": "Lehrkräfte für Betriebswirtschaftliche Grundlagen",
+        "wo": "9. Schulstufe, Fachbereiche des Clusters Dienstleistungen",
+        "alter": "14 bis 15 Jahre",
+        "warum": "Schuldenfalle und Bankdienstleistungen stehen im Lehrplan; Schulden & Geld leihen und Bankkonten in Österreich passen voll dazu."
+      },
+      {
+        "wer": "Lehrkräfte für Buchführung und Wirtschaftsrechnen",
+        "wo": "9. Schulstufe, Fachbereiche des Clusters Dienstleistungen",
+        "alter": "14 bis 15 Jahre",
+        "warum": "Die private Haushaltsplanung mit Einnahmen und Ausgaben deckt Finanzplanung voll ab, samt „Erste eigene Wohnung“ und „Mission Führerschein“."
+      },
+      {
+        "wer": "Lehrkräfte für Digitale Grundbildung",
+        "wo": "9. Schulstufe",
+        "alter": "14 bis 15 Jahre",
+        "warum": "Betrugsschutz und Social Media sind Lehrstoff; Phishing & Finanzbetrug und Finfluencer in Österreich liefern dafür Szenarien aus dem Alltag."
+      }
+    ],
+    "fahrplan": [
+      {
+        "schuljahr": "2026/27",
+        "gilt": "Anlage 1/PTS gilt in der Fassung BGBl. II Nr. 178/2025 (seit 1. September 2025) für die 9. Schulstufe.",
+        "empfehlung": "In Politische Bildung, Wirtschaft und Ökologie startet die Klasse mit dem Modul Finanzplanung, der Simulation „Erste eigene Wohnung“ und dem Übungsblatt „Eine Woche voller kleiner Ausgaben“.",
+        "beleg": {
+          "titel": "Lehrplan der Polytechnischen Schule, Anlage 1/PTS (BGBl. II Nr. 298/2024)",
+          "url": "https://ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2024_II_298/BGBLA_2024_II_298.pdf"
+        }
+      },
+      {
+        "schuljahr": "2027/28",
+        "gilt": "Der Lehrplan gilt weiter; laut RIS (Fassung 16.12.2026) und BMB-Seite zu Begutachtungsentwürfen ist dazu keine Änderung kundgemacht und kein Entwurf veröffentlicht. ",
+        "empfehlung": "Aufbauend auf der Haushaltsführung folgt das Modul Bankkonten in Österreich mit der „Bank-Simulation“ und dem Übungsblatt „Zehn Fragen, bevor du ein Konto eröffnest“, passend zu den Zahlungsarten.",
+        "beleg": {
+          "titel": "RIS Bundesrecht konsolidiert, Lehrplan der Polytechnischen Schule, Fassung 16.12.2026",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010046"
+        }
+      },
+      {
+        "schuljahr": "2028/29",
+        "gilt": "Der Lehrplan gilt weiter; laut RIS (Fassung 16.12.2026) und BMB-Seite zu Begutachtungsentwürfen ist dazu keine Änderung kundgemacht und kein Entwurf veröffentlicht. ",
+        "empfehlung": "Im Cluster Dienstleistungen behandelt Betriebswirtschaftliche Grundlagen die Schuldenfalle mit dem Modul Schulden & Geld leihen, der Simulation „Kredit-Falle“ und dem Übungsblatt „Theresas Überblick: was bleibt am Monatsende?“",
+        "beleg": {
+          "titel": "RIS Bundesrecht konsolidiert, Lehrplan der Polytechnischen Schule, Fassung 16.12.2026",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010046"
+        }
+      },
+      {
+        "schuljahr": "2029/30",
+        "gilt": "Der Lehrplan gilt weiter; laut RIS (Fassung 16.12.2026) und BMB-Seite zu Begutachtungsentwürfen ist dazu keine Änderung kundgemacht und kein Entwurf veröffentlicht. ",
+        "empfehlung": "In Politische Bildung, Wirtschaft und Ökologie vertieft das Modul Versicherungen verstehen mit dem „Versicherungs-Entscheider“ und dem Übungsblatt „Eine Haushalts- und Haftpflichtversicherung lesen“ den Nutzen von Versicherungen.",
+        "beleg": {
+          "titel": "RIS Bundesrecht konsolidiert, Lehrplan der Polytechnischen Schule, Fassung 16.12.2026",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010046"
+        }
+      },
+      {
+        "schuljahr": "2030/31",
+        "gilt": "Der Lehrplan gilt weiter; laut RIS (Fassung 16.12.2026) und BMB-Seite zu Begutachtungsentwürfen ist dazu keine Änderung kundgemacht und kein Entwurf veröffentlicht. ",
+        "empfehlung": "Kaufentscheidungen und Werbung lassen sich mit dem Modul Konsumfallen, dem „Konsumfallen-Parcours“ und dem Übungsblatt „Dark Patterns aufdecken“ in Politische Bildung, Wirtschaft und Ökologie bearbeiten.",
+        "beleg": {
+          "titel": "RIS Bundesrecht konsolidiert, Lehrplan der Polytechnischen Schule, Fassung 16.12.2026",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010046"
+        }
+      }
+    ]
+  },
+  {
+    "schultyp_id": "berufsschule",
+    "kernpunkte": [
+      "Politische Bildung (80 Stunden) und Angewandte Wirtschaftslehre stehen in allen 210 geltenden Rahmenlehrplänen und bilden den Rahmen für Finanzbildung in der Berufsschule.",
+      "Bei 146 Rahmenlehrplänen ist der Lehrstoff wortgleich: Lohnabrechnung, Arbeitnehmerveranlagung, Haushaltsplanung, Entschuldung, Wohnraum, Verträge und Versicherungen.",
+      "Die Neufassung der allgemeinen Teile (BGBl. II Nr. 296/2023) steigt klassenweise auf und erreicht 2026/27 mit der 4. Klasse alle Lehrjahre der geprüften Lehrberufe.",
+      "Die Bildungsdirektionen verteilen den Lehrstoff auf die Lehrjahre; Gehalt & Einkommen, Steuern in Österreich und Schulden & Geld leihen passen wörtlich zu den Lehrplanzielen."
+    ],
+    "fuer_wen": [
+      {
+        "wer": "Lehrkräfte für Angewandte Wirtschaftslehre",
+        "wo": "1. Lehrjahr, Lehrplanziel eigene Lohnabrechnung kontrollieren",
+        "alter": "ab etwa 15 Jahren",
+        "warum": "Gehalt & Einkommen mit dem Übungsblatt „Die erste Lohnabrechnung lesen“ trifft das Lehrplanziel voll, passend zur ersten Abrechnung im Betrieb."
+      },
+      {
+        "wer": "Lehrkräfte für Angewandte Wirtschaftslehre",
+        "wo": "2. und 3. Lehrjahr, Haushaltsplanung, Wohnraum und Entschuldung",
+        "alter": "16 bis 18 Jahre",
+        "warum": "Finanzplanung mit „Erste eigene Wohnung“ und Schulden & Geld leihen decken Haushaltsplanung und Entschuldung voll ab, wenn Lehrlinge den eigenen Haushalt planen."
+      },
+      {
+        "wer": "Lehrkräfte für Politische Bildung",
+        "wo": "alle Lehrjahre, 80 Stunden in allen Lehrberufen",
+        "alter": "ab etwa 15 Jahren",
+        "warum": "Der Generationenvertrag ist Lehrstoff; Altersvorsorge mit dem „Altersvorsorge-Simulator“ deckt ihn voll ab und zeigt Lehrlingen den Wert früher Vorsorge."
+      },
+      {
+        "wer": "Lehrkräfte für Angewandte Wirtschaftslehre und Projektpraktikum im Einzelhandel und bei Bürokaufleuten",
+        "wo": "Lehrberufe Einzelhandel und Bürokaufmann/Bürokauffrau, nach Landeslehrplan",
+        "alter": "ab etwa 15 Jahren",
+        "warum": "Spar- und Finanzierungsformen sowie Entschuldung sind Lehrstoff; Sparen & Geldentscheidungen und Schulden & Geld leihen mit „Spar-Rechner“ und „Kredit-Falle“ decken sie voll ab."
+      }
+    ],
+    "fahrplan": [
+      {
+        "schuljahr": "2026/27",
+        "gilt": "Der Lehrplan 2016 gilt in der Fassung BGBl. II Nr. 296/2023; die neuen allgemeinen Teile erreichen 2026/27 die 4. Klasse, bei 3,5- und 4-jährigen Lehrberufen wie Elektrotechnik und Kraftfahrzeugtechnik ab 1. September 2026.",
+        "empfehlung": "Im 1. Lehrjahr beginnt Angewandte Wirtschaftslehre mit dem Modul Gehalt & Einkommen, der Gehaltsverhandlung und dem Übungsblatt „Die erste Lohnabrechnung lesen“.",
+        "beleg": {
+          "titel": "Lehrplan 2016 Berufsschulen, § 6 Inkrafttreten (BGBl. II Nr. 296/2023)",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256031/NOR40256031.html"
+        }
+      },
+      {
+        "schuljahr": "2027/28",
+        "gilt": "Der Lehrplan 2016 gilt weiter; seit BGBl. II Nr. 296/2023 ist laut RIS (Stand 16.12.2026) keine weitere Änderung der Rahmenlehrpläne kundgemacht. Die Bildungsdirektionen können Inkrafttretenstermine um bis zu ein Jahr verschieben (§ 6 Abs. 1).",
+        "empfehlung": "Darauf baut das Modul Steuern in Österreich auf: Die Simulation „Arbeitnehmerveranlagung“ und das Übungsblatt „Von brutto zu frei verfügbar, und wofür das Geld weggeht“ führen durch die Veranlagung online.",
+        "beleg": {
+          "titel": "BMB, Neue Lehrpläne, Begutachtungsentwürfe",
+          "url": "https://www.bmb.gv.at/Themen/schule/schulrecht/erk/lp_neu_begut.html"
+        }
+      },
+      {
+        "schuljahr": "2028/29",
+        "gilt": "Der Lehrplan 2016 gilt weiter; seit BGBl. II Nr. 296/2023 ist laut RIS (Stand 16.12.2026) keine weitere Änderung der Rahmenlehrpläne kundgemacht. Neue Rahmenlehrpläne einzelner Lehrberufe erscheinen als Änderung dieser Verordnung im RIS; Stand 16.12.2026 liegt dazu keine vor.",
+        "empfehlung": "Im 2. oder 3. Lehrjahr passt das Modul Finanzplanung mit der Simulation „Erste eigene Wohnung“ und dem Übungsblatt „Zwölf Monate vorausdenken“ zu Haushaltsplanung und Wohnraumbeschaffung.",
+        "beleg": {
+          "titel": "Lehrplan 2016 Berufsschulen, § 6 Inkrafttreten (BGBl. II Nr. 296/2023)",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256031/NOR40256031.html"
+        }
+      },
+      {
+        "schuljahr": "2029/30",
+        "gilt": "Der Lehrplan 2016 gilt weiter; seit BGBl. II Nr. 296/2023 ist laut RIS (Stand 16.12.2026) keine weitere Änderung der Rahmenlehrpläne kundgemacht. ",
+        "empfehlung": "Das Modul Schulden & Geld leihen mit der Simulation „Kredit-Falle“ und dem Übungsblatt „Was kostet geliehenes Geld?“ behandelt Entschuldung und Privatkonkurs, die in allen 210 Rahmenlehrplänen stehen.",
+        "beleg": {
+          "titel": "Lehrplan 2016 Berufsschulen, § 6 Inkrafttreten (BGBl. II Nr. 296/2023)",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256031/NOR40256031.html"
+        }
+      },
+      {
+        "schuljahr": "2030/31",
+        "gilt": "Der Lehrplan 2016 gilt weiter; seit BGBl. II Nr. 296/2023 ist laut RIS (Stand 16.12.2026) keine weitere Änderung der Rahmenlehrpläne kundgemacht. ",
+        "empfehlung": "Das Modul Versicherungen verstehen mit dem „Versicherungs-Entscheider“ und dem Übungsblatt „Metes Unfall: Fremdschaden und Eigenschaden trennen“ schließt Angewandte Wirtschaftslehre ab; in Politische Bildung passt der „Altersvorsorge-Simulator“.",
+        "beleg": {
+          "titel": "Lehrplan 2016 Berufsschulen, § 6 Inkrafttreten (BGBl. II Nr. 296/2023)",
+          "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256031/NOR40256031.html"
+        }
+      }
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import SchulPage from '@/components/SchulPage'
+import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
   title: 'Finanzbildung HAK & HAS Österreich | Skills-UP! lehrplankonform',
@@ -44,33 +45,7 @@ export default function HakPage() {
       icon={icon}
       lehrerProblem="Meine Klasse kann Jahresabschlüsse lesen, aber viele wissen nicht, was nach Abzug auf ihrem eigenen Lohnzettel stehen wird."
       intro="An der HAK gehört wirtschaftliches Denken zum Alltag. Aber der Sprung vom Betrieb zum persönlichen Haushalt fehlt oft. Skills-UP! macht genau diesen Schritt: Die Inhalte aus BWL und RW werden zu echten Alltagsentscheidungen, für Jugendliche, die das bald selbst erleben werden."
-      lehrplanPassung={[
-        {
-          fach: 'Betriebswirtschaft',
-          kontext: 'Haushaltsplanung als Spiegel der Unternehmensplanung: Fixkosten, variable Kosten, Liquidität, dieselben Konzepte, andere Perspektive. Skills-UP! macht BWL-Inhalte persönlich und damit unvergesslich.',
-        },
-        {
-          fach: 'Rechnungswesen',
-          kontext: 'Was auf dem Lohnzettel steht, wie Abgaben berechnet werden, was Netto und Brutto bedeuten, das ist Rechnungswesen in der Praxis. Skills-UP! bringt das lebendige Zahlenbeispiel in die Stunde.',
-        },
-        {
-          fach: 'Volkswirtschaft',
-          kontext: 'Konsum, Kredit, Zinsen, Inflation. VWL-Theorie trifft in Skills-UP! auf echte Entscheidungen. Die Jugendlichen verstehen makroökonomische Zusammenhänge durch ihre eigene Lebenssituation.',
-        },
-        {
-          fach: 'Projektunterricht',
-          kontext: 'Skills-UP! ist ideal als eigenständiges Projekt: "Mein Finanzplan für die ersten zwei Jahre nach der HAK", strukturiert, digital begleitet, mit Zertifikat am Ende.',
-        },
-        {
-          fach: 'Economic & Financial Literacy',
-          badge: 'Lehrplanentwurf 2027',
-          kontext: 'Der Lehrplanentwurf der HAK sieht dafür ein eigenes Fach mit je zwei Wochenstunden im III. und IV. Jahrgang vor, aufsteigend ab 2027/28 und damit im III. Jahrgang ab 2029/30. Finanzkompetenz ist Grundlage für alle Erwachsenen. Kontoführung, Budgetplanung, Kreditentscheidungen, Vorsorge: Skills-UP! vermittelt das, was im Leben danach wirklich gebraucht wird.',
-        },
-        {
-          fach: 'Kommunikation & Präsentation',
-          kontext: 'Die Jugendlichen präsentieren ihre Finanzpläne, diskutieren Entscheidungen, begründen Strategien, ideal für KoP-Stunden mit realem Inhalt.',
-        },
-      ]}
+      lehrplan={['hak', 'has'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Szenario aufmachen',

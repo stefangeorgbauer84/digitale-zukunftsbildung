@@ -10,6 +10,8 @@ import VideoSection from '@/components/VideoSection'
 import BunnyVideoSektion, { type BunnyVideo } from '@/components/BunnyVideoSektion'
 import LernzieleTeaser from '@/components/LernzieleTeaser'
 import ContactForm from '@/components/ContactForm'
+import LehrplanKurz from '@/components/LehrplanKurz'
+import type { Kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export interface UnterrichtsEinheit {
   schritt: string
@@ -63,11 +65,8 @@ export interface SchulPageProps {
   lehrplanFach: string
   lehrerProblem: string
   intro: string
-  lehrplanPassung: {
-    fach: string
-    kontext: string
-    badge?: string
-  }[]
+  /** Lehrplan-Auszug je Schulform aus dem Lehrplanmapping (PROJ-5), mehrere als Reiter. */
+  lehrplan: Kurzfassung[]
   unterrichtsEinheiten: UnterrichtsEinheit[]
   module: Modul[]            // Passende Lernmodule für diesen Schultyp
   simulationen: Simulation[] // Passende Simulationen für diesen Schultyp
@@ -104,7 +103,7 @@ const arrowIcon = (
 export default function SchulPage({
   name, kurzname, gradient, farbe, farbeHell,
   schulstufen, lehrplanFach, lehrerProblem, intro,
-  lehrplanPassung, unterrichtsEinheiten, module, simulationen, themen,
+  lehrplan, unterrichtsEinheiten, module, simulationen, themen,
   features, lehrerZitat, lehrerFoto, gruenderStatement, icon,
   highlightSimulation, lernpfad, kontaktStattMarktplatz, testimonials, verwandteSchultypen, faqs,
 }: SchulPageProps) {
@@ -339,34 +338,8 @@ export default function SchulPage({
         </section>
       )}
 
-      {/* ── Lehrplan-Passung ────────────────────────────────── */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-10">
-            <p className="text-xs font-body font-700 uppercase tracking-widest mb-2" style={{ color: farbe }}>Lehrplan</p>
-            <h2 className="font-heading text-2xl font-bold" style={{ color: '#1a1040' }}>
-              Wo passt Skills-UP! konkret rein?
-            </h2>
-            <p className="font-body text-text-muted text-sm mt-2 max-w-lg mx-auto">
-              Kein extra Fach nötig. Skills-UP! ergänzt bestehende Stunden und Themen, die du ohnehin unterrichtest.
-            </p>
-          </div>
-          <div className={`grid gap-4 ${lehrplanPassung.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
-            {lehrplanPassung.map((lp) => (
-              <div key={lp.fach} className="bg-white rounded-2xl p-5 border-l-4 shadow-sm"
-                style={{ borderColor: farbe }}>
-                <div className="flex items-center justify-between mb-1.5">
-                  <p className="font-heading font-700 text-sm" style={{ color: farbe }}>{lp.fach}</p>
-                  {lp.badge && (
-                    <span className="text-xs font-heading font-700 px-2 py-0.5 rounded-full ml-2 shrink-0" style={{ backgroundColor: farbe + '18', color: farbe }}>{lp.badge}</span>
-                  )}
-                </div>
-                <p className="font-body text-sm text-text-muted leading-relaxed">{lp.kontext}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ── Lehrplan: Zusammenfassung aus dem Lehrplanmapping ── */}
+      <LehrplanKurz teile={lehrplan} farbe={farbe} />
 
       {/* ── Marktplatz CTA Banner ───────────────────────────── */}
       <section className="py-10 bg-white">
@@ -441,7 +414,7 @@ export default function SchulPage({
                     <span className="font-heading font-800 text-lg leading-none" style={{ color: i === 0 || i === unterrichtsEinheiten.length - 1 ? '#fff' : farbe }}>
                       {e.zeitMinuten}
                     </span>
-                    <span className="text-[9px] font-body" style={{ color: i === 0 || i === unterrichtsEinheiten.length - 1 ? 'rgba(255,255,255,0.7)' : `${farbe}99` }}>
+                    <span className="text-[9px] font-body" style={{ color: i === 0 || i === unterrichtsEinheiten.length - 1 ? '#ffffff' : farbe }}>
                       min
                     </span>
                   </div>
@@ -908,7 +881,7 @@ export default function SchulPage({
                           background: isFirst ? farbeHell : '#fafafa',
                         }}>
                         <div>
-                          <p className="font-body text-xs font-700 uppercase tracking-widest mb-1" style={{ color: `${farbe}88` }}>Stufe {i + 1}</p>
+                          <p className="font-body text-xs font-700 uppercase tracking-widest mb-1" style={{ color: farbe }}>Stufe {i + 1}</p>
                           <p className="font-heading font-700 text-lg leading-tight" style={{ color: '#1a1040' }}>{stufe.stufe}</p>
                         </div>
 
@@ -1199,9 +1172,9 @@ export default function SchulPage({
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>, accent: '#6b4db0', bg: '#f3f1f9', headline: 'Top-3 Österreich', detail: 'MEGA Bildungsmillion 2025' },
-              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>, accent: '#2a8a76', bg: '#e6f4f1', headline: 'Nationale Strategie', detail: 'Teil der nationalen Finanzbildungsstrategie' },
+              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>, accent: '#1E6B5B', bg: '#e6f4f1', headline: 'Nationale Strategie', detail: 'Teil der nationalen Finanzbildungsstrategie' },
               { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, accent: '#4a2d8a', bg: '#f3f1f9', headline: 'Gütesiegel', detail: 'Qualitäts-Lern-Apps zertifiziert' },
-              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>, accent: '#2A8A76', bg: '#e6f4f1', headline: 'DSGVO-konform', detail: 'Aus Österreich, für Österreich' },
+              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>, accent: '#1E6B5B', bg: '#e6f4f1', headline: 'DSGVO-konform', detail: 'Aus Österreich, für Österreich' },
             ].map((f) => (
               <div key={f.headline} className="rounded-2xl p-5 flex items-start gap-4" style={{ background: f.bg }}>
                 <div className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: f.accent, color: '#fff' }}>
@@ -1593,7 +1566,7 @@ export default function SchulPage({
                   <p className="font-body text-gray-700 text-sm leading-relaxed flex-1 italic">&ldquo;{t.text}&rdquo;</p>
                   <div>
                     <p className="font-heading font-700 text-sm" style={{ color: '#1a1040' }}>{t.person}</p>
-                    <p className="font-body text-xs text-gray-400 mt-0.5">{t.rolle}{t.schule ? ` · ${t.schule}` : ''}</p>
+                    <p className="font-body text-xs text-text-muted mt-0.5">{t.rolle}{t.schule ? ` · ${t.schule}` : ''}</p>
                   </div>
                 </div>
               ))}

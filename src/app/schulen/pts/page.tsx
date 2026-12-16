@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import SchulPage from '@/components/SchulPage'
+import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
   title: 'Finanzbildung Polytechnische Schule Österreich | Skills-UP! – PTS Berufsorientierung',
@@ -41,24 +42,7 @@ export default function PtsPage() {
       icon={icon}
       lehrerProblem="Viele in meiner Klasse fangen in wenigen Monaten eine Lehre an. Aber sie haben keine Ahnung, was sie mit ihrem ersten Lehrlingsgeld machen sollen, und ich hab kein fertiges Material dafür."
       intro="Die PTS ist die letzte Station vor dem Berufsleben. Genau hier sitzt Skills-UP! perfekt: Die Module treffen Jugendliche in dem Moment, wo Finanzkompetenz plötzlich keine Schulübung mehr ist, sondern echte Lebensrealität, die in Wochen beginnt. Der Unterschied zur Berufsschule: Die Jugendlichen an der PTS stehen noch davor. Skills-UP! gibt ihnen einen Vorsprung, bevor das erste Lehrlingsgeld ankommt."
-      lehrplanPassung={[
-        {
-          fach: 'Berufsorientierung (BOK)',
-          kontext: '"Welches Gehalt bekomme ich als Lehrling? Was davon bleibt mir?". Skills-UP! beantwortet diese Fragen mit einer echten Simulation direkt in der Stunde. Berufswahl und Finanzkompetenz zusammen.',
-        },
-        {
-          fach: 'Lebenskunde & Soziales Lernen',
-          kontext: 'Eigenverantwortung, Entscheidungen treffen, mit Konsequenzen umgehen, das sind Kernthemen der PTS. Skills-UP! macht genau das mit Geld erlebbar.',
-        },
-        {
-          fach: 'Klassenvorstand',
-          kontext: '"Was erwarten dich in der Lehre finanziell?" ist ein perfektes Klassenvorstands-Thema, auch ganz ohne Vorwissen in Finanzthemen. Skills-UP! liefert die Inhalte, du begleitest das Gespräch.',
-        },
-        {
-          fach: 'Deutsch (Bewerbung & Vorbereitung)',
-          kontext: 'Gehaltsverhandlung, Lehrvertrag lesen, Bewerbungsunterlagen. Skills-UP! ergänzt die Bewerbungsvorbereitung um die finanzielle Seite des Berufseinstiegs.',
-        },
-      ]}
+      lehrplan={['pts'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Einstieg: Was verdienst du als Lehrling?',

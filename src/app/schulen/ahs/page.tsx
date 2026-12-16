@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import SchulPage from '@/components/SchulPage'
+import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
   title: 'Finanzbildung AHS-Oberstufe Österreich | Skills-UP! – GWK, PuG, Wahlpflichtfach',
@@ -43,32 +44,7 @@ export default function AhsPage() {
       icon={icon}
       lehrerProblem="Ich bringe meiner Klasse Demokratie, Geschichte und Wirtschaft bei, aber niemand erklärt den Jugendlichen, wie sie nächsten Monat ihr Geld einteilen sollen."
       intro="Die AHS bildet hervorragend, aber Finanzkompetenz ist keine Selbstverständlichkeit im Lehrplan. Skills-UP! schließt diese Lücke, ohne dass du ein neues Fach erfinden musst. Die Module passen in GWK, PuG oder als Wahlpflichtfach, du entscheidest."
-      lehrplanPassung={[
-        {
-          fach: 'GWK (Geographie, Wirtschaft, Kultur)',
-          kontext: 'Konsum, Wirtschaftssysteme, Geldwirtschaft. Skills-UP! macht diese Themen mit persönlichen Finanzentscheidungen der Jugendlichen greifbar: Budgetplanung, Ratenkauf, Investieren.',
-        },
-        {
-          fach: 'PuG (Politische Bildung und Geschichte)',
-          kontext: 'Soziale Ungleichheit, Verschuldung, Konsumdruck. Skills-UP! gibt Jugendlichen Werkzeuge, um gesellschaftliche Zusammenhänge auch finanziell zu verstehen.',
-        },
-        {
-          fach: 'Wahlpflichtfach oder Projektunterricht',
-          kontext: 'Skills-UP! eignet sich perfekt als eigenständiges Wahlpflichtfach "Finanzkompetenz" oder als begleitendes Projekt über ein Semester.',
-        },
-        {
-          fach: 'Klassenvorstand / Lebenskunde',
-          kontext: 'Erste Wohnung, erstes Konto, Nebenjob, für Klassenstunden, die wirklich relevant sind, ist Skills-UP! sofort einsetzbar.',
-        },
-        {
-          fach: 'Mathematik (Anwendungsbezug)',
-          kontext: 'Zinseszins, Prozentrechnung, Statistik: Skills-UP! bietet reale Beispiele, die Mathe-Inhalte mit Alltagssituationen verbinden.',
-        },
-        {
-          fach: 'VWA-Vorbereitung',
-          kontext: 'Wer ein wirtschaftliches oder soziales VWA-Thema wählt, profitiert von der inhaltlichen Tiefe, die Skills-UP! zu Finanzen und Gesellschaft bietet.',
-        },
-      ]}
+      lehrplan={['ahs', 'ahs-us'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Einstieg mit Simulation',

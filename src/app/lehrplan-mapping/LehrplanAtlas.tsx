@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import {
   MODULE,
@@ -256,14 +257,16 @@ function EntwurfSchalter({ id, an, setAn }: { id: string; an: boolean; setAn: (v
   )
 }
 
-export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
+// einzeln: Unterseite /lehrplan-mapping/<id> mit genau einer Schulform in daten (PROJ-5). Ohne Gesamtübersicht
+// und Reiter; Name, Zahlen, Einstieg und Quellen stehen dort im Seitenkopf und am Seitenende.
+export default function LehrplanAtlas({ daten, einzeln = false }: { daten: MappingDaten; einzeln?: boolean }) {
   const alle = daten.schultypen
   const [mitEntwurf, setMitEntwurf] = useState(true)
   const typen = useMemo(() => (mitEntwurf ? alle : alle.map(ohneEntwurf)), [alle, mitEntwurf])
   const typById = useMemo(() => new Map(typen.map((t) => [t.schultyp_id, t])), [typen])
   const stammById = useMemo(() => new Map(alle.map((t) => [t.schultyp_id, t])), [alle])
 
-  const [typId, setTypId] = useState(START)
+  const [typId, setTypId] = useState(einzeln ? alle[0].schultyp_id : START)
   const typ = typById.get(typId) ?? typen[0]
   const [stufeId, setStufeId] = useState<string>(ALLE)
   const [filter, setFilter] = useState<string | null>(null)
@@ -348,98 +351,100 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
   return (
     <>
       {/* Gesamtbild: alle Schultypen gegen alle Module */}
-      <section aria-labelledby="ueberblick-titel" className="px-6 pb-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl">
-            <h2
-              id="ueberblick-titel"
-              className="font-heading text-2xl font-bold md:text-3xl"
-              style={{ color: '#1a1040' }}
-            >
-              Alle Schultypen auf einen Blick
-            </h2>
-            <p className="mt-2 font-body text-lg text-gray-700">
-              Jede Zeile ist eine Schulform, jede Spalte eines der {MODULE.length} Skills-UP!-Module. Die Zahl im Feld
-              zählt die Stellen im Lehrplan, zu denen das Modul passt. Die Farbe zeigt, wie gut es an der besten dieser
-              Stellen passt. Ein Klick auf ein Feld springt zu den Stellen im Wortlaut.
-            </p>
-          </div>
-          <div className="mb-6 mt-6 grid gap-6 lg:grid-cols-2">
-            <div>
-              <Legende />
-              <div className="mt-4">
-                <EntwurfSchalter id="entwurf-ueberblick" an={mitEntwurf} setAn={setMitEntwurf} />
-              </div>
+      {!einzeln && (
+        <section aria-labelledby="ueberblick-titel" className="px-6 pb-16">
+          <div className="mx-auto max-w-7xl">
+            <div className="max-w-3xl">
+              <h2
+                id="ueberblick-titel"
+                className="font-heading text-2xl font-bold md:text-3xl"
+                style={{ color: '#1a1040' }}
+              >
+                Alle Schultypen auf einen Blick
+              </h2>
+              <p className="mt-2 font-body text-lg text-gray-700">
+                Jede Zeile ist eine Schulform, jede Spalte eines der {MODULE.length} Skills-UP!-Module. Die Zahl im Feld
+                zählt die Stellen im Lehrplan, zu denen das Modul passt. Die Farbe zeigt, wie gut es an der besten
+                dieser Stellen passt. Ein Klick auf ein Feld springt zu den Stellen im Wortlaut.
+              </p>
             </div>
-            <details className="font-body">
-              <summary className="cursor-pointer font-heading text-lg font-bold" style={{ color: '#4a2d8a' }}>
-                Ein Feld an einem Beispiel erklärt
-              </summary>
-              <div className="mt-3">
-                <FeldErklaerung typ={beispiel.typ} modul={beispiel.modul} z={beispiel.z} />
+            <div className="mb-6 mt-6 grid gap-6 lg:grid-cols-2">
+              <div>
+                <Legende />
+                <div className="mt-4">
+                  <EntwurfSchalter id="entwurf-ueberblick" an={mitEntwurf} setAn={setMitEntwurf} />
+                </div>
               </div>
-            </details>
-          </div>
-          <p className="mb-2 font-body text-sm text-gray-600 md:hidden">
-            Wischen Sie in der Tabelle seitlich, um alle {MODULE.length} Module zu sehen.
-          </p>
+              <details className="font-body">
+                <summary className="cursor-pointer font-heading text-lg font-bold" style={{ color: '#4a2d8a' }}>
+                  Ein Feld an einem Beispiel erklärt
+                </summary>
+                <div className="mt-3">
+                  <FeldErklaerung typ={beispiel.typ} modul={beispiel.modul} z={beispiel.z} />
+                </div>
+              </details>
+            </div>
+            <p className="mb-2 font-body text-sm text-gray-600 md:hidden">
+              Wischen Sie in der Tabelle seitlich, um alle {MODULE.length} Module zu sehen.
+            </p>
 
-          <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
-            <table className="w-full min-w-[900px] border-separate border-spacing-1 p-2 text-left font-body">
-              <caption className="sr-only">
-                Abdeckung der 15 Skills-UP!-Module je Schultyp, stärkster Grad und Zahl der Lehrplanpunkte
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col" className="w-36 px-2 pb-2 align-bottom text-sm font-700 text-gray-700">
-                    Schultyp
-                  </th>
-                  {MODULE.map((m) => (
-                    <th key={m.slug} scope="col" className="px-0.5 pb-2 align-bottom">
-                      <span className="block h-36 text-xs font-600 leading-tight text-gray-700 [writing-mode:vertical-rl] rotate-180">
-                        {m.titel}
-                      </span>
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+              <table className="w-full min-w-[900px] border-separate border-spacing-1 p-2 text-left font-body">
+                <caption className="sr-only">
+                  Abdeckung der 15 Skills-UP!-Module je Schultyp, stärkster Grad und Zahl der Lehrplanpunkte
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className="w-36 px-2 pb-2 align-bottom text-sm font-700 text-gray-700">
+                      Schultyp
                     </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {typen.map((t) => {
-                  const punkte = t.stufen.flatMap(punkteVon)
-                  return (
-                    <tr key={t.schultyp_id}>
-                      <th scope="row" className="px-2 text-sm">
-                        <button
-                          type="button"
-                          onClick={() => waehleTyp(t.schultyp_id, { scrollen: true })}
-                          className="text-left font-heading font-700 leading-tight underline-offset-2 hover:underline"
-                          style={{ color: t.schultyp_id === typId ? '#4a2d8a' : '#1a1040' }}
-                          title={t.name}
-                        >
-                          {t.kurzname}
-                        </button>
-                        {mitEntwurf && hatEntwurf(stammById.get(t.schultyp_id) ?? t) && (
-                          <span className="block font-body text-xs font-600 text-gray-600">inkl. Entwurf 2027</span>
-                        )}
+                    {MODULE.map((m) => (
+                      <th key={m.slug} scope="col" className="px-0.5 pb-2 align-bottom">
+                        <span className="block h-36 text-xs font-600 leading-tight text-gray-700 [writing-mode:vertical-rl] rotate-180">
+                          {m.titel}
+                        </span>
                       </th>
-                      {MODULE.map((m) => (
-                        <td key={m.slug} className="w-12 p-0">
-                          <ZellKnopf
-                            z={zelle(punkte, m.slug)}
-                            beschriftung={`${t.kurzname}, ${m.titel}`}
-                            aktiv={t.schultyp_id === typId && filter === m.slug}
-                            onClick={() => waehleTyp(t.schultyp_id, { modul: m.slug, scrollen: true })}
-                          />
-                        </td>
-                      ))}
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {typen.map((t) => {
+                    const punkte = t.stufen.flatMap(punkteVon)
+                    return (
+                      <tr key={t.schultyp_id}>
+                        <th scope="row" className="px-2 text-sm">
+                          <button
+                            type="button"
+                            onClick={() => waehleTyp(t.schultyp_id, { scrollen: true })}
+                            className="text-left font-heading font-700 leading-tight underline-offset-2 hover:underline"
+                            style={{ color: t.schultyp_id === typId ? '#4a2d8a' : '#1a1040' }}
+                            title={t.name}
+                          >
+                            {t.kurzname}
+                          </button>
+                          {mitEntwurf && hatEntwurf(stammById.get(t.schultyp_id) ?? t) && (
+                            <span className="block font-body text-xs font-600 text-gray-600">inkl. Entwurf 2027</span>
+                          )}
+                        </th>
+                        {MODULE.map((m) => (
+                          <td key={m.slug} className="w-12 p-0">
+                            <ZellKnopf
+                              z={zelle(punkte, m.slug)}
+                              beschriftung={`${t.kurzname}, ${m.titel}`}
+                              aktiv={t.schultyp_id === typId && filter === m.slug}
+                              onClick={() => waehleTyp(t.schultyp_id, { modul: m.slug, scrollen: true })}
+                            />
+                          </td>
+                        ))}
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Ein Schultyp im Detail */}
       <section
@@ -448,91 +453,122 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
         className="scroll-mt-20 border-t border-gray-200 bg-white px-6 py-16"
       >
         <div className="mx-auto max-w-7xl">
-          <nav aria-label="Schultyp wählen" className="mb-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {GRUPPEN.map((g) => (
-              <div key={g.titel} className="min-w-0">
-                <p className="mb-2 font-body text-sm font-700 text-gray-600">{g.titel}</p>
-                <ul className="flex flex-wrap gap-2">
-                  {g.ids.map((id) => {
-                    const t = typById.get(id)
-                    if (!t) return null
-                    const aktiv = id === typId
-                    return (
-                      <li key={id}>
-                        <button
-                          type="button"
-                          aria-pressed={aktiv}
-                          onClick={() => waehleTyp(id)}
-                          className="rounded-2xl border px-3.5 py-1.5 text-left font-body text-sm font-700 leading-snug transition-colors"
-                          style={
-                            aktiv
-                              ? { background: '#4a2d8a', borderColor: '#4a2d8a', color: '#ffffff' }
-                              : { background: '#ffffff', borderColor: '#d9d3ea', color: '#1a1040' }
-                          }
-                        >
-                          {t.kurzname}
-                        </button>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            ))}
-          </nav>
+          {!einzeln && (
+            <nav aria-label="Schultyp wählen" className="mb-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+              {GRUPPEN.map((g) => (
+                <div key={g.titel} className="min-w-0">
+                  <p className="mb-2 font-body text-sm font-700 text-gray-600">{g.titel}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {g.ids.map((id) => {
+                      const t = typById.get(id)
+                      if (!t) return null
+                      const aktiv = id === typId
+                      return (
+                        <li key={id}>
+                          <button
+                            type="button"
+                            aria-pressed={aktiv}
+                            onClick={() => waehleTyp(id)}
+                            className="rounded-2xl border px-3.5 py-1.5 text-left font-body text-sm font-700 leading-snug transition-colors"
+                            style={
+                              aktiv
+                                ? { background: '#4a2d8a', borderColor: '#4a2d8a', color: '#ffffff' }
+                                : { background: '#ffffff', borderColor: '#d9d3ea', color: '#1a1040' }
+                            }
+                          >
+                            {t.kurzname}
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+          )}
 
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             {/* Steckbrief */}
             <div className="min-w-0">
-              <h2
-                id="schultyp-titel"
-                className="font-heading text-3xl font-bold leading-tight"
-                style={{ color: '#1a1040' }}
-              >
-                {typ.name}
-              </h2>
-              <p className="mt-3 font-body text-lg leading-relaxed text-gray-700">{typ.beschreibung}</p>
-              <p className="mt-4 font-body text-gray-700">
-                Im Lehrplan {typ.kurzname} setzt Skills-UP! an{' '}
-                <strong className="font-800" style={{ color: '#4a2d8a' }}>
-                  {stellen(allePunkte.length)}
-                </strong>{' '}
-                an.{' '}
-                {[
-                  zahl.voll && `An ${stellen(zahl.voll)} deckt Skills-UP! das Thema ab.`,
-                  zahl.gut && `An ${stellen(zahl.gut)} deckt es den Kern ab.`,
-                  zahl.teil && `An ${stellen(zahl.teil)} liefert es einen Einstieg.`,
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                {mitEntwurf &&
-                  entwurfPunkte > 0 &&
-                  ` ${entwurfPunkte} der Stellen stammen aus dem Lehrplanentwurf 2027.`}
-              </p>
-              <div className="mt-3 flex h-3 w-full gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
-                {(['voll', 'gut', 'teil'] as Grad[]).map((g) =>
-                  zahl[g] ? (
-                    <span
-                      key={g}
-                      style={{ flexGrow: zahl[g], background: FARBE[g].bg, border: `1px solid ${FARBE[g].rand}` }}
-                    />
-                  ) : null,
-                )}
-              </div>
-
-              {EINSTIEG[typ.schultyp_id] && (
-                <div className="mt-8">
-                  <h3 className="font-heading text-xl font-bold" style={{ color: '#1a1040' }}>
-                    So starten Sie
-                  </h3>
-                  <p className="mt-2 font-body text-gray-800">{EINSTIEG[typ.schultyp_id]}</p>
-                  <a
-                    href="/demo-anfragen"
-                    className="mt-3 inline-block font-body font-800 underline underline-offset-2"
-                    style={{ color: '#1E6B5B' }}
+              {einzeln ? (
+                <>
+                  <h2
+                    id="schultyp-titel"
+                    className="font-heading text-3xl font-bold leading-tight"
+                    style={{ color: '#1a1040' }}
                   >
-                    Testzugang für Ihre Klasse anfragen
-                  </a>
-                </div>
+                    Alle Stellen im Lehrplan
+                  </h2>
+                  <p className="mt-3 font-body text-gray-700">
+                    Jede Stelle mit Wortlaut, Fundstelle und Link zum Lehrplan. Die Tabelle zeigt, welches Modul in
+                    welcher Stufe passt; ein Klick filtert die Liste darunter.
+                  </p>
+                  <div className="mt-4">
+                    <Legende />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2
+                    id="schultyp-titel"
+                    className="font-heading text-3xl font-bold leading-tight"
+                    style={{ color: '#1a1040' }}
+                  >
+                    {typ.name}
+                  </h2>
+                  <p className="mt-3 font-body text-lg leading-relaxed text-gray-700">{typ.beschreibung}</p>
+                  <p className="mt-4 font-body text-gray-700">
+                    Im Lehrplan {typ.kurzname} setzt Skills-UP! an{' '}
+                    <strong className="font-800" style={{ color: '#4a2d8a' }}>
+                      {stellen(allePunkte.length)}
+                    </strong>{' '}
+                    an.{' '}
+                    {[
+                      zahl.voll && `An ${stellen(zahl.voll)} deckt Skills-UP! das Thema ab.`,
+                      zahl.gut && `An ${stellen(zahl.gut)} deckt es den Kern ab.`,
+                      zahl.teil && `An ${stellen(zahl.teil)} liefert es einen Einstieg.`,
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    {mitEntwurf &&
+                      entwurfPunkte > 0 &&
+                      ` ${entwurfPunkte} der Stellen stammen aus dem Lehrplanentwurf 2027.`}
+                  </p>
+                  <div className="mt-3 flex h-3 w-full gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
+                    {(['voll', 'gut', 'teil'] as Grad[]).map((g) =>
+                      zahl[g] ? (
+                        <span
+                          key={g}
+                          style={{ flexGrow: zahl[g], background: FARBE[g].bg, border: `1px solid ${FARBE[g].rand}` }}
+                        />
+                      ) : null,
+                    )}
+                  </div>
+
+                  <Link
+                    href={`/lehrplan-mapping/${typ.schultyp_id}`}
+                    className="mt-4 inline-block font-body font-700 underline decoration-2 underline-offset-4"
+                    style={{ color: '#4a2d8a', textDecorationColor: '#cbbde9' }}
+                  >
+                    Eigene Seite für {typ.kurzname}: Zielgruppen und Fahrplan bis 2030/31
+                  </Link>
+
+                  {EINSTIEG[typ.schultyp_id] && (
+                    <div className="mt-8">
+                      <h3 className="font-heading text-xl font-bold" style={{ color: '#1a1040' }}>
+                        So starten Sie
+                      </h3>
+                      <p className="mt-2 font-body text-gray-800">{EINSTIEG[typ.schultyp_id]}</p>
+                      <a
+                        href="/demo-anfragen"
+                        className="mt-3 inline-block font-body font-800 underline underline-offset-2"
+                        style={{ color: '#1E6B5B' }}
+                      >
+                        Testzugang für Ihre Klasse anfragen
+                      </a>
+                    </div>
+                  )}
+                </>
               )}
 
               {typ.hinweis && (
@@ -584,56 +620,58 @@ export default function LehrplanAtlas({ daten }: { daten: MappingDaten }) {
                 </div>
               )}
 
-              <div className="mt-8">
-                <h3 className="font-heading text-xl font-bold" style={{ color: '#1a1040' }}>
-                  Grundlage
-                </h3>
-                <ul className="mt-3 space-y-3 font-body text-sm text-gray-700 [overflow-wrap:anywhere]">
-                  {typ.lehrplaene.map((l) => (
-                    <li key={`${l.url}-${l.titel}`}>
-                      {l.url ? (
-                        <a
-                          href={l.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-700 underline underline-offset-2"
-                          style={{ color: '#4a2d8a' }}
-                        >
-                          {l.titel}
-                        </a>
-                      ) : (
-                        <span className="font-700 text-gray-900">{l.titel}</span>
-                      )}
-                      <span className="block">{l.fundstelle}</span>
-                      {l.gilt_fuer && <span className="block text-gray-600">{l.gilt_fuer}</span>}
-                    </li>
-                  ))}
-                </ul>
-                {typ.quellen.length > 0 && (
-                  <details className="mt-4 font-body text-sm text-gray-700">
-                    <summary className="cursor-pointer font-700" style={{ color: '#4a2d8a' }}>
-                      Alle {typ.quellen.length} Quellen für {typ.kurzname}
-                    </summary>
-                    <ul className="mt-2 space-y-2 [overflow-wrap:anywhere]">
-                      {typ.quellen.map((q) => (
-                        <li key={`${q.url}-${q.titel}`}>
+              {!einzeln && (
+                <div className="mt-8">
+                  <h3 className="font-heading text-xl font-bold" style={{ color: '#1a1040' }}>
+                    Grundlage
+                  </h3>
+                  <ul className="mt-3 space-y-3 font-body text-sm text-gray-700 [overflow-wrap:anywhere]">
+                    {typ.lehrplaene.map((l) => (
+                      <li key={`${l.url}-${l.titel}`}>
+                        {l.url ? (
                           <a
-                            href={q.url}
+                            href={l.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="break-words font-700 underline underline-offset-2"
+                            className="font-700 underline underline-offset-2"
                             style={{ color: '#4a2d8a' }}
                           >
-                            {q.titel}
+                            {l.titel}
                           </a>
-                          {q.fundstelle && <span className="block">{q.fundstelle}</span>}
-                          {q.abgerufen && <span className="block text-gray-600">abgerufen {q.abgerufen}</span>}
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-              </div>
+                        ) : (
+                          <span className="font-700 text-gray-900">{l.titel}</span>
+                        )}
+                        <span className="block">{l.fundstelle}</span>
+                        {l.gilt_fuer && <span className="block text-gray-600">{l.gilt_fuer}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                  {typ.quellen.length > 0 && (
+                    <details className="mt-4 font-body text-sm text-gray-700">
+                      <summary className="cursor-pointer font-700" style={{ color: '#4a2d8a' }}>
+                        Alle {typ.quellen.length} Quellen für {typ.kurzname}
+                      </summary>
+                      <ul className="mt-2 space-y-2 [overflow-wrap:anywhere]">
+                        {typ.quellen.map((q) => (
+                          <li key={`${q.url}-${q.titel}`}>
+                            <a
+                              href={q.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="break-words font-700 underline underline-offset-2"
+                              style={{ color: '#4a2d8a' }}
+                            >
+                              {q.titel}
+                            </a>
+                            {q.fundstelle && <span className="block">{q.fundstelle}</span>}
+                            {q.abgerufen && <span className="block text-gray-600">abgerufen {q.abgerufen}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Matrix Modul gegen Stufe */}

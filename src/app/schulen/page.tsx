@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { alleSchultypen } from '@/app/lehrplan-mapping/daten/schulform'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import ItDsgvoFaq from '@/components/ItDsgvoFaq'
@@ -332,6 +333,32 @@ export default function SchulenUebersicht() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Lehrplan je Schulform (PROJ-5), auch die Mittelschule ohne eigene Schulseite */}
+      <section aria-labelledby="lehrplan-je-schulform" className="py-14 bg-white">
+        <div className="max-w-5xl mx-auto px-6">
+          <h2 id="lehrplan-je-schulform" className="font-heading text-3xl font-bold mb-3" style={{ color: '#1a1040' }}>
+            Was der Lehrplan Ihrer Schulform verlangt
+          </h2>
+          <p className="font-body text-gray-700 text-lg max-w-3xl mb-6">
+            Für jede Schulform eine eigene Seite: alle Lehrplanstellen mit Wortlaut und Quelle, die passenden Lehrkräfte
+            und Klassen und ein Fahrplan bis 2030/31.
+          </p>
+          <ul className="flex flex-wrap gap-2">
+            {alleSchultypen().map((t) => (
+              <li key={t.id}>
+                <Link
+                  href={`/lehrplan-mapping/${t.id}`}
+                  className="inline-block rounded-2xl border px-4 py-2 font-body text-sm font-700"
+                  style={{ borderColor: '#d9d3ea', color: '#1a1040' }}
+                >
+                  {t.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

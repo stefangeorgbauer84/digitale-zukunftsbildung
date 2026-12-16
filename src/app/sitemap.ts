@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { SCHULFORM_IDS } from './lehrplan-mapping/daten/schulform'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://www.digitale-zukunftsbildung.eu'
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/blog`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/blog/inflation-einfach-erklaert-unterrichtsmaterial`, lastModified: new Date('2026-08-01'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/lehrplan-mapping`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
+    ...SCHULFORM_IDS.map((id) => ({ url: `${base}/lehrplan-mapping/${id}`, lastModified, changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: `${base}/lernziele`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/demo-anfragen`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/demo`, lastModified, changeFrequency: 'monthly', priority: 0.9 },

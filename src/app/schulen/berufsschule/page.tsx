@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import SchulPage from '@/components/SchulPage'
+import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
   title: 'Finanzbildung Berufsschule & Lehre Österreich | Skills-UP! – Schuldenprävention',
@@ -41,20 +42,7 @@ export default function BerufsschulePage() {
       icon={icon}
       lehrerProblem="Meine Lehrlinge verdienen schon Geld, aber am Ende des Monats weiß die Hälfte nicht mehr, wo es geblieben ist. Und ich hab kaum Zeit und kein fertiges Material, das das wirklich ändert."
       intro="Lehrlinge stehen nicht kurz vor dem Berufsleben, sie sind bereits mittendrin. Sie verdienen echtes Geld, schließen Verträge ab und treffen täglich finanzielle Entscheidungen. Skills-UP! trifft diese Zielgruppe genau dort: praxisnah, kurz, digital und ohne Vorbereitung für Lehrkräfte. Im Unterschied zur PTS sind Lehrlinge nicht mehr in der Vorbereitung. Sie handeln bereits. Skills-UP! setzt dort an, wo die Fehler schon passieren."
-      lehrplanPassung={[
-        {
-          fach: 'Politische Bildung & Wirtschaftskunde',
-          kontext: 'Konsum, Arbeit, Einkommen, soziale Sicherheit. Skills-UP! macht diese Lehrplaninhhalte an konkreten Lehrlings-Szenarien lebendig. Kein Abstraktionsproblem mehr.',
-        },
-        {
-          fach: 'Lebenskunde & Persönlichkeitsbildung',
-          kontext: 'Eigenverantwortung, Entscheidungskompetenz, kritisches Denken, das sind Kernziele der Berufsschule. Skills-UP! übt genau das mit echten Geldsituationen.',
-        },
-        {
-          fach: 'AWL – Angewandte Wirtschaftslehre',
-          kontext: 'Lohnabrechnung, Kaufvertrag, Bankkonto, Versicherung – AWL ist der Lehrplan, der am direktesten auf das Berufsleben vorbereitet. Skills-UP! macht diese Inhalte greifbar: Lehrlinge simulieren echte Entscheidungen statt Begriffe auswendig zu lernen.',
-        },
-      ]}
+      lehrplan={['berufsschule'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Wo ist dein Geld geblieben?',

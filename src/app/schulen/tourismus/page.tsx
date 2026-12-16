@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import SchulPage from '@/components/SchulPage'
+import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
   title: 'Finanzbildung Tourismusschulen Österreich | Skills-UP!',
@@ -43,28 +44,7 @@ export default function TourismusPage() {
       icon={icon}
       lehrerProblem="Meine Klasse lernt, wie man einen Betrieb kalkuliert. Aber wenn das erste Trinkgeld da ist und die Saison im April endet, wissen viele nicht, wie sie ihr eigenes Geld über den Sommer bringen."
       intro="An Tourismusschulen lernen Jugendliche Betriebswirtschaft, Rechnungswesen und Kalkulation für den Betrieb. Skills-UP! überträgt genau dieses Denken auf das eigene Leben: schwankendes Saisoneinkommen planen, Trinkgeld klug nutzen, Rücklagen für die Zwischensaison bilden und den Weg in die Selbstständigkeit finanziell vorbereiten."
-      lehrplanPassung={[
-        {
-          fach: 'Betriebswirtschaft (BW)',
-          kontext: 'Die Jugendlichen kalkulieren bereits Deckungsbeiträge und Kosten für den Betrieb. Skills-UP! macht den Transfer: Dieselben Werkzeuge auf das eigene Haushaltsbudget angewendet. Vom Betriebsergebnis zur persönlichen Bilanz.',
-        },
-        {
-          fach: 'Rechnungswesen & Controlling (RWC)',
-          kontext: 'Einnahmen-Ausgaben-Rechnung kennen sie aus dem Unterricht. Hier planen sie ihre eigene Liquidität über eine Saison: Wann kommt Geld rein, wann ist Flaute, wie viel muss zurückgelegt werden?',
-        },
-        {
-          fach: 'Tourismusmarketing & Unternehmensführung',
-          kontext: 'Viele träumen vom eigenen Lokal, B&B oder Reisebüro. Skills-UP! verbindet die Geschäftsidee mit der privaten Finanzplanung: Was braucht es an Eigenkapital, und wie sieht das eigene Budget währenddessen aus?',
-        },
-        {
-          fach: 'Persönlichkeitsbildung & soziale Kompetenz',
-          kontext: 'Finanzielle Selbstorganisation ist gelebte Persönlichkeitsbildung. Skills-UP! passt ideal in diese Stunden: Umgang mit Geld, Konsumdruck und Verantwortung für das eigene Leben.',
-        },
-        {
-          fach: 'Pflichtpraktikum (Begleitung)',
-          kontext: 'Das Pflichtpraktikum ist oft das erste echte Einkommen, samt Trinkgeld. Eine Skills-UP!-Einheit davor klärt: Was bleibt netto, was ist mit Trinkgeld, wie teile ich mir das Geld über die Praktikumszeit ein?',
-        },
-      ]}
+      lehrplan={['tourismus'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Einstieg: Die Saison-Rechnung',
