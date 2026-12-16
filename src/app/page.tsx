@@ -13,7 +13,7 @@ import KonsumfallenCTA from '@/components/KonsumfallenCTA'
 import ContactForm from '@/components/ContactForm'
 import NewsletterSignup from '@/components/NewsletterSignup'
 // Reichweite aus derselben Quelle wie Wirkungsmessung und Über uns (keine Summe: Lizenzen und Konten können dieselben Personen zählen)
-import { VEREIN, KPI_NAMEN, wert, fmt } from '@/app/wirkungsmessung/daten'
+import { VEREIN, GESAMTZAHLEN, KPI_NAMEN, wert, fmt } from '@/app/wirkungsmessung/daten'
 
 export const metadata: Metadata = {
   title: 'Skills-UP! | Finanzbildung für Schulen in Österreich',
@@ -507,10 +507,10 @@ export default function HomePage() {
           <h2 className="sr-only">Skills-UP! in Zahlen</h2>
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 mb-12">
             {[
-              [fmt(VEREIN.lehrlinge), 'Lehrlinge direkt begleitet'],
-              [fmt(VEREIN.lizenzen), 'Lizenzen abgeschlossen'],
+              [fmt(GESAMTZAHLEN.jugendliche), 'Jugendliche erreicht seit 2021'],
+              [fmt(GESAMTZAHLEN.lehrkraefte), 'Lehrkräfte eingebunden seit 2021'],
+              [fmt(VEREIN.lehrlinge), 'Lehrlinge in Workshops begleitet'],
               [fmt(wert(KPI_NAMEN.reg)), 'Lernende auf der Plattform'],
-              [fmt(VEREIN.lehrkraefte), 'Lehrkräfte eingebunden'],
             ].map(([n, t]) => (
               <div key={t} className="flex flex-col-reverse border-l-2 pl-4" style={{ borderColor: '#6b4db0' }}>
                 <dt className="font-body text-sm text-text-secondary mt-2 leading-snug">{t}</dt>

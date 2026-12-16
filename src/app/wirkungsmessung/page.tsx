@@ -8,7 +8,7 @@ import {
   KIRKPATRICK, MESSPLAN, GESCHICHTE, STIMMEN, QUELLEN, KENNZAHLEN, QUARTALE, GESAMT, Q_NAME, KPI_NAMEN,
   BEGRIFFE, VEREIN, ZIELE_2027, AUSGANGSLAGE, WIRKUNGSZIELE, WIRKUNGSZIELE_HINWEIS, AUSBLICK_MESSUNG, QUELLEN_ANLEHNUNG,
   STIMMEN_LERNENDE, LEHRKRAEFTE_HINWEIS,
-  fmt, wert, quartalName,
+  GESAMTZAHLEN, fmt, wert, quartalName,
   type Beleg, type KpiStatus, type KpiZelle,
 } from './daten'
 import { Chip, ErfahrungsVideo, GruppenKette, KapitelNav, KetteInteraktiv, KpiExplorer, PdfKnopf, StakeholderFilter, WirkungsboxFilter, type KettenStufe } from './interaktiv'
@@ -289,8 +289,8 @@ export default function WirkungsberichtPage() {
                 ))}
               </div>
               <p className="font-body text-sm mt-8 max-w-3xl" style={{ color: TEXT2 }}>
-                Die Zahlen sind seit 2022 aufsummiert und werden nicht zu einer Gesamtzahl addiert: Lizenzen und registrierte
-                Lernende können sich überschneiden, weil viele Lernende über eine Lizenz auf die Plattform kommen.
+                Gesamt seit der Gründung 2021: {fmt(GESAMTZAHLEN.jugendliche)} Jugendliche erreicht und {fmt(GESAMTZAHLEN.lehrkraefte)} Lehrkräfte
+                eingebunden. {GESAMTZAHLEN.erklaerung}
               </p>
             </div>
 

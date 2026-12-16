@@ -100,7 +100,6 @@ export const VEREIN = {
   ],
   lehrlinge: 443,
   // Lizenzen über den Marktplatz Lern-Apps, getrennt nach Status (Entscheidung Stefan Bauer 10.12.2026, PROJ-2).
-  // Keine Gesamtsumme: Lizenzen und registrierte Lernende können dieselben Personen zählen.
   lizenzen: 1387, // abgeschlossen bis Juni 2026
   lizenzenNeu: 3300, // neu erteilt im Herbst 2026, Abschluss bis Ende Juni 2027; erteilte Lizenzen, nicht erreichte Lernende
   lehrkraefte: 45,
@@ -110,6 +109,19 @@ export const VEREIN = {
   standorte: 42,
   rueckmeldungen: 312,
   jugendbeirat: 5,
+}
+
+// Gesamtzahlen seit der Vereinsgründung (13.12.2021), Entscheidung Stefan Bauer 16.12.2026.
+// Ohne Doppelzählung: Vereinsangaben reichen bis Juni 2026, von der Plattform zählen nur Konten,
+// die danach angelegt wurden. Wächst mit jedem Lauf von kennzahlen_quartal.py --website mit.
+const VEREIN_BIS = '2026-Q2'
+const plattformSeitJuli = (name: string) => wert(name) - wert(name, VEREIN_BIS)
+export const GESAMTZAHLEN = {
+  jugendliche: VEREIN.lehrlinge + VEREIN.lizenzen + plattformSeitJuli(K.reg),
+  lehrkraefte: VEREIN.lehrkraefte + plattformSeitJuli(K.lehrkraefte),
+  seit: 2021,
+  erklaerung:
+    'Seit der Gründung 2021 zusammengezählt: Lehrlinge aus Workshops und abgeschlossene Lizenzen bis Juni 2026, dazu alle Konten, die seit Juli 2026 auf der Plattform angelegt wurden. Die beiden Zeiträume überschneiden sich nicht.',
 }
 
 export const ZIELE_2027 = [

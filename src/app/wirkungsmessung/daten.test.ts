@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  VEREIN, KETTEN_TABELLE, KETTE_LEISTUNG, KETTE_WIRKUNG, KIRKPATRICK, QUELLEN_ANLEHNUNG, WIRKUNGSZIELE, AUSBLICK_MESSUNG,
+  VEREIN, GESAMTZAHLEN, KPI_NAMEN, wert, KETTEN_TABELLE, KETTE_LEISTUNG, KETTE_WIRKUNG, KIRKPATRICK, QUELLEN_ANLEHNUNG, WIRKUNGSZIELE, AUSBLICK_MESSUNG,
   ZIELE_2027, MODELL, WIRKUNGSBOX, STAKEHOLDER, STIMMEN_LERNENDE, GESCHICHTE, BEGRIFFE, MESSPLAN, LEHRKRAEFTE_HINWEIS,
 } from './daten'
 
@@ -10,11 +10,15 @@ const ordner = join(__dirname)
 const quelltext = ['daten.ts', 'page.tsx', 'interaktiv.tsx'].map((f) => readFileSync(join(ordner, f), 'utf8')).join('\n')
 
 describe('PROJ-2 Wirkungsmessung', () => {
-  it('hat keine Gesamtreichweite mehr und trennt die Lizenzen', () => {
-    expect('reichweite' in VEREIN).toBe(false)
+  it('zählt Gesamtzahlen seit 2021 ohne Doppelzählung (Entscheidung 16.12.2026)', () => {
     expect(VEREIN.lizenzen).toBe(1387)
     expect(VEREIN.lizenzenNeu).toBe(3300)
-    expect(quelltext).not.toMatch(/insgesamt erreicht/)
+    // nur Plattformkonten ab Juli 2026, Vereinsangaben enden im Juni
+    expect(GESAMTZAHLEN.jugendliche).toBe(VEREIN.lehrlinge + VEREIN.lizenzen + wert(KPI_NAMEN.reg) - wert(KPI_NAMEN.reg, '2026-Q2'))
+    expect(GESAMTZAHLEN.lehrkraefte).toBe(VEREIN.lehrkraefte + wert(KPI_NAMEN.lehrkraefte) - wert(KPI_NAMEN.lehrkraefte, '2026-Q2'))
+    expect(GESAMTZAHLEN.jugendliche).toBeLessThan(VEREIN.lehrlinge + VEREIN.lizenzen + wert(KPI_NAMEN.reg))
+    // 3.300 neu erteilte Lizenzen sind keine erreichten Lernenden
+    expect(GESAMTZAHLEN.jugendliche).toBeLessThan(VEREIN.lizenzenNeu)
   })
 
   it('enthält die gestrichenen Sätze nicht mehr', () => {
