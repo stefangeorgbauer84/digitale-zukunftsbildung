@@ -1153,33 +1153,6 @@ export default function HomePage() {
       </section>
 
       {/* ══════════════════════════════════════════════════
-          FÖRDERUNG
-      ══════════════════════════════════════════════════ */}
-      <section className="py-16" style={{ background: 'linear-gradient(135deg, #f0fdf4 0%, #e6f4f1 100%)' }}>
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-center gap-8">
-            <div className="shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg" style={{ background: 'linear-gradient(135deg, #065f46 0%, #059669 100%)' }}>
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-              </svg>
-            </div>
-            <div className="flex-1 text-center md:text-left">
-              <h3 className="font-heading text-xl font-bold mb-2" style={{ color: '#1a5c4e' }}>Gefördert durch starke Partner</h3>
-              <p className="text-text-muted font-body text-sm leading-relaxed">
-                Skills-UP! wird von der <strong>MEGA Bildungsstiftung</strong> und im Rahmen der <strong>Nationalen Finanzbildungsstrategie</strong> unterstützt.
-                Sprecht uns an. Wir finden gemeinsam ein leistbares Modell für eure Schule.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 justify-center md:justify-end shrink-0">
-              {['MEGA Bildungsstiftung', 'Finanzbildungsstrategie', 'Jährliche Schullizenz, gestaffelt nach Klassenzahl. Förderung möglich.'].map((f) => (
-                <span key={f} className="px-3 py-1.5 rounded-full text-xs font-body font-700 bg-emerald-50 text-emerald-700 border border-emerald-100">{f}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════
           TESTIMONIALS
       ══════════════════════════════════════════════════ */}
       <section className="py-14 md:py-24 max-w-7xl mx-auto px-6">
