@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
@@ -29,9 +30,12 @@ export default function NewsletterSignup() {
 
   return (
     <section id="newsletter" aria-labelledby="newsletter-heading" className="py-14 bg-white scroll-mt-20">
-      <div className="max-w-3xl mx-auto px-6">
-        <div className="rounded-3xl p-8 md:p-12 text-center"
-          style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+      <div className="max-w-4xl mx-auto px-6">
+        <div className="relative overflow-hidden rounded-3xl p-8 pt-32 md:p-12 md:pl-56 text-center md:text-left"
+          style={{ background: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 55%, #6b46c1 100%)', boxShadow: '0 20px 50px -20px rgba(74,45,138,0.6)' }}>
+          <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full" style={{ background: 'rgba(255,255,255,0.07)' }} />
+          <Image src="/capybara-mascot.png" alt="" aria-hidden="true" width={154} height={192}
+            className="absolute left-1/2 -translate-x-1/2 top-4 h-28 w-auto md:left-12 md:translate-x-0 md:top-1/2 md:-translate-y-1/2 md:h-48 drop-shadow-xl" />
 
           <div className="inline-flex items-center gap-2 text-xs font-body font-700 uppercase tracking-widest px-3 py-1.5 rounded-full mb-5"
             style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.15)' }}>
@@ -44,7 +48,7 @@ export default function NewsletterSignup() {
           <h2 id="newsletter-heading" className="font-heading text-2xl md:text-3xl font-bold text-white mb-3">
             Neues von Skills-UP! direkt ins Postfach
           </h2>
-          <p className="font-body text-white/60 text-base mb-8 max-w-xl mx-auto leading-relaxed">
+          <p className="font-body text-white/80 text-base mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
             Neue Module, Peer-Videos und Termine für Schulen und Berufsschulen, ein paar Mal im Jahr. Als Dankeschön gibt es das Lehrplan-Mapping für alle Schultypen als druckbares PDF.
           </p>
 
@@ -55,7 +59,7 @@ export default function NewsletterSignup() {
               Danke für deine Anmeldung! Das Lehrplan-Mapping kommt innerhalb von 24 Stunden.
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="max-w-md mx-auto">
+            <form onSubmit={handleSubmit} className="max-w-md mx-auto md:mx-0">
               <div className="flex flex-col sm:flex-row gap-3">
                 {/* Honeypot */}
                 <input
@@ -80,8 +84,8 @@ export default function NewsletterSignup() {
                 <button
                   type="submit"
                   disabled={status === 'loading' || !consent}
-                  className="shrink-0 px-6 py-3 rounded-xl text-sm font-body font-700 text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
-                  style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}
+                  className="shrink-0 px-6 py-3 rounded-xl text-sm font-body font-700 transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
+                  style={{ background: '#F5B82E', color: '#2d1b69' }}
                 >
                   {status === 'loading' ? 'Wird gesendet…' : 'Newsletter abonnieren'}
                 </button>
