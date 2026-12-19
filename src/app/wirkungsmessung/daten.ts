@@ -121,7 +121,7 @@ export const GESAMTZAHLEN = {
   lehrkraefte: VEREIN.lehrkraefte + plattformSeitJuli(K.lehrkraefte),
   seit: 2021,
   erklaerung:
-    'Geprüfte Gesamtzahlen seit der Gründung 2021: Lehrlinge aus Workshops und abgeschlossene Lizenzen bis Juni 2026, dazu alle Konten, die seit Juli 2026 auf der Plattform angelegt wurden. Die beiden Zeiträume überschneiden sich nicht.',
+    'Zusammengezählt seit der Gründung 2021: Lehrlinge aus Workshops und abgeschlossene Lizenzen bis Juni 2026, dazu alle Konten, die seit Juli 2026 auf der Plattform angelegt wurden. Die beiden Zeiträume überschneiden sich nicht.',
 }
 
 export const ZIELE_2027 = [
