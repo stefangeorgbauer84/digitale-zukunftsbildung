@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: 'Skills-UP! für HLW, HLT und wirtschaftliche Fachschulen in Österreich: Finanzbildung trifft Alltag, Konsum und Lebensführung. Lehrplankonform, sofort einsetzbar.',
   alternates: { canonical: 'https://www.digitale-zukunftsbildung.eu/schulen/hlw' },
   openGraph: {
-    title: 'Finanzbildung für HLW & Fachschulen – Skills-UP! Österreich',
+    title: 'Finanzbildung für HLW & Fachschulen | Skills-UP! Österreich',
     description: 'Praxisnahe Finanzbildung für HLW und wirtschaftliche Fachschulen. Lehrplankonform, sofort einsetzbar.',
     url: 'https://www.digitale-zukunftsbildung.eu/schulen/hlw',
     images: ['/fotos/skillsUP-1.jpg'],

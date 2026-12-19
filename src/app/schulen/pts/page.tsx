@@ -3,11 +3,11 @@ import SchulPage from '@/components/SchulPage'
 import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
-  title: 'Finanzbildung Polytechnische Schule Österreich | Skills-UP! – PTS Berufsorientierung',
+  title: 'Finanzbildung Polytechnische Schule Österreich | Skills-UP!: PTS Berufsorientierung',
   description: 'Skills-UP! für die PTS in Österreich: erstes Einkommen, Konsumfallen, Sparziele. Direkt einsetzbar in Berufsorientierung und Lebenskunde. 0 Vorbereitung für Lehrkräfte.',
   alternates: { canonical: 'https://www.digitale-zukunftsbildung.eu/schulen/pts' },
   openGraph: {
-    title: 'Finanzbildung für die PTS – Skills-UP! Österreich',
+    title: 'Finanzbildung für die PTS | Skills-UP! Österreich',
     description: 'Praxisnahe Finanzbildung für die Polytechnische Schule. Erstes Einkommen, Konsumfallen, Sparziele. Lehrplankonform.',
     url: 'https://www.digitale-zukunftsbildung.eu/schulen/pts',
     images: ['/fotos/skillsUP-1.jpg'],

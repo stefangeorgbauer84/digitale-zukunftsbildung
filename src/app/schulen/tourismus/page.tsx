@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: 'Skills-UP! für Tourismusschulen: Finanzkompetenz für Saisoneinkommen, Trinkgeld, Pflichtpraktikum und den eigenen Betrieb. Fertige Module, 0 Vorbereitung.',
   alternates: { canonical: 'https://www.digitale-zukunftsbildung.eu/schulen/tourismus' },
   openGraph: {
-    title: 'Finanzbildung für Tourismusschulen – Skills-UP! Österreich',
+    title: 'Finanzbildung für Tourismusschulen | Skills-UP! Österreich',
     description: 'Praxisnahe Finanzbildung für Jugendliche an Tourismusschulen. Saisoneinkommen, Trinkgeld, Selbstständigkeit, Auslandsarbeit. Lehrplankonform, sofort einsetzbar.',
     url: 'https://www.digitale-zukunftsbildung.eu/schulen/tourismus',
     images: ['/fotos/skillsUP-1.jpg'],

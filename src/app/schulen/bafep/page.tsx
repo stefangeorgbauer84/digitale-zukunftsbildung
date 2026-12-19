@@ -3,11 +3,11 @@ import SchulPage from '@/components/SchulPage'
 import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
-  title: 'Finanzbildung BAfEP & BASOP Österreich | Skills-UP! – Wissen weitergeben',
+  title: 'Finanzbildung BAfEP & BASOP Österreich | Skills-UP!: Wissen weitergeben',
   description: 'Skills-UP! für BAfEP und BASOP in Österreich: Finanzkompetenz als persönliche Stärke und pädagogisches Werkzeug für alle, die Finanzwissen später weitergeben. Lehrplankonform.',
   alternates: { canonical: 'https://www.digitale-zukunftsbildung.eu/schulen/bafep' },
   openGraph: {
-    title: 'Finanzbildung für BAfEP & BASOP – Skills-UP! Österreich',
+    title: 'Finanzbildung für BAfEP & BASOP | Skills-UP! Österreich',
     description: 'Finanzbildung für angehende pädagogische Fachkräfte. Lehrplankonform, sofort einsetzbar.',
     url: 'https://www.digitale-zukunftsbildung.eu/schulen/bafep',
     images: ['/fotos/skillsUP-1.jpg'],
@@ -146,7 +146,7 @@ export default function BafepPage() {
           stufe: 'Pädagogische Praxis',
           badge: 'Level 3',
           icon: shieldIcon,
-          module: ['Finfluencer in Österreich', 'Kryptowährungen & Krypto-Assets'],
+          module: ['Finfluencer in Österreich', 'Krypto & Kryptoassets'],
           zeitMinuten: 60,
           ergebnis: 'Finanzmythen aus Social Media widerlegen und Medienkompetenz in Elterngesprächen einsetzen.',
         },

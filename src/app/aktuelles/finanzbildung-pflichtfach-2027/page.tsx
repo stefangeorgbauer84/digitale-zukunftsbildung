@@ -155,7 +155,7 @@ export default function FinanzbildungPflichtfach2027() {
               Das ehrgeizige Ziel stellt Lehrkräfte vor eine reale Herausforderung: Finanzbildung soll fächerübergreifend unterrichtet werden, aber kaum ein Lehramt-Studium hat bisher praxisnahe Finanzbildung als Pflichtinhalt. Eine Umfrage des OECD INFE (International Network on Financial Education) zeigt, dass nur 23 % der österreichischen Lehrkräfte sich sicher fühlen, Finanzthemen kompetent zu unterrichten.
             </p>
             <p className="font-body text-gray-700 leading-relaxed mb-6">
-              Hinzu kommt: Unterrichtsmaterialien, die wirklich praxisnah, aktuell und für Jugendliche verständlich aufbereitet sind, fehlen an den meisten Schulen noch. Viele Lehrkräfte greifen auf veraltete Schulbuch-Kapitel zurück, die weder digitale Finanztools noch aktuelle Themen wie Buy-now-pay-later oder Kryptowährungen abdecken.
+              Hinzu kommt: Unterrichtsmaterialien, die wirklich praxisnah, aktuell und für Jugendliche verständlich aufbereitet sind, fehlen an den meisten Schulen noch. Viele Lehrkräfte greifen auf veraltete Schulbuch-Kapitel zurück, die weder digitale Finanztools noch aktuelle Themen wie Buy-now-pay-later oder Kryptoassets abdecken.
             </p>
 
             <div className="not-prose rounded-2xl p-8 mb-8" style={{ background: 'linear-gradient(135deg, #f3f1f9 0%, #e6f4f1 100%)' }}>
