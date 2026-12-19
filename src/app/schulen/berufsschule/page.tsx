@@ -3,11 +3,11 @@ import SchulPage from '@/components/SchulPage'
 import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
-  title: 'Finanzbildung Berufsschule & Lehre Österreich | Skills-UP! – Schuldenprävention',
+  title: 'Finanzbildung Berufsschule & Lehre Österreich | Skills-UP!: Schuldenprävention',
   description: 'Skills-UP! für Berufsschulen und Lehrbetriebe in Österreich: Lehrlingseinkommen, Ratenkauf, Schuldenprävention, finanzielle Selbstständigkeit. Kurze Module, 0 Vorbereitung.',
   alternates: { canonical: 'https://www.digitale-zukunftsbildung.eu/schulen/berufsschule' },
   openGraph: {
-    title: 'Finanzbildung für Berufsschulen – Skills-UP! Österreich',
+    title: 'Finanzbildung für Berufsschulen | Skills-UP! Österreich',
     description: 'Praxisnahe Finanzbildung für Lehrlinge in Berufsschule und Betrieb. Schuldenprävention, Lehrlingseinkommen, Ratenkauf. Sofort einsetzbar.',
     url: 'https://www.digitale-zukunftsbildung.eu/schulen/berufsschule',
     images: ['/fotos/skillsUP-1.jpg'],
@@ -38,7 +38,7 @@ export default function BerufsschulePage() {
       farbe="#4a2d8a"
       farbeHell="#f3f1f9"
       schulstufen="Lehre / 9.–12. Schulstufe"
-      lehrplanFach="Politische Bildung · Lebenskunde · AWL – Angewandte Wirtschaftslehre"
+      lehrplanFach="Politische Bildung · Lebenskunde · AWL (Angewandte Wirtschaftslehre)"
       icon={icon}
       lehrerProblem="Meine Lehrlinge verdienen schon Geld, aber am Ende des Monats weiß die Hälfte nicht mehr, wo es geblieben ist. Und ich hab kaum Zeit und kein fertiges Material, das das wirklich ändert."
       intro="Lehrlinge stehen nicht kurz vor dem Berufsleben, sie sind bereits mittendrin. Sie verdienen echtes Geld, schließen Verträge ab und treffen täglich finanzielle Entscheidungen. Skills-UP! trifft diese Zielgruppe genau dort: praxisnah, kurz, digital und ohne Vorbereitung für Lehrkräfte. Im Unterschied zur PTS sind Lehrlinge nicht mehr in der Vorbereitung. Sie handeln bereits. Skills-UP! setzt dort an, wo die Fehler schon passieren."
