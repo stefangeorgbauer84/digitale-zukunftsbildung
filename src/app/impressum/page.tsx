@@ -256,6 +256,24 @@ export default function Impressum() {
               </p>
             </Sub>
 
+            <Sub title="Interne Anwendung „Inbox MCP Stefan“ (Google-Dienste)">
+              <p id="inbox-mcp" className="scroll-mt-24">
+                „Inbox MCP Stefan“ ist ein internes Werkzeug, das ausschließlich Dr. Stefan Bauer für seine eigenen
+                Google-Konten nutzt. Es liest und ordnet E-Mails (Gmail) und trägt Termine in den eigenen Google
+                Kalender ein. Die Daten werden nur auf Rechnern verarbeitet, die Dr. Stefan Bauer selbst betreibt,
+                nicht an Dritte weitergegeben, nicht verkauft und nicht für Werbung oder zum Training von KI-Modellen
+                verwendet. Die Nutzung und Übertragung von Informationen aus Google-APIs an andere Anwendungen
+                entspricht der{' '}
+                <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer"
+                  className="hover:underline" style={{ color: '#4a2d8a' }}>Google API Services User Data Policy</a>,
+                einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use). Der Zugriff lässt sich
+                jederzeit unter{' '}
+                <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer"
+                  className="hover:underline" style={{ color: '#4a2d8a' }}>myaccount.google.com/permissions</a>{' '}
+                widerrufen.
+              </p>
+            </Sub>
+
             <Sub title="Cookies">
               <p>
                 Diese Website verwendet keine Tracking-Cookies. Es werden ausschließlich technisch
