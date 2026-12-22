@@ -19,7 +19,7 @@ export default function VideoSection({ variant = 'light', farbe = '#4a2d8a' }: V
   const videoJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
-    name: 'Skills-UP! Produktvideo – Module, Simulationen und Lehrkräfte-Dashboard',
+    name: 'Skills-UP! Produktvideo: Module, Simulationen und Lehrkräfte-Dashboard',
     description: 'Ein echter Einblick in die Skills-UP! Module, Simulationen und das Lehrkräfte-Dashboard. Finanzbildungsprogramm für österreichische Schulen (AHS, HAK, HTL, HLW, PTS, Berufsschulen).',
     thumbnailUrl: `https://img.youtube.com/vi/${VIDEO_ID}/maxresdefault.jpg`,
     uploadDate: '2025-01-01',

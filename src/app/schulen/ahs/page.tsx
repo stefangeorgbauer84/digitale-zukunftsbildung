@@ -3,11 +3,11 @@ import SchulPage from '@/components/SchulPage'
 import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
-  title: 'Finanzbildung AHS-Oberstufe Österreich | Skills-UP! – GWK, PuG, Wahlpflichtfach',
+  title: 'Finanzbildung AHS-Oberstufe Österreich | Skills-UP!: GWK, PuG, Wahlpflichtfach',
   description: 'Skills-UP! für die AHS-Oberstufe (9.–12. Schulstufe, 5.–8. Klasse): fertige Module für GWK, PuG oder Wahlpflichtfach. Lehrplankonform, DSGVO-sicher, 0 Minuten Vorbereitung.',
   alternates: { canonical: 'https://www.digitale-zukunftsbildung.eu/schulen/ahs' },
   openGraph: {
-    title: 'Finanzbildung für die AHS-Oberstufe – Skills-UP! Österreich',
+    title: 'Finanzbildung für die AHS-Oberstufe | Skills-UP! Österreich',
     description: 'Lehrplankonformes Finanzbildungsprogramm für die AHS. Module für GWK, PuG und Wahlpflichtfach. Sofort einsetzbar.',
     url: 'https://www.digitale-zukunftsbildung.eu/schulen/ahs',
     images: ['/fotos/skillsUP-1.jpg'],
@@ -71,7 +71,7 @@ export default function AhsPage() {
         { titel: 'Finfluencer in Österreich', lernziel: 'Seriöse Finanzinformationen von problematischer Werbung unterscheiden. FMA, WAG 2018 und parasoziale Beziehungen verstehen.', level: 'Einstieg', kategorie: 'Medienkompetenz', icon: shieldIcon },
         { titel: 'Konsumfallen', lernziel: 'FOMO, Anchoring und Present Bias als psychologische Kauftrigger erkennen, und die 24-Stunden-Regel als einfache Gegenmaßnahme einsetzen.', level: 'Einstieg', kategorie: 'Konsumpsychologie', icon: alertIcon },
         { titel: 'Sparen & Geldentscheidungen', lernziel: 'Nominalzins vs. Realzins verstehen, Zinseszinseffekt berechnen und begreifen, warum Inflation Erspartes auffressen kann.', level: 'Einstieg', kategorie: 'Sparen', icon: piggyIcon },
-        { titel: 'Kryptowährungen & Krypto-Assets', lernziel: 'Blockchain-Grundlagen, Bitcoin-Risiken und österreichische Steuerpflicht kennen. MiCA-Regulierung und FMA-Warnliste verstehen.', level: 'Einstieg', kategorie: 'Investieren', icon: chartIcon },
+        { titel: 'Krypto & Kryptoassets', lernziel: 'Blockchain-Grundlagen, Bitcoin-Risiken und österreichische Steuerpflicht kennen. MiCA-Regulierung und FMA-Warnliste verstehen.', level: 'Einstieg', kategorie: 'Investieren', icon: chartIcon },
         { titel: 'Finanzplanung', lernziel: 'Erstes Monatsbudget erstellen: Fixkosten vs. variable Kosten, 50-30-20-Regel und "Pay yourself first" als Sparstrategie.', level: 'Einstieg', kategorie: 'Budgetplanung', icon: bookIcon },
         { titel: 'Altersvorsorge', lernziel: 'Das österreichische 3-Säulen-Modell kennen und verstehen, warum früh privat vorzusorgen entscheidend ist. Zinseszins und Pensionslücke berechnen.', level: 'Einstieg', kategorie: 'Vorsorge', icon: starIcon },
       ]}
@@ -148,7 +148,7 @@ export default function AhsPage() {
           stufe: 'Kritisches Denken',
           badge: 'Level 2',
           icon: alertIcon,
-          module: ['Konsumfallen', 'Ratenkauf & BNPL', 'Kryptowährungen & Krypto-Assets'],
+          module: ['Konsumfallen', 'Ratenkauf & BNPL', 'Krypto & Kryptoassets'],
           zeitMinuten: 75,
           ergebnis: 'Kauftrigger erkennen, Kreditkosten berechnen und Krypto-Risiken mit der FMA-Warnliste prüfen.',
         },

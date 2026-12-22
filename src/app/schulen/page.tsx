@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   description: 'Skills-UP! ist das Finanzbildungsprogramm für AHS, HAK, HTL, HLW, BAfEP, BASOP, Tourismusschulen, PTS und Berufsschulen in Österreich. Lehrplankonform, DSGVO-sicher, sofort einsetzbar.',
   alternates: { canonical: 'https://www.digitale-zukunftsbildung.eu/schulen' },
   openGraph: {
-    title: 'Finanzbildung für alle Schultypen in Österreich – Skills-UP!',
+    title: 'Finanzbildung für alle Schultypen in Österreich | Skills-UP!',
     description: 'Das Finanzbildungsprogramm für AHS, HAK, HTL, HLW, BAfEP, Tourismusschulen, PTS und Berufsschulen. Lehrplankonform, sofort einsetzbar.',
     url: 'https://www.digitale-zukunftsbildung.eu/schulen',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Finanzbildung für alle Schultypen Österreich – Skills-UP!',
+    title: 'Finanzbildung für alle Schultypen Österreich | Skills-UP!',
     description: 'AHS, HAK, HTL, HLW, BAfEP, Tourismusschulen, PTS und Berufsschulen. Lehrplankonform, sofort einsetzbar.',
   },
 }
@@ -184,7 +184,7 @@ export default function SchulenUebersicht() {
   const itemListJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Skills-UP! Finanzbildung – Schultypen in Österreich',
+    name: 'Skills-UP! Finanzbildung: Schultypen in Österreich',
     description: 'Übersicht aller Schultypen, für die Skills-UP! lehrplankonformes Finanzbildungsmaterial anbietet.',
     url: 'https://www.digitale-zukunftsbildung.eu/schulen',
     numberOfItems: 8,
@@ -213,7 +213,7 @@ export default function SchulenUebersicht() {
       { '@type': 'ListItem', position: 4, item: { '@type': 'Course', name: 'Ratenkauf, BNPL & Schuldenprävention', description: 'Konsumkredite und Buy-now-pay-later verstehen, Schuldenfallen erkennen.', provider: { '@type': 'Organization', name: 'Digitale Zukunftsbildung' }, inLanguage: 'de-AT', educationalLevel: '9.-13. Schulstufe' } },
       { '@type': 'ListItem', position: 5, item: { '@type': 'Course', name: 'Sparen & Vermögensaufbau', description: 'Zinsen, Sparformen, Notgroschen und langfristiger Vermögensaufbau.', provider: { '@type': 'Organization', name: 'Digitale Zukunftsbildung' }, inLanguage: 'de-AT', educationalLevel: '9.-13. Schulstufe' } },
       { '@type': 'ListItem', position: 6, item: { '@type': 'Course', name: 'Investieren & Depot', description: 'Aktien, ETFs, Depot, Diversifikation und Risikomanagement.', provider: { '@type': 'Organization', name: 'Digitale Zukunftsbildung' }, inLanguage: 'de-AT', educationalLevel: '9.-13. Schulstufe' } },
-      { '@type': 'ListItem', position: 7, item: { '@type': 'Course', name: 'Krypto-Mythen & digitale Finanztools', description: 'Kryptowährungen realistisch einschätzen, Scams erkennen, sichere Finanz-Apps nutzen.', provider: { '@type': 'Organization', name: 'Digitale Zukunftsbildung' }, inLanguage: 'de-AT', educationalLevel: '9.-13. Schulstufe' } },
+      { '@type': 'ListItem', position: 7, item: { '@type': 'Course', name: 'Krypto-Mythen & digitale Finanztools', description: 'Kryptoassets realistisch einschätzen, Scams erkennen, sichere Finanz-Apps nutzen.', provider: { '@type': 'Organization', name: 'Digitale Zukunftsbildung' }, inLanguage: 'de-AT', educationalLevel: '9.-13. Schulstufe' } },
       { '@type': 'ListItem', position: 8, item: { '@type': 'Course', name: 'Versicherungen', description: 'Welche Versicherungen brauche ich wirklich? Überblick für Jugendliche.', provider: { '@type': 'Organization', name: 'Digitale Zukunftsbildung' }, inLanguage: 'de-AT', educationalLevel: '9.-13. Schulstufe' } },
       { '@type': 'ListItem', position: 9, item: { '@type': 'Course', name: 'Steuern & Abgaben', description: 'Lohnsteuer, Negativsteuer, Arbeitnehmerveranlagung und Steuerrückerstattung.', provider: { '@type': 'Organization', name: 'Digitale Zukunftsbildung' }, inLanguage: 'de-AT', educationalLevel: '9.-13. Schulstufe' } },
       { '@type': 'ListItem', position: 10, item: { '@type': 'Course', name: 'Gehaltsverhandlung & Berufseinstieg', description: 'Kollektivvertrag, Lohnstufen, Gehaltsverhandlung und erster Arbeitsvertrag.', provider: { '@type': 'Organization', name: 'Digitale Zukunftsbildung' }, inLanguage: 'de-AT', educationalLevel: '9.-13. Schulstufe' } },

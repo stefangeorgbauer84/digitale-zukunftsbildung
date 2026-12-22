@@ -3,11 +3,11 @@ import SchulPage from '@/components/SchulPage'
 import { kurzfassung } from '@/app/lehrplan-mapping/daten/schulform'
 
 export const metadata: Metadata = {
-  title: 'Finanzbildung HTL Österreich | Skills-UP! – Berufseinstieg, Gehaltsverhandlung',
-  description: 'Skills-UP! für die HTL: Finanzkompetenz für den Berufseinstieg – Gehaltsverhandlung, Sparen, Investieren. Fertige Module, 0 Vorbereitung.',
+  title: 'Finanzbildung HTL Österreich | Skills-UP!: Berufseinstieg, Gehaltsverhandlung',
+  description: 'Skills-UP! für die HTL: Finanzkompetenz für den Berufseinstieg: Gehaltsverhandlung, Sparen, Investieren. Fertige Module, 0 Vorbereitung.',
   alternates: { canonical: 'https://www.digitale-zukunftsbildung.eu/schulen/htl' },
   openGraph: {
-    title: 'Finanzbildung für die HTL – Skills-UP! Österreich',
+    title: 'Finanzbildung für die HTL | Skills-UP! Österreich',
     description: 'Praxisnahe Finanzbildung für Jugendliche an der HTL. Berufseinstieg, Gehaltsverhandlung, Investieren. Lehrplankonform, sofort einsetzbar.',
     url: 'https://www.digitale-zukunftsbildung.eu/schulen/htl',
     images: ['/fotos/skillsUP-1.jpg'],
@@ -68,7 +68,7 @@ export default function HtlPage() {
       module={[
         { titel: 'Gehalt & Einkommen', lernziel: 'Brutto-Netto-Berechnung meistern, Kollektivvertrag für den Technikbereich kennen, Lohnzettel prüfen und Negativsteuer zurückholen.', level: 'Einstieg', kategorie: 'Einkommen', icon: moneyIcon },
         { titel: 'Sparen & Geldentscheidungen', lernziel: 'Zinseszinseffekt und Inflation: warum früh Investieren entscheidend ist. ETF-Sparplan als konkretes Werkzeug.', level: 'Einstieg', kategorie: 'Investieren', icon: piggyIcon },
-        { titel: 'Kryptowährungen & Krypto-Assets', lernziel: 'Blockchain, Bitcoin sowie Stablecoins technisch verstehen, und gleichzeitig Risiken, Steuerpflicht und MiCA-Regulierung in Österreich kennen.', level: 'Einstieg', kategorie: 'Tech & Finanzen', icon: chartIcon },
+        { titel: 'Krypto & Kryptoassets', lernziel: 'Blockchain, Bitcoin sowie Stablecoins technisch verstehen, und gleichzeitig Risiken, Steuerpflicht und MiCA-Regulierung in Österreich kennen.', level: 'Einstieg', kategorie: 'Tech & Finanzen', icon: chartIcon },
         { titel: 'Altersvorsorge', lernziel: '3-Säulen-Modell kennen, Pensionslücke berechnen, ETF-Sparplan vs. staatliche Pension vergleichen, je früher, desto mehr.', level: 'Einstieg', kategorie: 'Vorsorge', icon: starIcon },
         { titel: 'Versicherungen verstehen', lernziel: 'Pflicht- von freiwilligen Versicherungen unterscheiden: Was braucht man beim Berufseinstieg wirklich? Selbstbehalt und Prämien verstehen.', level: 'Einstieg', kategorie: 'Versicherungen', icon: shieldIcon },
         { titel: 'Risiko & Krisen', lernziel: 'Notgroschen aufbauen (3 Monatsgehälter), Eskalationskette von Verzug bis Pfändung kennen. Krisenbudget für den Ernstfall erstellen.', level: 'Einstieg', kategorie: 'Krisenmanagement', icon: chartIcon },
@@ -136,7 +136,7 @@ export default function HtlPage() {
           stufe: 'Aufbau',
           badge: 'Level 2',
           icon: chartIcon,
-          module: ['Sparen & Investieren', 'Kryptowährungen & Krypto-Assets'],
+          module: ['Sparen & Investieren', 'Krypto & Kryptoassets'],
           zeitMinuten: 70,
           ergebnis: 'ETF-Sparplan aufbauen, Krypto-Risiken realistisch einschätzen und Depot diversifizieren.',
         },
