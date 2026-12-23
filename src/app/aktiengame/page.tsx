@@ -73,7 +73,7 @@ export default function AktienGamePage() {
       <SiteNav />
     <main id="main-content" style={{ paddingTop: '4rem' }}>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary-dark via-primary-medium to-[#2A8A76] min-h-[60vh] flex items-center">
+      <section className="relative overflow-hidden min-h-[60vh] flex items-center" style={{ background: 'var(--brand-gradient)' }}>
         <div className="absolute top-20 right-20 w-64 h-64 bg-white/10 rounded-full animate-float-orb blur-3xl" />
         <div className="absolute bottom-10 left-10 w-48 h-48 bg-white/5 rounded-full animate-float-orb-reverse blur-2xl" />
         <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 text-white text-center">
@@ -87,13 +87,13 @@ export default function AktienGamePage() {
           <div className="flex flex-wrap gap-4 justify-center">
             <a
               href="#spiel"
-              className="bg-white text-primary-dark font-semibold px-8 py-3 rounded-full hover:bg-gray-100 transition-colors"
+              className="btn-gold font-body font-700 px-8 py-3 rounded-xl transition-colors"
             >
               Spiel starten
             </a>
             <a
               href="#mehr"
-              className="border border-white text-white font-semibold px-8 py-3 rounded-full hover:bg-white/10 transition-colors"
+              className="border border-white/40 text-white font-body font-700 px-8 py-3 rounded-xl hover:bg-white/10 transition-colors"
             >
               Mehr erfahren
             </a>
@@ -108,13 +108,13 @@ export default function AktienGamePage() {
         </h2>
         <p className="text-text-secondary text-center max-w-2xl mx-auto mb-12">
           Das Spiel verbindet praktisches Handeln mit Reflexion. Du triffst echte
-          Entscheidungen – mit virtuellem Geld, aber echten Konsequenzen.
+          Entscheidungen mit virtuellem Geld, aber echten Konsequenzen.
         </p>
         <div className="grid md:grid-cols-3 gap-6 mb-16">
           {[
             {
               title: 'Jugendliche',
-              text: 'Finanzwissen spielerisch erfahren – ohne Angst vor Verlusten. Idealer Einstieg ins Thema Börse.',
+              text: 'Finanzwissen spielerisch erfahren, ohne Angst vor Verlusten. Idealer Einstieg ins Thema Börse.',
             },
             {
               title: 'Lehrkräfte und Workshop-Leitungen',
@@ -196,7 +196,7 @@ export default function AktienGamePage() {
           ].map((item, i) => (
             <div key={i} className="rounded-2xl border border-gray-100 bg-gray-50 p-6">
               <p className="font-heading font-bold text-sm mb-2" style={{ color: '#1a1040' }}>{item.q}</p>
-              <p className="font-body text-gray-600 text-sm leading-relaxed">{item.a}</p>
+              <p className="font-body text-text-muted text-sm leading-relaxed">{item.a}</p>
             </div>
           ))}
         </div>
@@ -205,31 +205,30 @@ export default function AktienGamePage() {
       {/* Interne Verlinkung zu Skills-UP! */}
       <section className="px-6 pb-16">
         <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden"
-          style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+          style={{ background: 'var(--brand-gradient)' }}>
           <div className="p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
             <div className="flex-1">
-              <p className="text-xs font-body font-700 uppercase tracking-widest text-white/40 mb-3">Das vollständige Programm</p>
+              <p className="text-xs font-body font-700 uppercase tracking-widest text-white/80 mb-3">Das vollständige Programm</p>
               <h2 className="font-heading text-2xl md:text-3xl font-bold text-white mb-3 leading-tight">
                 Mehr als Börse: Skills-UP! deckt alle Finanzthemen ab.
               </h2>
-              <p className="font-body text-white/60 text-sm leading-relaxed mb-6">
+              <p className="font-body text-white/80 text-sm leading-relaxed mb-6">
                 15 Module, Lohnzettel bis Krypto, Lehrkräfte-Dashboard, lehrplankonform für AHS, HAK, HTL, HLW, PTS und Berufsschulen.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link href="/schulen"
-                  className="font-body font-700 text-sm px-5 py-3 rounded-xl text-white transition-all hover:opacity-90"
-                  style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
+                  className="font-body font-700 text-sm px-5 py-3 rounded-xl btn-gold transition-all">
                   Schultyp auswählen
                 </Link>
                 <Link href="/lehrplan-mapping"
-                  className="font-body font-700 text-sm px-5 py-3 rounded-xl text-white/70 border border-white/20 hover:border-white/40 transition-all">
+                  className="font-body font-700 text-sm px-5 py-3 rounded-xl text-white/80 border border-white/20 hover:border-white/40 transition-all">
                   Lehrplanmapping ansehen
                 </Link>
               </div>
             </div>
             <div className="shrink-0 hidden md:grid grid-cols-2 gap-3">
               {['15 Module', '17 Simulationen', 'Lehrkräfte-Dashboard', 'DSGVO-konform'].map((f) => (
-                <div key={f} className="px-4 py-3 rounded-xl text-center text-xs font-body font-700 text-white/70"
+                <div key={f} className="px-4 py-3 rounded-xl text-center text-xs font-body font-700 text-white/80"
                   style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }}>
                   {f}
                 </div>

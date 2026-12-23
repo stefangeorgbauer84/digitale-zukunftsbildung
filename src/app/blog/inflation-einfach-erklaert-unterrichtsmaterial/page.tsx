@@ -65,20 +65,20 @@ export default function InflationUnterrichtsmaterial() {
       <SiteNav />
       <main id="main-content">
         {/* Hero */}
-        <section className="pt-32 pb-16 px-6" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+        <section className="pt-32 pb-16 px-6" style={{ background: 'var(--brand-gradient)' }}>
           <div className="max-w-3xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 text-xs font-body text-white/75">
+              <ol className="flex items-center gap-2 text-xs font-body text-white/80">
                 <li><Link href="/" className="hover:text-white/70 transition-colors">Home</Link></li>
                 <li aria-hidden="true">/</li>
                 <li><Link href="/blog" className="hover:text-white/70 transition-colors">Materialien &amp; Tipps</Link></li>
                 <li aria-hidden="true">/</li>
-                <li className="text-white/60">Inflation einfach erklärt</li>
+                <li className="text-white/80">Inflation einfach erklärt</li>
               </ol>
             </nav>
 
             <div className="inline-flex items-center gap-2 text-xs font-body font-700 uppercase tracking-widest px-3 py-1.5 rounded-full mb-6"
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.15)' }}>
+              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.15)' }}>
               <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
               </svg>
@@ -88,7 +88,7 @@ export default function InflationUnterrichtsmaterial() {
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
               Inflation einfach erklärt: fertiges Unterrichtsmaterial für Ihre Klasse.
             </h1>
-            <p className="font-body text-white/70 text-xl leading-relaxed">
+            <p className="font-body text-white/80 text-xl leading-relaxed">
               Inflation betrifft alle Jugendlichen beim nächsten Einkauf, und ist trotzdem eines der am schlechtesten verstandenen Finanzkonzepte. Hier finden Sie die einfachste Erklärung, österreichische Alltagsbeispiele und drei fertige Stundenideen.
             </p>
           </div>
@@ -199,15 +199,14 @@ export default function InflationUnterrichtsmaterial() {
             </P>
 
             <div className="rounded-2xl p-8 text-center text-white mb-4"
-              style={{ background: 'linear-gradient(135deg, #4a2d8a 0%, #6b4db0 50%, #2a8a76 100%)' }}>
+              style={{ background: 'var(--brand-gradient)' }}>
               <h3 className="font-heading text-2xl font-bold mb-3">Inflation nächste Woche unterrichten?</h3>
-              <p className="font-body text-white/75 mb-6 max-w-xl mx-auto">
+              <p className="font-body text-white/80 mb-6 max-w-xl mx-auto">
                 Testen Sie die Skills-UP!-Module und Simulationen kostenlos: im Browser, ohne Installation, ohne Vorbereitung.
               </p>
               <div className="flex justify-center gap-3 flex-wrap">
                 <Link href="/demo"
-                  className="inline-flex items-center gap-2 bg-white font-body font-700 text-sm px-6 py-3.5 rounded-xl hover:bg-gray-50 transition-all"
-                  style={{ color: '#4a2d8a' }}>
+                  className="inline-flex items-center gap-2 btn-gold font-body font-700 text-sm px-6 py-3.5 rounded-xl transition-all">
                   Gratis Demo starten
                 </Link>
                 <Link href="/lehrplan-mapping"

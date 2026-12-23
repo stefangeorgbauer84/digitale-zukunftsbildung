@@ -90,7 +90,7 @@ export function KonsumIntro({ onStart, onBack }: Props) {
 
         {/* Was erwartet dich */}
         <div className="bg-white rounded-2xl shadow-md p-4 mb-4 w-full">
-          <p className="text-gray-600 text-xs uppercase tracking-wider mb-3 font-sans font-semibold">
+          <p className="text-text-muted text-xs uppercase tracking-wider mb-3 font-sans font-semibold">
             Was dich erwartet
           </p>
           <div className="grid grid-cols-2 gap-2.5">
@@ -100,12 +100,12 @@ export function KonsumIntro({ onStart, onBack }: Props) {
               desc="Netflix, Gaming, Klarna, Influencer & mehr"
             />
             <InfoCard
-              icon={<ShoppingCart size={15} className="text-[#D87228]" />}
+              icon={<ShoppingCart size={15} className="text-status-orange" />}
               title="Realistische Mockups"
               desc="Gefälschte App-Screens wie im echten Leben"
             />
             <InfoCard
-              icon={<Star size={15} className="text-[#2A8A76]" />}
+              icon={<Star size={15} className="text-status-teal" />}
               title="Punkte sammeln"
               desc="Jede erkannte Falle = Triumph!"
             />
@@ -119,10 +119,10 @@ export function KonsumIntro({ onStart, onBack }: Props) {
 
         {/* Selbsteinschätzung */}
         <div className="bg-white rounded-2xl shadow-md p-4 mb-4 w-full">
-          <p className="text-gray-600 text-xs uppercase tracking-wider mb-1 font-sans font-semibold">
+          <p className="text-text-muted text-xs uppercase tracking-wider mb-1 font-sans font-semibold">
             Wie gut erkennst du Fallen?
           </p>
-          <p className="text-gray-600 text-sm mb-3">Schätze dich ein, bevor du startest:</p>
+          <p className="text-text-muted text-sm mb-3">Schätze dich ein, bevor du startest:</p>
           <div className="grid grid-cols-2 gap-2">
             {SELF_ASSESSMENT_OPTIONS.map((opt) => (
               <button
@@ -156,7 +156,7 @@ export function KonsumIntro({ onStart, onBack }: Props) {
               className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 activeTab === 'schueler'
                   ? 'bg-[#4a2d8a] text-white'
-                  : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                  : 'bg-gray-100 text-text-muted hover:bg-gray-200'
               }`}
             >
               👤 Klasse
@@ -166,7 +166,7 @@ export function KonsumIntro({ onStart, onBack }: Props) {
               className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 activeTab === 'lehrer'
                   ? 'bg-[#4a2d8a] text-white'
-                  : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                  : 'bg-gray-100 text-text-muted hover:bg-gray-200'
               }`}
             >
               <Users size={11} className="inline mr-1" />
@@ -183,7 +183,7 @@ export function KonsumIntro({ onStart, onBack }: Props) {
                 'Berechne echte Kosten: Handy, Abos, Ratenkäufe',
                 'Schütze deinen Kredit-Score vor BNPL-Fallen',
               ].map((item) => (
-                <li key={item} className="flex items-start gap-2 text-gray-600 text-xs">
+                <li key={item} className="flex items-start gap-2 text-text-muted text-xs">
                   <ChevronRight size={12} className="text-[#4a2d8a] shrink-0 mt-0.5" />
                   {item}
                 </li>
@@ -198,8 +198,8 @@ export function KonsumIntro({ onStart, onBack }: Props) {
                 'AGB-Lesekompetenz: Kündigungsfristen, Kleingedrucktes',
                 'Lehrplan BWL/REWE: Marketingpsychologie und Konsumentenrechte',
               ].map((item) => (
-                <li key={item} className="flex items-start gap-2 text-gray-600 text-xs">
-                  <BookOpen size={11} className="text-[#2A8A76] shrink-0 mt-0.5" />
+                <li key={item} className="flex items-start gap-2 text-text-muted text-xs">
+                  <BookOpen size={11} className="text-status-teal shrink-0 mt-0.5" />
                   {item}
                 </li>
               ))}
@@ -230,12 +230,12 @@ export function KonsumIntro({ onStart, onBack }: Props) {
         {/* CTA */}
         <button
           onClick={onStart}
-          className="w-full bg-gradient-to-r from-[#4a2d8a] to-[#6b4db0] hover:from-[#5a3d9a] hover:to-[#7b5dc0] text-white font-bold py-4 rounded-2xl text-base transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-[#4a2d8a]/25 active:scale-95"
+          className="w-full btn-primary text-white font-bold py-4 rounded-2xl text-base transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-[#4a2d8a]/25 active:scale-95"
         >
           <ShoppingCart size={18} />
           Parcours starten: 10 Fallen warten
         </button>
-        <p className="text-gray-600 text-xs mt-2 text-center">
+        <p className="text-text-muted text-xs mt-2 text-center">
           Ca. 10 Minuten · Kein echtes Geld · Nur zu Lernzwecken
         </p>
       </div>
@@ -247,7 +247,7 @@ function StatBubble({ value, label }: { value: string; label: string }) {
   return (
     <div className="text-center">
       <p className="text-white font-bold text-lg leading-none mb-1">{value}</p>
-      <p className="text-white/80 text-[10px] leading-tight">{label}</p>
+      <p className="text-white/90 text-xs leading-tight">{label}</p>
     </div>
   )
 }
@@ -259,7 +259,7 @@ function InfoCard({ icon, title, desc }: { icon: React.ReactNode; title: string;
         {icon}
         <span className="text-gray-800 font-semibold text-xs">{title}</span>
       </div>
-      <p className="text-gray-600 text-[11px] leading-snug">{desc}</p>
+      <p className="text-text-muted text-xs leading-snug">{desc}</p>
     </div>
   )
 }

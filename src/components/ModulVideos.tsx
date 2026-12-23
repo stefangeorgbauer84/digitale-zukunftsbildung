@@ -118,12 +118,11 @@ export default function ModulVideos() {
                         setConsentAskedFor(null)
                         play(v.guid)
                       }}
-                      className="px-5 py-2.5 rounded-xl text-sm font-body font-700 text-white transition-all hover:opacity-90 active:scale-95"
-                      style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}
+                      className="px-5 py-2.5 rounded-xl text-sm font-body font-700 btn-primary transition-all active:scale-95"
                     >
                       Video laden und abspielen
                     </button>
-                    <p className="text-white/40 font-body text-[11px]">
+                    <p className="text-white/80 font-body text-xs">
                       Mehr in der{' '}
                       <a href="/impressum#datenschutz" className="underline hover:text-white/70">Datenschutzerklärung</a>
                     </p>
@@ -155,7 +154,7 @@ export default function ModulVideos() {
               </div>
 
               <div className="pt-4 px-1">
-                <span className="inline-block text-[11px] font-body font-700 px-2.5 py-1 rounded-full mb-2"
+                <span className="inline-block text-xs font-body font-700 px-2.5 py-1 rounded-full mb-2"
                   style={{ background: '#ede9f8', color: '#4a2d8a' }}>
                   {v.label}
                 </span>

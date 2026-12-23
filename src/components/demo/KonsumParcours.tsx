@@ -69,7 +69,7 @@ export function KonsumParcours({ state, onDecide, onBack }: Props) {
           {onBack && (
             <button
               onClick={onBack}
-              className="text-gray-400 hover:text-gray-700 transition-colors"
+              className="text-text-muted hover:text-gray-700 transition-colors"
               aria-label="Zurück"
             >
               <ArrowLeft size={18} />
@@ -77,10 +77,10 @@ export function KonsumParcours({ state, onDecide, onBack }: Props) {
           )}
           <div className="flex-1">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-semibold text-gray-500">
+              <span className="text-xs font-semibold text-text-muted">
                 Falle {state.currentFall + 1} von {KONSUMFALLEN.length}
               </span>
-              <span className="text-xs text-gray-400">{Math.round(progress)}% abgeschlossen</span>
+              <span className="text-xs text-text-muted">{Math.round(progress)}% abgeschlossen</span>
             </div>
             <div className="h-1.5 bg-gray-200 rounded-full overflow-hidden">
               <div
@@ -94,7 +94,7 @@ export function KonsumParcours({ state, onDecide, onBack }: Props) {
               className={`flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-bold ${
                 timer <= 10
                   ? 'bg-[#C84040] text-white animate-pulse'
-                  : 'bg-orange-100 text-[#D87228]'
+                  : 'bg-orange-100 text-status-orange'
               }`}
             >
               <Clock size={12} />
@@ -107,11 +107,11 @@ export function KonsumParcours({ state, onDecide, onBack }: Props) {
       <div className="flex-1 max-w-lg mx-auto w-full px-4 py-4 pb-8">
         <div className="flex items-center gap-2 mb-3">
           <CategoryBadge category={falle.category} />
-          <span className="text-gray-400 text-xs">Falle {state.currentFall + 1}</span>
+          <span className="text-text-muted text-xs">Falle {state.currentFall + 1}</span>
         </div>
 
         <h2 className="text-lg font-bold text-gray-800 mb-1">{falle.title}</h2>
-        <p className="text-gray-600 text-sm leading-relaxed mb-4">{falle.scenario}</p>
+        <p className="text-text-muted text-sm leading-relaxed mb-4">{falle.scenario}</p>
 
         <div className="mb-4">
           <FalleMockup falle={falle} timerSeconds={timer} timerActive={timerActive} />
@@ -120,16 +120,16 @@ export function KonsumParcours({ state, onDecide, onBack }: Props) {
         {phase === 'clues' && (
           <div className="bg-[#fdf0e6] border border-[#D87228]/30 rounded-2xl p-4 mb-4">
             <div className="flex items-center gap-2 mb-2">
-              <Eye size={15} className="text-[#D87228]" />
-              <p className="text-[#D87228] font-semibold text-sm">Hinweise gefunden:</p>
+              <Eye size={15} className="text-status-orange" />
+              <p className="text-status-orange font-semibold text-sm">Hinweise gefunden:</p>
             </div>
             <ul className="space-y-2">
               {falle.clues.map((clue, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#D87228]/15 text-[#D87228] text-[10px] font-bold flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-[#D87228]/15 text-status-orange text-[10px] font-bold flex items-center justify-center shrink-0">
                     {i + 1}
                   </span>
-                  <span className="text-gray-600 text-xs leading-relaxed">{clue}</span>
+                  <span className="text-text-muted text-xs leading-relaxed">{clue}</span>
                 </li>
               ))}
             </ul>
@@ -153,14 +153,14 @@ export function KonsumParcours({ state, onDecide, onBack }: Props) {
             )}
             <button
               onClick={() => handleDecide(false)}
-              className="w-full flex items-center justify-center gap-2 py-3.5 bg-[#2A8A76] text-white font-semibold rounded-xl hover:bg-[#1a7a68] transition-all active:scale-95 text-sm shadow-sm"
+              className="w-full flex items-center justify-center gap-2 py-3.5 bg-status-teal text-white font-semibold rounded-xl hover:bg-[#1a7a68] transition-all active:scale-95 text-sm shadow-sm"
             >
               <CheckCircle size={16} />
               Ich lehne ab / kaufe nicht
             </button>
             <button
               onClick={() => handleDecide(true)}
-              className="w-full flex items-center justify-center gap-2 py-3 bg-white border border-gray-200 text-gray-600 font-medium rounded-xl hover:bg-gray-50 transition-all active:scale-95 text-sm"
+              className="w-full flex items-center justify-center gap-2 py-3 bg-white border border-gray-200 text-text-muted font-medium rounded-xl hover:bg-gray-50 transition-all active:scale-95 text-sm"
             >
               <XCircle size={15} className="text-[#C84040]" />
               Ich kaufe / akzeptiere
@@ -170,8 +170,8 @@ export function KonsumParcours({ state, onDecide, onBack }: Props) {
 
         {phase === 'viewing' && (
           <div className="flex items-center gap-1.5 mt-3 justify-center">
-            <Info size={12} className="text-gray-400" />
-            <p className="text-gray-400 text-xs">
+            <Info size={12} className="text-text-muted" />
+            <p className="text-text-muted text-xs">
               Tipp: Erst &ldquo;Genauer hinschauen&rdquo;: dann entscheiden
             </p>
           </div>
@@ -183,13 +183,13 @@ export function KonsumParcours({ state, onDecide, onBack }: Props) {
 
 function CategoryBadge({ category }: { category: KonsumFalle['category'] }) {
   const styles: Record<KonsumFalle['category'], { bg: string; text: string; label: string }> = {
-    'abo-falle': { bg: 'bg-[#fae8e8]', text: 'text-[#C84040]', label: 'Abo-Falle' },
-    influencer: { bg: 'bg-[#fdf0e6]', text: 'text-[#D87228]', label: 'Influencer' },
+    'abo-falle': { bg: 'bg-[#fae8e8]', text: 'text-[#a03030]', label: 'Abo-Falle' },
+    influencer: { bg: 'bg-[#fdf0e6]', text: 'text-status-orange', label: 'Influencer' },
     gaming: { bg: 'bg-[#f3f1f9]', text: 'text-[#6b4db0]', label: 'Gaming' },
-    bnpl: { bg: 'bg-[#e6f4f1]', text: 'text-[#2A8A76]', label: 'BNPL' },
-    handy: { bg: 'bg-gray-100', text: 'text-gray-600', label: 'Handy' },
-    supermarkt: { bg: 'bg-orange-50', text: 'text-orange-600', label: 'Supermarkt' },
-    'dark-pattern': { bg: 'bg-[#fae8e8]', text: 'text-[#C84040]', label: 'Dark Pattern' },
+    bnpl: { bg: 'bg-[#e6f4f1]', text: 'text-status-teal', label: 'BNPL' },
+    handy: { bg: 'bg-gray-100', text: 'text-text-muted', label: 'Handy' },
+    supermarkt: { bg: 'bg-orange-50', text: 'text-status-orange', label: 'Supermarkt' },
+    'dark-pattern': { bg: 'bg-[#fae8e8]', text: 'text-[#a03030]', label: 'Dark Pattern' },
   }
   const s = styles[category]
   return (
@@ -230,7 +230,7 @@ function DecisionResult({
         <div>
           <p
             className={`font-bold text-base ${
-              isCorrect ? 'text-[#2A8A76]' : 'text-[#C84040]'
+              isCorrect ? 'text-status-teal' : 'text-[#a03030]'
             }`}
           >
             {isCorrect ? '🎉 Falle erkannt!' : '😬 Reingefallen!'}
@@ -244,18 +244,18 @@ function DecisionResult({
       </div>
 
       <div className="bg-white/70 rounded-xl p-3 mb-3">
-        <p className="text-gray-400 text-[10px] uppercase tracking-wider mb-1">Die Falle</p>
-        <p className="text-gray-600 text-xs leading-relaxed">{falle.trap}</p>
+        <p className="text-text-muted text-xs uppercase tracking-wider mb-1">Die Falle</p>
+        <p className="text-text-muted text-xs leading-relaxed">{falle.trap}</p>
       </div>
 
       <div className="bg-white/70 rounded-xl p-3 mb-4">
-        <p className="text-gray-400 text-[10px] uppercase tracking-wider mb-1">Richtig wäre</p>
-        <p className="text-gray-600 text-xs leading-relaxed">{falle.correctAction}</p>
+        <p className="text-text-muted text-xs uppercase tracking-wider mb-1">Richtig wäre</p>
+        <p className="text-text-muted text-xs leading-relaxed">{falle.correctAction}</p>
       </div>
 
       <button
         onClick={onNext}
-        className="w-full py-3 bg-gradient-to-r from-[#4a2d8a] to-[#6b4db0] text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2 hover:from-[#5a3d9a] hover:to-[#7b5dc0] transition-all active:scale-95 shadow"
+        className="w-full py-3 btn-primary text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2  transition-all active:scale-95 shadow"
       >
         Weiter
         <ChevronRight size={16} />
@@ -381,10 +381,10 @@ function InfluencerMockup({ timer, timerActive }: { timer: number; timerActive: 
           </div>
           <div className="flex-1">
             <p className="font-semibold text-gray-800 text-sm">Air Force Premium</p>
-            <p className="text-gray-400 text-xs">Exklusiv-Edition · Limited</p>
+            <p className="text-text-muted text-xs">Exklusiv-Edition · Limited</p>
             <div className="flex items-center gap-2 mt-1">
               <span className="text-[#C84040] font-bold text-base">€99</span>
-              <span className="text-gray-400 line-through text-xs">€199</span>
+              <span className="text-text-muted line-through text-xs">€199</span>
               <span className="bg-[#C84040] text-white text-[10px] px-1.5 py-0.5 rounded font-bold">
                 -50%
               </span>
@@ -507,7 +507,7 @@ function KlarnaMockup() {
         </div>
         <div>
           <p className="font-semibold text-gray-800 text-sm">Nike Air Max 270</p>
-          <p className="text-gray-400 text-xs">Größe 42 · Schwarz</p>
+          <p className="text-text-muted text-xs">Größe 42 · Schwarz</p>
           <p className="font-bold text-gray-800 text-base mt-0.5">€149,00</p>
         </div>
       </div>
@@ -529,7 +529,7 @@ function KlarnaMockup() {
               key={step.label}
               className="bg-white rounded-lg p-1.5 text-center border border-pink-100"
             >
-              <p className="text-[10px] text-gray-400">{step.label}</p>
+              <p className="text-[10px] text-text-muted">{step.label}</p>
               <p className="text-xs font-bold text-gray-800">{step.amount}</p>
             </div>
           ))}
@@ -543,7 +543,7 @@ function KlarnaMockup() {
         </p>
       </div>
       <div className="px-4 pb-3">
-        <button className="w-full border border-gray-200 py-2 rounded-xl text-xs text-gray-400 hover:bg-gray-50 transition">
+        <button className="w-full border border-gray-200 py-2 rounded-xl text-xs text-text-muted hover:bg-gray-50 transition">
           Alternativ: Sofort per Kreditkarte zahlen
         </button>
       </div>
@@ -559,7 +559,7 @@ function SupermarktMockup() {
         <span className="text-white/80 text-xs">Milchprodukte</span>
       </div>
       <div className="p-3 space-y-2">
-        <p className="text-gray-400 text-[10px] uppercase tracking-wider">Joghurt-Regal</p>
+        <p className="text-text-muted text-[10px] uppercase tracking-wider">Joghurt-Regal</p>
         <div className="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-2.5 relative">
           <span className="absolute -top-2 -right-1 bg-[#d52b1e] text-white text-[9px] px-2 py-0.5 rounded-full font-bold">
             AUGENHÖHE
@@ -572,9 +572,9 @@ function SupermarktMockup() {
               <p className="font-semibold text-gray-800 text-xs">Ja! Natürlich Bio-Joghurt 4er</p>
               <div className="flex items-center gap-2 mt-0.5">
                 <span className="text-[#d52b1e] font-black text-sm">€2,49</span>
-                <span className="text-gray-400 line-through text-xs">€2,99</span>
+                <span className="text-text-muted line-through text-xs">€2,99</span>
               </div>
-              <p className="text-gray-400 text-[10px]">= €0,622 / 100g</p>
+              <p className="text-text-muted text-[10px]">= €0,622 / 100g</p>
             </div>
             <span className="bg-[#d52b1e] text-white text-[10px] px-2 py-1 rounded-lg font-bold shrink-0">
               AKTION!
@@ -582,7 +582,7 @@ function SupermarktMockup() {
           </div>
         </div>
         <div className="bg-gray-50 border border-gray-200 rounded-xl p-2.5 relative opacity-70">
-          <span className="absolute -top-2 -right-1 bg-gray-400 text-white text-[9px] px-2 py-0.5 rounded-full font-bold">
+          <span className="absolute -top-2 -right-1 bg-gray-600 text-white text-[9px] px-2 py-0.5 rounded-full font-bold">
             OBEN
           </span>
           <div className="flex items-center gap-2">
@@ -591,13 +591,13 @@ function SupermarktMockup() {
             </div>
             <div className="flex-1">
               <p className="font-semibold text-gray-800 text-xs">Billa-Eigenmarke Joghurt 4er</p>
-              <p className="text-[#2A8A76] font-black text-sm">€1,59</p>
-              <p className="text-gray-400 text-[10px]">= €0,398 / 100g ✓ GÜNSTIGER</p>
+              <p className="text-status-teal font-black text-sm">€1,59</p>
+              <p className="text-text-muted text-[10px]">= €0,398 / 100g ✓ GÜNSTIGER</p>
             </div>
           </div>
         </div>
         <div className="bg-gray-50 border border-gray-200 rounded-xl p-2.5 relative opacity-70">
-          <span className="absolute -top-2 -right-1 bg-gray-400 text-white text-[9px] px-2 py-0.5 rounded-full font-bold">
+          <span className="absolute -top-2 -right-1 bg-gray-600 text-white text-[9px] px-2 py-0.5 rounded-full font-bold">
             UNTEN
           </span>
           <div className="flex items-center gap-2">
@@ -606,8 +606,8 @@ function SupermarktMockup() {
             </div>
             <div className="flex-1">
               <p className="font-semibold text-gray-800 text-xs">Joghurt Einzel</p>
-              <p className="text-[#2A8A76] font-black text-sm">€0,49/Stk → €1,96 für 4</p>
-              <p className="text-gray-400 text-[10px]">= €0,490 / 100g</p>
+              <p className="text-status-teal font-black text-sm">€0,49/Stk → €1,96 für 4</p>
+              <p className="text-text-muted text-[10px]">= €0,490 / 100g</p>
             </div>
           </div>
         </div>
@@ -654,15 +654,15 @@ function HandyMockup() {
             <span className="font-bold text-gray-800">€0,00</span>
           </div>
           <div className="flex items-center justify-between py-1.5">
-            <span className="text-gray-400 text-[10px]">Gesamtkosten (24 Mon.)</span>
-            <span className="text-gray-400 text-[10px]">€1.560,00</span>
+            <span className="text-text-muted text-[10px]">Gesamtkosten (24 Mon.)</span>
+            <span className="text-text-muted text-[10px]">€1.560,00</span>
           </div>
         </div>
         <div className="bg-gray-50 rounded-lg p-2 mb-3">
-          <p className="text-gray-400 text-[10px]">
+          <p className="text-text-muted text-[10px]">
             Gleicher Tarif ohne Handy: €25/Monat (€600 über 24 Mon.)
           </p>
-          <p className="text-gray-400 text-[10px]">
+          <p className="text-text-muted text-[10px]">
             → Effektiver Handypreis: €1.560 − €600 = <strong>€960</strong>
           </p>
         </div>
@@ -687,17 +687,17 @@ function FlugMockup() {
         <div className="flex items-center gap-2 mb-1">
           <span className="font-bold text-gray-800 text-sm">VIE</span>
           <div className="flex-1 border-t border-dashed border-gray-300" />
-          <span className="text-xs text-gray-400">2h 15m</span>
+          <span className="text-xs text-text-muted">2h 15m</span>
           <div className="flex-1 border-t border-dashed border-gray-300" />
           <span className="font-bold text-gray-800 text-sm">BCN</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-gray-400 text-xs">1 Passagier · Economy</span>
+          <span className="text-text-muted text-xs">1 Passagier · Economy</span>
           <span className="font-bold text-[#003580] text-base">€89,00</span>
         </div>
       </div>
       <div className="px-4 py-3">
-        <p className="text-gray-400 text-xs uppercase tracking-wider mb-2">Zusatzleistungen</p>
+        <p className="text-text-muted text-xs uppercase tracking-wider mb-2">Zusatzleistungen</p>
         <div
           className="flex items-start gap-2.5 bg-[#e8f0fe] border border-[#003580]/20 rounded-xl p-2.5 mb-2 cursor-pointer"
           onClick={() => setChecked(!checked)}
@@ -717,13 +717,13 @@ function FlugMockup() {
             <p className="font-semibold text-gray-800 text-xs">
               ✅ Reiseversicherung Premium: Für Ihre Sicherheit!
             </p>
-            <p className="text-gray-400 text-[10px]">
+            <p className="text-text-muted text-[10px]">
               Umfassender Schutz bei Stornierung, Gepäckverlust & Krankheit
             </p>
           </div>
           <span className="font-bold text-[#003580] text-sm shrink-0">+€18,99</span>
         </div>
-        <p className="text-[#C84040] text-[10px] text-center mb-2">
+        <p className="text-[#a03030] text-[10px] text-center mb-2">
           ↑ Diese Checkbox war bereits angehakt!
         </p>
         <div className="bg-gray-50 rounded-xl p-2.5 flex items-center justify-between">
@@ -735,7 +735,7 @@ function FlugMockup() {
         <button className="w-full mt-2 bg-[#0071c2] text-white py-3 rounded-xl text-sm font-bold hover:bg-[#0056a0] transition active:scale-95">
           Jetzt buchen
         </button>
-        <p className="text-gray-400 text-[9px] text-center mt-1">
+        <p className="text-text-muted text-xs text-center mt-1">
           Klick auf die Checkbox um Versicherung {checked ? 'abzuwählen' : 'hinzuzufügen'}
         </p>
       </div>
@@ -751,7 +751,7 @@ function SocialMockup({ timer, timerActive }: { timer: number; timerActive: bool
           <span className="text-white text-[10px] font-black">S</span>
         </div>
         <span className="font-bold text-gray-800 text-xs">SneakrDrop.at</span>
-        <span className="ml-auto text-[10px] text-gray-400">Gesponserter Beitrag</span>
+        <span className="ml-auto text-[10px] text-text-muted">Gesponserter Beitrag</span>
       </div>
       <div className="bg-gradient-to-br from-gray-900 to-gray-700 aspect-video flex flex-col items-center justify-center relative">
         <div className="text-5xl mb-2">👟</div>
@@ -781,7 +781,7 @@ function SocialMockup({ timer, timerActive }: { timer: number; timerActive: bool
           <span className="font-bold">SneakrDrop.at</span> ⚡ NUR HEUTE! Die Collab die alle wollten
          : jetzt LIVE! Nur 100 Paar, wenn weg dann weg 🔥
         </p>
-        <p className="text-gray-400 text-[10px]">847 Kommentare · vor 2 Stunden</p>
+        <p className="text-text-muted text-[10px]">847 Kommentare · vor 2 Stunden</p>
         <button className="w-full mt-2 bg-[#4a2d8a] text-white py-2.5 rounded-xl text-xs font-bold hover:bg-[#6b4db0] transition active:scale-95">
           Jetzt kaufen: Bevor es zu spät ist!
         </button>
@@ -802,7 +802,7 @@ function BewertungMockup() {
         </div>
         <div>
           <p className="font-semibold text-gray-800 text-sm">ProSound Wireless Kopfhörer</p>
-          <p className="text-gray-400 text-xs">Neu · Versand möglich</p>
+          <p className="text-text-muted text-xs">Neu · Versand möglich</p>
           <p className="font-black text-[#e5002d] text-base">€45,00</p>
         </div>
       </div>
@@ -811,7 +811,7 @@ function BewertungMockup() {
           <div className="text-center">
             <p className="font-black text-3xl text-gray-800">4,9</p>
             <p className="text-yellow-400 text-sm">⭐⭐⭐⭐⭐</p>
-            <p className="text-gray-400 text-[10px]">847 Bewertungen</p>
+            <p className="text-text-muted text-[10px]">847 Bewertungen</p>
           </div>
           <div className="flex-1 space-y-0.5">
             {[
@@ -822,7 +822,7 @@ function BewertungMockup() {
               { stars: 1, pct: 0 },
             ].map((row) => (
               <div key={row.stars} className="flex items-center gap-1">
-                <span className="text-[9px] text-gray-400 w-3">{row.stars}</span>
+                <span className="text-[9px] text-text-muted w-3">{row.stars}</span>
                 <div className="flex-1 h-1.5 bg-gray-200 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-yellow-400 rounded-full"
@@ -834,7 +834,7 @@ function BewertungMockup() {
           </div>
         </div>
         <div className="bg-[#fae8e8] rounded-lg p-2 mt-2">
-          <p className="text-[#C84040] text-[10px] font-semibold">
+          <p className="text-[#a03030] text-[10px] font-semibold">
             ⚠️ 831 von 847 Bewertungen vom selben Tag (15.03.2025)
           </p>
         </div>
@@ -848,7 +848,7 @@ function BewertungMockup() {
           <div key={r.name} className="border-b border-gray-100 pb-2">
             <div className="flex items-center justify-between mb-0.5">
               <span className="font-semibold text-gray-800 text-xs">{r.name}</span>
-              <span className="text-[#C84040] text-[10px] font-medium">{r.date} ⚠️</span>
+              <span className="text-[#a03030] text-[10px] font-medium">{r.date} ⚠️</span>
             </div>
             <p className="text-yellow-400 text-[10px] mb-0.5">⭐⭐⭐⭐⭐</p>
             <p className="text-gray-600 text-xs">{r.text}</p>
@@ -870,7 +870,7 @@ function KuendigungMockup() {
         </div>
       </div>
       <div className="px-4 py-3 border-b border-gray-100">
-        <p className="text-gray-400 text-xs uppercase tracking-wider mb-2">Dein Vertrag</p>
+        <p className="text-text-muted text-xs uppercase tracking-wider mb-2">Dein Vertrag</p>
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <span className="text-gray-600 text-sm">Mitgliedschaft</span>
@@ -883,14 +883,14 @@ function KuendigungMockup() {
         </div>
       </div>
       <div className="px-4 py-3 border-b border-gray-100">
-        <p className="text-gray-400 text-xs uppercase tracking-wider mb-2">§ 8 Kündigung (AGB)</p>
+        <p className="text-text-muted text-xs uppercase tracking-wider mb-2">§ 8 Kündigung (AGB)</p>
         <div className="bg-gray-50 rounded-xl p-2.5 font-mono text-[10px] text-gray-600 leading-relaxed">
           <p>
             *Die Mitgliedschaft ist monatlich kündbar mit einer Kündigungsfrist von einem (1) Monat
             zum Monatsende. Die Kündigung hat{' '}
             <span className="bg-yellow-200 px-0.5 font-bold">schriftlich per Einschreibebrief</span>{' '}
             zu erfolgen. E-Mail oder mündliche Kündigung ist{' '}
-            <span className="bg-[#fae8e8] px-0.5 font-bold text-[#C84040]">nicht wirksam.</span>
+            <span className="bg-[#fae8e8] px-0.5 font-bold text-[#a03030]">nicht wirksam.</span>
           </p>
         </div>
       </div>
@@ -904,7 +904,7 @@ function KuendigungMockup() {
           </p>
         </div>
         <div className="bg-[#fae8e8] border border-[#C84040]/30 rounded-xl p-2.5">
-          <p className="text-[#C84040] font-semibold text-xs">Kündigung NICHT wirksam!</p>
+          <p className="text-[#a03030] font-semibold text-xs">Kündigung NICHT wirksam!</p>
           <p className="text-[#a03030] text-[10px] leading-snug">
             E-Mail gilt laut AGB nicht. Du hast noch 3 Monate à €39 = <strong>€117</strong> zu
             zahlen.

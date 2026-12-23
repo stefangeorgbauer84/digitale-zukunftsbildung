@@ -19,13 +19,13 @@ export interface GlossarEintrag {
 export const GLOSSAR: GlossarEintrag[] = [
   {
     term: 'Aktie',
-    definition: 'Ein Anteil an einem Unternehmen. Wer eine Aktie besitzt, ist Miteigentümer und profitiert von Gewinnen (Dividenden) sowie Kurssteigerungen – trägt aber auch das Verlustrisiko.',
+    definition: 'Ein Anteil an einem Unternehmen. Wer eine Aktie besitzt, ist Miteigentümer und profitiert von Gewinnen (Dividenden) sowie Kurssteigerungen, trägt aber auch das Verlustrisiko.',
     example: 'Du kaufst 5 Anteile der AlpenTech AG für je 48 €. Steigt der Kurs auf 60 €, macht du 60 € Gewinn.',
     related: ['Kurs', 'Dividende', 'Portfolio'],
   },
   {
     term: 'ETF',
-    definition: 'Ein Exchange Traded Fund – ein Korb aus vielen Wertpapieren, der an der Börse gehandelt wird. ETFs bilden oft einen Index (z. B. alle größten Unternehmen Europas) nach und streuen das Risiko automatisch.',
+    definition: 'Ein Exchange Traded Fund, ein Korb aus vielen Wertpapieren, der an der Börse gehandelt wird. ETFs bilden oft einen Index (z. B. alle größten Unternehmen Europas) nach und streuen das Risiko automatisch.',
     example: 'Der Global Market ETF enthält Anteile an Unternehmen aus über 40 Ländern. Fällt ein Unternehmen, gleichen andere es oft aus.',
     related: ['Diversifikation', 'Risiko', 'Index'],
   },
@@ -37,20 +37,20 @@ export const GLOSSAR: GlossarEintrag[] = [
   },
   {
     term: 'Rendite',
-    definition: 'Der Ertrag einer Investition – ausgedrückt in Prozent des eingesetzten Kapitals. Eine Rendite von +10 % bedeutet: Aus 1.000 € wurden 1.100 €.',
+    definition: 'Der Ertrag einer Investition, ausgedrückt in Prozent des eingesetzten Kapitals. Eine Rendite von +10 % bedeutet: Aus 1.000 € wurden 1.100 €.',
     example: 'Du investierst 5.000 € und hast am Ende 5.600 €. Deine Rendite beträgt +12 %.',
     related: ['Kurs', 'Performance', 'Dividende'],
   },
   {
     term: 'Volatilität',
     definition: 'Das Maß für die Schwankungsintensität eines Wertpapiers. Hohe Volatilität = starke Auf- und Abschwünge. Niedrige Volatilität = ruhige, stabile Kursentwicklung.',
-    example: 'Die AlpenTech AG hat eine Volatilität von 12 % – ihr Kurs kann in einer Runde stark steigen oder fallen. Der Austria ETF mit 4 % bleibt ruhiger.',
+    example: 'Die AlpenTech AG hat eine Volatilität von 12 %: Ihr Kurs kann in einer Runde stark steigen oder fallen. Der Austria ETF mit 4 % bleibt ruhiger.',
     related: ['Risiko', 'Aktie'],
   },
   {
     term: 'Risiko',
     definition: 'Die Möglichkeit, dass eine Investition weniger wert wird als erwartet. Höheres Risiko bedeutet höhere Chancen, aber auch höhere Verlustgefahr. Risiko und Rendite hängen eng zusammen.',
-    example: 'Hochrisiko-Assets können in einer Runde 20 % gewinnen – aber auch 20 % verlieren.',
+    example: 'Hochrisiko-Assets können in einer Runde 20 % gewinnen, aber auch 20 % verlieren.',
     related: ['Volatilität', 'Diversifikation', 'Rendite'],
   },
   {
@@ -67,8 +67,8 @@ export const GLOSSAR: GlossarEintrag[] = [
   },
   {
     term: 'Dividende',
-    definition: 'Ein Teil des Unternehmensgewinns, der an alle ausgeschüttet wird, die Aktien des Unternehmens halten. In dieser Simulation spielen Dividenden keine Rolle – in der Realität sind sie ein wichtiger Renditebestandteil.',
-    example: 'Ein Unternehmen zahlt 2 € Dividende je Aktie. Wer 100 Aktien hält, erhält 200 € – unabhängig vom Kursverlauf.',
+    definition: 'Ein Teil des Unternehmensgewinns, der an alle ausgeschüttet wird, die Aktien des Unternehmens halten. In dieser Simulation spielen Dividenden keine Rolle. In der Realität sind sie ein wichtiger Renditebestandteil.',
+    example: 'Ein Unternehmen zahlt 2 € Dividende je Aktie. Wer 100 Aktien hält, erhält 200 €, unabhängig vom Kursverlauf.',
     related: ['Aktie', 'Rendite'],
   },
   {
@@ -86,7 +86,7 @@ export const GLOSSAR: GlossarEintrag[] = [
   {
     term: 'Bull- und Bärenmarkt',
     definition: 'Bullenmarkt (bullish) = steigende Kurse, positive Stimmung. Bärenmarkt (bearish) = fallende Kurse, negative Stimmung. Diese Begriffe beschreiben die allgemeine Marktrichtung.',
-    example: 'Nach positiven Wirtschaftsdaten steigen viele Kurse gleichzeitig – das ist ein Bullensignal.',
+    example: 'Nach positiven Wirtschaftsdaten steigen viele Kurse gleichzeitig. Das ist ein Bullensignal.',
     related: ['Kurs', 'Volatilität'],
   },
 ]

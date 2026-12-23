@@ -50,7 +50,7 @@ export default function LehrpersonenAuswertung({ state, assets, onClose }: Props
     { label: 'Performance (40 %)', value: breakdown.perfScore, weight: 0.4 },
     { label: 'Diversifikation (20 %)', value: breakdown.diversiScore, weight: 0.2 },
     { label: 'Reflexion (20 %)', value: breakdown.reflScore, weight: 0.2 },
-    { label: `Rollenbonus – ${roleDef.name} (15 %)`, value: breakdown.roleScore, weight: 0.15 },
+    { label: `Rollenbonus: ${roleDef.name} (15 %)`, value: breakdown.roleScore, weight: 0.15 },
     { label: 'Risikobewusstsein (5 %)', value: breakdown.riskScore, weight: 0.05 },
   ]
 
@@ -166,7 +166,7 @@ export default function LehrpersonenAuswertung({ state, assets, onClose }: Props
                 <li>• <strong>Geringe Diversifikation:</strong> Hier wurde wenig gestreut. Fragen Sie: Warum? War es Absicht (spekulative Rolle) oder fehlte das Verständnis für Klumpenrisiko?</li>
               )}
               {state.reflections.filter(r => r.answer.trim().length > 10).length < state.totalRounds / 2 && (
-                <li>• <strong>Wenig Reflexion:</strong> Nur {state.reflections.filter(r => r.answer.trim().length > 10).length} Fragen beantwortet. Ermutigen Sie in der nächsten Runde zum Schreiben – auch kurze Antworten helfen.</li>
+                <li>• <strong>Wenig Reflexion:</strong> Nur {state.reflections.filter(r => r.answer.trim().length > 10).length} Fragen beantwortet. Ermutigen Sie in der nächsten Runde zum Schreiben. Auch kurze Antworten helfen.</li>
               )}
               {state.transactions.length < 3 && (
                 <li>• <strong>Wenig Aktivität:</strong> Sehr wenige Transaktionen. Lag es an Unsicherheit, fehlender Zeit oder bewusster Strategie?</li>
@@ -174,7 +174,7 @@ export default function LehrpersonenAuswertung({ state, assets, onClose }: Props
               {missionFulfilled && (
                 <li>• <strong>Mission erfüllt ({roleDef.name}):</strong> Gratulieren Sie! Diskutieren Sie, welche Entscheidungen zur Zielerfüllung beigetragen haben.</li>
               )}
-              <li>• <strong>Allgemein:</strong> Vergleichen Sie Performance mit Risiko-Score – hohe Rendite mit sehr hohem Risiko ist anders zu bewerten als moderate Rendite mit bedachtem Risikomanagement.</li>
+              <li>• <strong>Allgemein:</strong> Vergleichen Sie Performance mit Risiko-Score: Hohe Rendite mit sehr hohem Risiko ist anders zu bewerten als moderate Rendite mit bedachtem Risikomanagement.</li>
             </ul>
           </div>
 

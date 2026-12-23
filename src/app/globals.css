@@ -14,6 +14,8 @@
   --shadow-card-hover: 0 8px 32px rgba(74,45,138,0.16), 0 2px 8px rgba(0,0,0,0.06);
   --shadow-hover: 0 12px 40px rgba(74, 45, 138, 0.18);
   --shadow-glow: 0 0 80px rgba(107, 77, 176, 0.4);
+  /* Ein Markenverlauf für Seitenköpfe und Bänder (Vorbild: Newsletter-Karte) */
+  --brand-gradient: linear-gradient(135deg, #2d1b69 0%, #4a2d8a 55%, #6b46c1 100%);
   --radius-xl: 20px;
   --radius-2xl: 28px;
 }
@@ -62,6 +64,12 @@
     transform: translateY(-6px);
     box-shadow: var(--shadow-card-hover);
   }
+
+  /* Hauptknopf: auf hellem Grund violett, auf dunklem Grund gold */
+  .btn-primary { background-color: #4a2d8a; color: #fff; }
+  .btn-primary:hover { background-color: #6b4db0; }
+  .btn-gold { background-color: #f5b82e; color: #2d1b69; }
+  .btn-gold:hover { background-color: #ffc94d; }
 
   .shadow-card { box-shadow: var(--shadow-card); }
   .shadow-card-hover { box-shadow: var(--shadow-card-hover); }
@@ -202,4 +210,10 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Kartenreihe am Handy: wischen statt endlos scrollen. Ausserhalb von @layer, damit es vor den Raster-Klassen gilt. */
+@media (max-width: 767px) {
+  .wisch { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: -1.5rem; padding: 0.25rem 1.5rem 1rem; scroll-padding-inline: 1.5rem; }
+  .wisch > * { flex: 0 0 85%; scroll-snap-align: start; }
 }

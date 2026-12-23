@@ -45,7 +45,7 @@ const auszeichnungen = [
     badge: 'Offiziell anerkannt',
     titel: 'Nationale Finanzbildungsstrategie',
     beschreibung: 'Skills-UP! ist Teil der Nationalen Finanzbildungsstrategie der österreichischen Bundesregierung. Koordiniert wird sie durch das Bundesministerium für Finanzen.',
-    accent: '#2A8A76',
+    accent: '#1E6B5B',
     bg: '#e6f4f1',
   },
   {
@@ -164,10 +164,10 @@ export default function UeberUns() {
         <div className="max-w-6xl mx-auto px-6">
           {/* Haupt-Zahl prominent */}
           <div className="rounded-3xl p-8 mb-6 text-center"
-            style={{ background: 'linear-gradient(135deg, #4a2d8a 0%, #2a8a76 100%)' }}>
+            style={{ background: 'var(--brand-gradient)' }}>
             <p className="font-heading text-6xl md:text-7xl font-bold text-white leading-none mb-2">{fmt(GESAMTZAHLEN.jugendliche)}</p>
             <p className="font-heading font-700 text-white/80 text-lg">Jugendliche erreicht seit der Gründung 2021</p>
-            <p className="font-body text-white/70 text-sm mt-1 max-w-2xl mx-auto">{GESAMTZAHLEN.erklaerung} Auf der Plattform aktuell {LERNENDE} Konten.</p>
+            <p className="font-body text-white/80 text-sm mt-1 max-w-2xl mx-auto">{GESAMTZAHLEN.erklaerung} Auf der Plattform aktuell {LERNENDE} Konten.</p>
           </div>
 
           {/* Detail-Zahlen 3+3 Grid */}
@@ -184,14 +184,14 @@ export default function UeberUns() {
                 zahl: fmt(VEREIN.berufsschulen),
                 label: 'Berufsschulen',
                 sub: `${fmt(VEREIN.workshops)} Workshops durchgeführt`,
-                color: '#2a8a76', bg: '#e6f4f1',
+                color: '#1E6B5B', bg: '#e6f4f1',
                 icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>,
               },
               {
                 zahl: fmt(GESAMTZAHLEN.lehrkraefte),
                 label: 'Lehrkräfte eingebunden',
                 sub: `Seit 2021, davon ${fmt(VEREIN.lehrkraefteBerufsschule)} an Berufsschulen`,
-                color: '#D87228', bg: '#fdf0e6',
+                color: '#A84E12', bg: '#fdf0e6',
                 icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
               },
               {
@@ -275,7 +275,7 @@ export default function UeberUns() {
               <div className="absolute bottom-0 left-0 right-0 p-6"
                 style={{ background: 'linear-gradient(to top, rgba(26,16,64,0.85) 0%, transparent 100%)' }}>
                 <p className="font-heading font-700 text-white text-base">Marina Winkler, MA</p>
-                <p className="font-body text-white/70 text-sm">Obfrau & Gründerin, Skills-UP!</p>
+                <p className="font-body text-white/80 text-sm">Obfrau & Gründerin, Skills-UP!</p>
               </div>
             </div>
           </div>
@@ -324,13 +324,13 @@ export default function UeberUns() {
               },
               {
                 icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
-                color: '#2a8a76', bg: '#e6f4f1',
+                color: '#1E6B5B', bg: '#e6f4f1',
                 title: 'Lehrkräfte entlasten',
                 desc: 'Fertige Module ohne Vorbereitungsaufwand und ein Dashboard, das Korrekturarbeit abnimmt. Mehr Zeit für das, was zählt.',
               },
               {
                 icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
-                color: '#D87228', bg: '#fdf0e6',
+                color: '#A84E12', bg: '#fdf0e6',
                 title: 'Österreichischer Kontext',
                 desc: 'FinanzOnline, Kollektivvertrag, FMA, KSV: wir erklären das österreichische Finanzsystem mit echten Beispielen aus dem Leben.',
               },
@@ -373,7 +373,7 @@ export default function UeberUns() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 gap-6">
             {auszeichnungen.map((a) => (
               <div key={a.titel} className="rounded-3xl p-7 border border-gray-100 hover:shadow-card-hover transition-all flex flex-col gap-5"
                 style={{ background: a.bg }}>
@@ -530,16 +530,16 @@ export default function UeberUns() {
       <section className="py-20 px-6">
         <div className="max-w-3xl mx-auto text-center">
           <div className="rounded-3xl p-10 md:p-14 text-white relative overflow-hidden"
-            style={{ background: 'linear-gradient(135deg, #4a2d8a 0%, #6b4db0 50%, #2a8a76 100%)' }}>
+            style={{ background: 'var(--brand-gradient)' }}>
             <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
               Skills-UP! an Ihre Schule bringen?
             </h2>
-            <p className="text-white/70 font-body text-lg mb-8">
+            <p className="text-white/80 font-body text-lg mb-8">
               Wir richten uns nach Ihrem Schuljahr. Schicken Sie uns eine kurze Nachricht. Wir melden uns innerhalb von 24 Stunden.
             </p>
-            <p className="text-white/75 text-xs font-body mb-6">Skills-UP! wird vom gemeinnützigen Verein zur Entwicklung der digitalen Zukunftsbildung betrieben. Sitz in Wien.</p>
+            <p className="text-white/80 text-xs font-body mb-6">Skills-UP! wird vom gemeinnützigen Verein zur Entwicklung der digitalen Zukunftsbildung betrieben. Sitz in Wien.</p>
             <Link href="/#kontakt"
-              className="inline-flex items-center gap-2 bg-white text-primary-dark font-body font-700 px-8 py-4 rounded-xl hover:bg-gray-50 transition-all hover:scale-105 active:scale-95 shadow-xl">
+              className="inline-flex items-center gap-2 btn-gold font-body font-700 px-8 py-4 rounded-xl transition-all active:scale-95 shadow-xl">
               Gespräch anfragen
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </Link>

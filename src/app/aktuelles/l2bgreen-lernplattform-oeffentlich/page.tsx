@@ -73,7 +73,7 @@ const links = [
 ]
 
 const P = 'font-body text-gray-700 leading-relaxed mb-6'
-const H2 = 'font-heading text-2xl font-bold mb-4 mt-12'
+const H2 = 'font-heading text-2xl md:text-3xl font-bold mb-4 mt-12'
 const A = 'font-bold underline underline-offset-2 hover:opacity-80'
 
 function Ext({ href, children }: { href: string; children: React.ReactNode }) {
@@ -90,25 +90,25 @@ export default function L2BGreenPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <SiteNav />
       <main id="main-content">
-        <section className="pt-32 pb-16 px-6" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+        <section className="pt-32 pb-16 px-6" style={{ background: 'var(--brand-gradient)' }}>
           <div className="max-w-3xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 text-xs font-body text-white/75">
+              <ol className="flex items-center gap-2 text-xs font-body text-white/80">
                 <li><Link href="/" className="hover:text-white/70 transition-colors">Home</Link></li>
                 <li aria-hidden="true">/</li>
                 <li><Link href="/aktuelles" className="hover:text-white/70 transition-colors">Aktuelles</Link></li>
                 <li aria-hidden="true">/</li>
-                <li className="text-white/60">L2BGreen</li>
+                <li className="text-white/80">L2BGreen</li>
               </ol>
             </nav>
             <div className="inline-flex items-center gap-2 text-xs font-body font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-6"
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.15)' }}>
+              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.15)' }}>
               Vereinsprojekt · 18. November 2026
             </div>
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
               {TITEL}
             </h1>
-            <p className="font-body text-white/70 text-xl leading-relaxed">
+            <p className="font-body text-white/80 text-xl leading-relaxed">
               Unser Verein ist Partner im europäischen Erasmus+ Projekt L2BGreen (Learning to Be Green). Die Lernumgebung des Projekts steht jetzt allen offen.
             </p>
           </div>
@@ -181,15 +181,14 @@ export default function L2BGreenPage() {
               ))}
             </div>
 
-            <div className="rounded-2xl overflow-hidden" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+            <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--brand-gradient)' }}>
               <div className="p-8 md:p-10 flex flex-col md:flex-row items-center gap-6">
                 <div className="flex-1">
                   <p className="font-heading text-xl font-bold text-white mb-2">Gleich ausprobieren: ein Business Case mit Gaia.</p>
-                  <p className="font-body text-white/70 text-sm leading-relaxed">Der Lernkatalog ist offen, auf Deutsch verfügbar und braucht keine Vorkenntnisse.</p>
+                  <p className="font-body text-white/80 text-sm leading-relaxed">Der Lernkatalog ist offen, auf Deutsch verfügbar und braucht keine Vorkenntnisse.</p>
                 </div>
                 <a href={L2B.katalog} target="_blank" rel="noopener noreferrer"
-                  className="shrink-0 font-body font-bold text-sm px-6 py-3 rounded-xl text-white transition-all hover:opacity-90"
-                  style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
+                  className="shrink-0 font-body font-bold text-sm px-6 py-3 rounded-xl btn-gold transition-all">
                   Zum Lernkatalog
                 </a>
               </div>

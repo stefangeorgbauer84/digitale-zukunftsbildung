@@ -17,7 +17,7 @@ export default function ErrorPage({
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center"
-      style={{ background: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 55%, #1a5c4e 100%)' }}>
+      style={{ background: 'var(--brand-gradient)' }}>
       <h1 className="font-heading text-3xl md:text-4xl font-bold text-white mb-4">
         Da ist etwas schiefgelaufen.
       </h1>
@@ -27,7 +27,7 @@ export default function ErrorPage({
       <div className="flex flex-col sm:flex-row gap-4">
         <button
           onClick={reset}
-          className="px-6 py-3 rounded-xl font-body font-700 text-sm bg-white text-primary-dark hover:bg-gray-100 transition-all active:scale-95"
+          className="px-6 py-3 rounded-xl font-body font-700 text-sm btn-gold transition-all active:scale-95"
         >
           Nochmal versuchen
         </button>

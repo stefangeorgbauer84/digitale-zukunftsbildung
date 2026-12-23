@@ -56,20 +56,20 @@ export default function FinanzbildungPflichtfach2027() {
       <SiteNav />
       <main id="main-content">
         {/* Hero */}
-        <section className="pt-32 pb-16 px-6" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+        <section className="pt-32 pb-16 px-6" style={{ background: 'var(--brand-gradient)' }}>
           <div className="max-w-3xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 text-xs font-body text-white/75">
+              <ol className="flex items-center gap-2 text-xs font-body text-white/80">
                 <li><Link href="/" className="hover:text-white/70 transition-colors">Home</Link></li>
                 <li aria-hidden="true">/</li>
                 <li><Link href="/aktuelles" className="hover:text-white/70 transition-colors">Aktuelles</Link></li>
                 <li aria-hidden="true">/</li>
-                <li className="text-white/60">Finanzbildung Pflichtfach 2027</li>
+                <li className="text-white/80">Finanzbildung Pflichtfach 2027</li>
               </ol>
             </nav>
 
             <div className="inline-flex items-center gap-2 text-xs font-body font-700 uppercase tracking-widest px-3 py-1.5 rounded-full mb-6"
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.15)' }}>
+              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.15)' }}>
               <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
               </svg>
@@ -79,7 +79,7 @@ export default function FinanzbildungPflichtfach2027() {
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
               Finanzbildung wird Pflichtfach 2027: was das für österreichische Schulen bedeutet.
             </h1>
-            <p className="font-body text-white/70 text-xl leading-relaxed">
+            <p className="font-body text-white/80 text-xl leading-relaxed">
               Ab dem Schuljahr 2027/28 ist Finanzbildung im österreichischen Lehrplan verankert. Was das konkret bedeutet, welche Schultypen betroffen sind und wie Schulen jetzt die Weichen stellen können.
             </p>
           </div>
@@ -145,7 +145,7 @@ export default function FinanzbildungPflichtfach2027() {
               ].map((c) => (
                 <div key={c.title} className="rounded-xl p-4 border border-gray-100 bg-gray-50">
                   <p className="font-heading font-bold text-sm mb-1" style={{ color: '#1a1040' }}>{c.title}</p>
-                  <p className="font-body text-xs text-gray-500 leading-relaxed">{c.desc}</p>
+                  <p className="font-body text-xs text-text-muted leading-relaxed">{c.desc}</p>
                 </div>
               ))}
             </div>
@@ -166,8 +166,7 @@ export default function FinanzbildungPflichtfach2027() {
                 Genau hier setzt Skills-UP! an. Alle Module sind lehrplankonform, didaktisch aufbereitet und können ohne Vorbereitungsaufwand eingesetzt werden. Lehrkräfte laden das Programm im Lehrkräfte-Dashboard und unterrichten sofort.
               </p>
               <Link href="/schulen"
-                className="inline-flex items-center gap-2 font-body font-700 text-sm px-5 py-3 rounded-xl text-white transition-all hover:opacity-90"
-                style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
+                className="inline-flex items-center gap-2 font-body font-700 text-sm px-5 py-3 rounded-xl btn-primary transition-all">
                 Schultyp auswählen
                 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </Link>
@@ -201,19 +200,18 @@ export default function FinanzbildungPflichtfach2027() {
             </p>
 
             {/* CTA */}
-            <div className="not-prose rounded-2xl overflow-hidden" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+            <div className="not-prose rounded-2xl overflow-hidden" style={{ background: 'var(--brand-gradient)' }}>
               <div className="p-8 md:p-10 flex flex-col md:flex-row items-center gap-6">
                 <div className="flex-1">
                   <p className="font-heading text-xl font-bold text-white mb-2">Skills-UP! ist jetzt einsetzbar.</p>
-                  <p className="font-body text-white/60 text-sm leading-relaxed">12 Module, lehrplankonform, DSGVO-sicher. Demo anfordern und in 48 Stunden starten.</p>
+                  <p className="font-body text-white/80 text-sm leading-relaxed">12 Module, lehrplankonform, DSGVO-sicher. Demo anfordern und in 48 Stunden starten.</p>
                 </div>
                 <div className="flex gap-3 shrink-0 flex-wrap justify-center">
                   <Link href="/schulen"
-                    className="font-body font-700 text-sm px-5 py-3 rounded-xl text-white transition-all hover:opacity-90"
-                    style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
+                    className="font-body font-700 text-sm px-5 py-3 rounded-xl btn-gold transition-all">
                     Schultyp ansehen
                   </Link>
-                  <Link href="/#kontakt"
+                  <Link href="/demo-anfragen"
                     className="font-body font-700 text-sm px-5 py-3 rounded-xl text-white/80 border border-white/20 hover:border-white/40 transition-all">
                     Demo anfragen
                   </Link>

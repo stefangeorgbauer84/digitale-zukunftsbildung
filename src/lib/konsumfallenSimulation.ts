@@ -54,8 +54,8 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     category: 'abo-falle',
     icon: '📺',
     scenario:
-      'Du hast vor einem Monat einen Gratis-Probemonat bei einem Streamingdienst gestartet. Keine E-Mail, keine Erinnerung — aber heute bucht er automatisch €15,99 von deinem Konto ab.',
-    trap: 'Der "Gratis-Monat" verlängert sich automatisch. Der Kleinstdruck beim Anmelden lautete: "Nach 30 Tagen automatisch €15,99/Monat — jederzeit kündbar." Kündbar ja, aber du musst aktiv werden — der Dienst nicht.',
+      'Du hast vor einem Monat einen Gratis-Probemonat bei einem Streamingdienst gestartet. Keine E-Mail, keine Erinnerung, aber heute bucht er automatisch €15,99 von deinem Konto ab.',
+    trap: 'Der "Gratis-Monat" verlängert sich automatisch. Der Kleinstdruck beim Anmelden lautete: "Nach 30 Tagen automatisch €15,99/Monat, jederzeit kündbar." Kündbar ja, aber du musst aktiv werden, der Dienst nicht.',
     correctAction:
       'Beim Gratis-Angebot sofort im Kalender erinnern lassen, wann die Testphase endet. Zahlungsmethode prüfen. Im Zweifel: erst nach 2 Wochen anmelden, damit genug Zeit zum Kündigen bleibt.',
     wrongAction:
@@ -64,8 +64,8 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     timePressure: 0,
     clues: [
       '"Nach 30 Tagen €15,99/Monat" im Kleinstdruck unter dem Anmeldebutton',
-      'Kreditkarte wird bei Anmeldung verlangt — nicht erst nach dem Gratis-Monat',
-      'Keine automatische Kündigung — du musst selbst aktiv werden',
+      'Kreditkarte wird bei Anmeldung verlangt, nicht erst nach dem Gratis-Monat',
+      'Keine automatische Kündigung: Du musst selbst aktiv werden',
     ],
     mockupType: 'netflix',
   },
@@ -75,16 +75,16 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     category: 'influencer',
     icon: '⏱️',
     scenario:
-      'Ein TikTok-Account, dem du gerne folgst, postet einen "exklusiven" Deal: Sneaker um 50% reduziert — "NUR HEUTE, 23:59 Uhr ist Schluss!" Ein Countdown läuft. Originalpreis: €199, jetzt €99.',
-    trap: 'Der Countdown startet bei jedem Website-Besuch neu. Der "Originalpreis" von €199 war nie der echte Preis — das Modell wurde noch nie teurer als €99 verkauft. Die Person im Video bekommt Provision für jeden Kauf.',
+      'Ein TikTok-Account, dem du gerne folgst, postet einen "exklusiven" Deal: Sneaker um 50% reduziert: "NUR HEUTE, 23:59 Uhr ist Schluss!" Ein Countdown läuft. Originalpreis: €199, jetzt €99.',
+    trap: 'Der Countdown startet bei jedem Website-Besuch neu. Der "Originalpreis" von €199 war nie der echte Preis. Das Modell wurde noch nie teurer als €99 verkauft. Die Person im Video bekommt Provision für jeden Kauf.',
     correctAction:
-      'Preis auf anderen Plattformen vergleichen (idealo.at, willhaben). Countdown-Timer in neuem Browser-Tab öffnen — wenn er neustartet, ist er fake. Gesetz: Preisangabenverordnung verlangt echten Vorpreis.',
+      'Preis auf anderen Plattformen vergleichen (idealo.at, willhaben). Countdown-Timer in neuem Browser-Tab öffnen: Wenn er neustartet, ist er fake. Gesetz: Preisangabenverordnung verlangt echten Vorpreis.',
     wrongAction: 'Aus FOMO sofort kaufen ohne Preisvergleich, weil der "Timer" Druck macht.',
     cost: 99,
     timePressure: 30,
     clues: [
       'Countdown startet immer wieder von vorne (teste: Seite neu laden)',
-      'Influencer-Link enthält Affiliate-Code — Der Account verdient an jedem Kauf',
+      'Influencer-Link enthält Affiliate-Code: Der Account verdient an jedem Kauf',
       '"Originalpreis €199" lässt sich nirgendwo verifizieren',
     ],
     mockupType: 'influencer',
@@ -95,7 +95,7 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     category: 'gaming',
     icon: '🎮',
     scenario:
-      'Ein neues Mobile-Game im AppStore: "Starter-Pack — Nur heute €0,99!" Du kaufst, spielst und merkst: Um weiterzukommen, brauchst du Gems. 500 Gems = €4,99. Du spielst jeden Tag...',
+      'Ein neues Mobile-Game im AppStore: "Starter-Pack: Nur heute €0,99!" Du kaufst, spielst und merkst: Um weiterzukommen, brauchst du Gems. 500 Gems = €4,99. Du spielst jeden Tag...',
     trap: 'Das Spiel ist um Mikrotransaktionen herum designed (Pay-to-Win). Der "Starter-Pack" ist ein Haken. Durchschnittliche Ausgaben in Gratis-Games mit In-App-Käufen: €30–200/Monat bei regelmäßigem Spielen.',
     correctAction:
       'Vor dem Download: AppStore-Eintrag zeigt "In-App-Käufe" an. Reviews nach "Pay-to-Win" durchsuchen. Budget für In-App-Käufe fix setzen (z.B. €5/Monat) und nie überschreiten.',
@@ -104,7 +104,7 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     cost: 156,
     timePressure: 0,
     clues: [
-      '"In-App-Käufe" im AppStore-Eintrag sichtbar — bedeutet: Game verdient an Käufen',
+      '"In-App-Käufe" im AppStore-Eintrag sichtbar, das bedeutet: Game verdient an Käufen',
       'Gratis-Spiele mit zu perfektem Design sind meist Pay-to-Win',
       '"Nur heute"-Starter-Pack erscheint für neue Accounts immer',
     ],
@@ -112,11 +112,11 @@ export const KONSUMFALLEN: KonsumFalle[] = [
   },
   {
     id: 'klarna-bnpl',
-    title: 'Klarna "0% Zinsen" — Ratenkauf-Falle',
+    title: 'Klarna "0% Zinsen": Ratenkauf-Falle',
     category: 'bnpl',
     icon: '💳',
     scenario:
-      'Neue Sneakers auf einem Onlineshop: €149. Klarna bietet "Jetzt kaufen, später zahlen — 0% Zinsen, 3 Raten." Du denkst: günstig! Du kaufst. Drei Monate später vergisst du eine Zahlung...',
+      'Neue Sneakers auf einem Onlineshop: €149. Klarna bietet "Jetzt kaufen, später zahlen: 0% Zinsen, 3 Raten." Du denkst: günstig! Du kaufst. Drei Monate später vergisst du eine Zahlung...',
     trap: 'Bei Zahlungsverzug: Mahngebühren €15–35, danach Inkasso. Klarna meldet Zahlungsausfälle an Kreditauskunfteien. Einmal Eintrag = schlechterer Kredit-Score für Jahre. In Deutschland/Österreich zunehmend reguliert, aber Fallen bestehen.',
     correctAction:
       'BNPL nur wenn du das Geld sofort hättest. Sofort Dauerauftrag einrichten. AGB lesen: Was passiert bei Verzug? Kreditauskunft-Auswirkungen prüfen.',
@@ -126,8 +126,8 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     timePressure: 0,
     clues: [
       'Kleindruck: "Bei Zahlungsverzug fallen Mahngebühren an"',
-      '"0% Zinsen" gilt nur bei pünktlicher Zahlung — danach teuer',
-      'Klarna prüft Bonität — das hinterlässt eine Spur',
+      '"0% Zinsen" gilt nur bei pünktlicher Zahlung, danach teuer',
+      'Klarna prüft Bonität. Das hinterlässt eine Spur',
     ],
     mockupType: 'klarna',
   },
@@ -145,7 +145,7 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     cost: 18,
     timePressure: 0,
     clues: [
-      'Preis pro 100g auf Preisschild prüfen — nicht Gesamtpreis',
+      'Preis pro 100g auf Preisschild prüfen, nicht Gesamtpreis',
       'Hausmarke liegt meist unten oder oben, nie auf Augenhöhe',
       '"Streichpreis" wurde legal nur 1 Woche vorher kurz erhöht',
     ],
@@ -157,15 +157,15 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     category: 'handy',
     icon: '📱',
     scenario:
-      'A1-Shop: "iPhone 16 GRATIS — nur mit 2-Jahres-Vertrag um €65/Monat!" Das klingt super — du bekommst ein iPhone im Wert von €999 geschenkt. Du unterschreibst.',
-    trap: '2 Jahre × €65 = €1.560 Gesamtkosten. Gleicher Tarif ohne Handy: €25/Monat = €600. Du zahlst €960 für das "Gratis"-Handy — das ist fast €1.000 für ein Gerät im Wert von €999. Kein echtes Angebot.',
+      'A1-Shop: "iPhone 16 GRATIS, nur mit 2-Jahres-Vertrag um €65/Monat!" Das klingt super: Du bekommst ein iPhone im Wert von €999 geschenkt. Du unterschreibst.',
+    trap: '2 Jahre × €65 = €1.560 Gesamtkosten. Gleicher Tarif ohne Handy: €25/Monat = €600. Du zahlst €960 für das "Gratis"-Handy. Das ist fast €1.000 für ein Gerät im Wert von €999. Kein echtes Angebot.',
     correctAction:
       'Immer Gesamtkosten berechnen: (Monatsrate × Laufzeit) + Anschlusspreis. Dann: Was kostet Tarif ohne Handy? Differenz = echter Handypreis. Oft günstiger: SIM-only + Handy gebraucht (willhaben.at).',
     wrongAction: 'Sich vom Wort "gratis" verführen lassen ohne Gesamtkosten zu rechnen.',
     cost: 360,
     timePressure: 0,
     clues: [
-      'Monatspreis × 24 Monate = Gesamtkosten — rechne das immer durch',
+      'Monatspreis × 24 Monate = Gesamtkosten: Rechne das immer durch',
       'Gleicher Tarif ohne Handy prüfen (A1-Website: SIM-only Tarife)',
       '"Gratis" bedeutet im Vertragswesen fast nie wirklich gratis',
     ],
@@ -177,15 +177,15 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     category: 'dark-pattern',
     icon: '☑️',
     scenario:
-      'Du buchst einen Flug Wien–Barcelona für €89. Im letzten Buchungsschritt, direkt vor "Jetzt kaufen": Eine Checkbox ist schon angehakt: "Reiseversicherung Premium €18,99 — für Ihre Sicherheit!"',
-    trap: 'Dark Pattern: Die Checkbox ist vorangehakt. Wer nicht aufpasst und nicht abhakt, zahlt automatisch €18,99 extra. Gesamtpreis steigt auf €107,99 — die meisten merken es erst auf der Rechnung.',
+      'Du buchst einen Flug Wien–Barcelona für €89. Im letzten Buchungsschritt, direkt vor "Jetzt kaufen": Eine Checkbox ist schon angehakt: "Reiseversicherung Premium €18,99 für Ihre Sicherheit!"',
+    trap: 'Dark Pattern: Die Checkbox ist vorangehakt. Wer nicht aufpasst und nicht abhakt, zahlt automatisch €18,99 extra. Gesamtpreis steigt auf €107,99. Die meisten merken es erst auf der Rechnung.',
     correctAction:
       'Jeden Buchungsschritt langsam durchlesen. Alle vorausgewählten Optionen bewusst prüfen. Im letzten Schritt Gesamtbetrag mit Ausgangsspreis vergleichen.',
     wrongAction: 'Durch die Buchungsschritte klicken ohne zu lesen.',
     cost: 18.99,
     timePressure: 0,
     clues: [
-      'Checkbox ist bereits angehakt — du musst aktiv ABWÄHLEN',
+      'Checkbox ist bereits angehakt: Du musst aktiv ABWÄHLEN',
       'Gesamtpreis im letzten Schritt sorgfältig mit Startpreis vergleichen',
       'Reiseversicherungen bei spezialisierten Anbietern oft günstiger',
     ],
@@ -197,15 +197,15 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     category: 'influencer',
     icon: '👟',
     scenario:
-      '"NUR 100 PAAR! Nike Air Max Limited Edition — Nur auf unserer Website, nie wieder erhältlich!" Instagram-Werbung. €189. Du kaufst sofort aus Angst, leer auszugehen.',
-    trap: 'Zwei Monate später: Das gleiche Modell ist regulär bei Intersport, Zalando und Sport Scheck um €129 erhältlich. Die "100 Paar" waren die erste Produktionscharge — mehr kamen nach.',
+      '"NUR 100 PAAR! Nike Air Max Limited Edition: Nur auf unserer Website, nie wieder erhältlich!" Instagram-Werbung. €189. Du kaufst sofort aus Angst, leer auszugehen.',
+    trap: 'Zwei Monate später: Das gleiche Modell ist regulär bei Intersport, Zalando und Sport Scheck um €129 erhältlich. Die "100 Paar" waren die erste Produktionscharge. Mehr kamen nach.',
     correctAction:
-      'FOMO ist eine Marketing-Emotion, keine Realität. Warte 48 Stunden. Wenn das Produkt weg ist, war es wirklich limitiert. Wenn nicht — Preisentwicklung verfolgen. "Limitiert" ist fast immer Marketing.',
+      'FOMO ist eine Marketing-Emotion, keine Realität. Warte 48 Stunden. Wenn das Produkt weg ist, war es wirklich limitiert. Wenn nicht: Preisentwicklung verfolgen. "Limitiert" ist fast immer Marketing.',
     wrongAction: 'Aus Angst sofort kaufen ohne zu warten oder zu vergleichen.',
     cost: 60,
     timePressure: 45,
     clues: [
-      '"Limited" ist kein Rechtsbegriff — beliebig oft verwendbar',
+      '"Limited" ist kein Rechtsbegriff, beliebig oft verwendbar',
       'Preis auf idealo.at, Zalando, Kleider Bauer vergleichen',
       '48-Stunden-Regel: Wenn du es morgen noch willst, kauf es dann',
     ],
@@ -225,15 +225,15 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     cost: 45,
     timePressure: 0,
     clues: [
-      'Alle Bewertungen vom gleichen Tag oder derselben Woche — Warnsignal',
-      'Nur 5-Sterne-Bewertungen ohne einzige negative Review — unrealistisch',
+      'Alle Bewertungen vom gleichen Tag oder derselben Woche: Warnsignal',
+      'Nur 5-Sterne-Bewertungen ohne einzige negative Review: unrealistisch',
       'Bewertungstexte sind nichtssagend und könnten für jedes Produkt stehen',
     ],
     mockupType: 'bewertung',
   },
   {
     id: 'kuendigungsfrist',
-    title: '"Monatlich kündbar" — Kleingedrucktes',
+    title: '"Monatlich kündbar": Kleingedrucktes',
     category: 'abo-falle',
     icon: '📄',
     scenario:
@@ -246,7 +246,7 @@ export const KONSUMFALLEN: KonsumFalle[] = [
     timePressure: 0,
     clues: [
       'AGB: "Kündigung nur schriftlich per Post, Einschreiben"',
-      '"Monatlich kündbar" ≠ sofort kündbar — Frist läuft ab Eingang',
+      '"Monatlich kündbar" ≠ sofort kündbar: Frist läuft ab Eingang',
       'Fitness-Studios sind berüchtigt für schwierige Kündigungen in Österreich',
     ],
     mockupType: 'kuendigung',
@@ -287,7 +287,7 @@ export function getRanking(score: number): {
     title: 'Noch Lernbedarf',
     emoji: '📚',
     description:
-      'Einige Fallen haben dich erwischt — genau dafür ist diese Übung da. Lies die Tipps und probier es nochmal!',
+      'Einige Fallen haben dich erwischt. Genau dafür ist diese Übung da. Lies die Tipps und probier es nochmal!',
     color: '#C84040',
   }
 }

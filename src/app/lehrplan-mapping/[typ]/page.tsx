@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import Sprungmarken from '@/components/Sprungmarken'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import LehrplanAtlas from '../LehrplanAtlas'
+import { fachZuLehrkraft } from '../daten/auswahl'
 import {
   SCHULFORM_IDS,
   SCHULSEITE,
@@ -99,6 +101,7 @@ export default async function SchulformSeite({ params }: Props) {
   if (!t) notFound()
   const k = kurzfassung(typ)
   const schulseite = SCHULSEITE[typ]
+  const demoHref = schulseite ? `/demo-anfragen?schule=${schulseite}` : '/demo-anfragen'
   const jetzt = aktuellesSchuljahr()
   const naechstes = k.fahrplan.find((j) => j.schuljahr > jetzt)
   const url = `${BASIS}/${typ}`
@@ -145,6 +148,20 @@ export default async function SchulformSeite({ params }: Props) {
             <p className="mt-6 max-w-3xl font-body text-lg leading-relaxed text-gray-700 md:text-xl">
               {t.beschreibung}
             </p>
+            <Link href={demoHref} className="mt-6 inline-block rounded-xl px-6 py-3 font-body font-700 btn-primary">
+              Testzugang anfragen
+            </Link>
+            <div className="-mx-6 mt-6">
+              <Sprungmarken
+                ziele={[
+                  ['fuer-wen', 'Für wen'],
+                  ['fahrplan', 'Fahrplan'],
+                  ['schultyp-titel', 'Alle Stellen'],
+                  ['stellen', 'Nach Fach suchen'],
+                  ['blick', 'Fächer, Module und Quellen'],
+                ]}
+              />
+            </div>
 
             <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
               <div className="min-w-0">
@@ -203,14 +220,16 @@ export default async function SchulformSeite({ params }: Props) {
         {/* Für wen */}
         <section aria-labelledby="fuer-wen" className="border-t border-gray-200 bg-white px-6 py-16">
           <div className="mx-auto max-w-7xl">
-            <h2 id="fuer-wen" className="font-heading text-2xl font-bold md:text-3xl" style={{ color: TINTE }}>
+            <h2 id="fuer-wen" className="scroll-mt-24 font-heading text-2xl font-bold md:text-3xl" style={{ color: TINTE }}>
               Für wen es besonders passt
             </h2>
             <p className="mt-2 max-w-3xl font-body text-gray-700">
               Abgeleitet aus den Fächern und Stufen mit den meisten Stellen im Lehrplan.
             </p>
             <ul className="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
-              {k.fuer_wen.map((w) => (
+              {k.fuer_wen.map((w) => {
+                const fach = fachZuLehrkraft(w.wer, t.stufen)
+                return (
                 <li key={`${w.wer}-${w.wo}`} className="border-l-4 pl-5" style={{ borderColor: '#2A8A76' }}>
                   <p className="font-heading text-xl font-bold" style={{ color: TINTE }}>
                     {w.wer}
@@ -219,8 +238,18 @@ export default async function SchulformSeite({ params }: Props) {
                     {w.wo}, {w.alter}
                   </p>
                   <p className="mt-2 font-body text-gray-800">{w.warum}</p>
+                  {fach && (
+                    <a
+                      href={`/lehrplan-mapping/${t.schultyp_id}?fach=${encodeURIComponent(fach)}`}
+                      className="mt-2 inline-block py-1 font-body text-sm font-700 underline underline-offset-4"
+                      style={{ color: '#4a2d8a' }}
+                    >
+                      Lehrplanstellen für dieses Fach zeigen
+                    </a>
+                  )}
                 </li>
-              ))}
+                )
+              })}
             </ul>
           </div>
         </section>
@@ -228,7 +257,7 @@ export default async function SchulformSeite({ params }: Props) {
         {/* Fahrplan */}
         <section aria-labelledby="fahrplan" className="px-6 py-16">
           <div className="mx-auto max-w-7xl">
-            <h2 id="fahrplan" className="font-heading text-2xl font-bold md:text-3xl" style={{ color: TINTE }}>
+            <h2 id="fahrplan" className="scroll-mt-24 font-heading text-2xl font-bold md:text-3xl" style={{ color: TINTE }}>
               Fahrplan 2026/27 bis 2030/31
             </h2>
             <p className="mt-2 max-w-3xl font-body text-gray-700">
@@ -288,7 +317,7 @@ export default async function SchulformSeite({ params }: Props) {
         {/* Auf einen Blick, Quellen, nächster Schritt */}
         <section aria-labelledby="blick" className="border-t border-gray-200 px-6 py-16">
           <div className="mx-auto max-w-7xl">
-            <h2 id="blick" className="font-heading text-2xl font-bold md:text-3xl" style={{ color: TINTE }}>
+            <h2 id="blick" className="scroll-mt-24 font-heading text-2xl font-bold md:text-3xl" style={{ color: TINTE }}>
               Auf einen Blick: {t.kurzname}
             </h2>
             <dl className="mt-8 grid gap-10 font-body md:grid-cols-3">
@@ -381,9 +410,8 @@ export default async function SchulformSeite({ params }: Props) {
 
             <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 font-body">
               <Link
-                href="/demo-anfragen"
-                className="rounded-full px-6 py-3 font-800 text-white"
-                style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}
+                href={demoHref}
+                className="rounded-xl px-6 py-3 font-700 btn-primary"
               >
                 Testzugang für Ihre Klasse anfragen
               </Link>
