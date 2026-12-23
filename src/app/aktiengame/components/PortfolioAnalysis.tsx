@@ -105,7 +105,7 @@ export default function PortfolioAnalysis({ state, assets }: Props) {
           </div>
         </>
       ) : (
-        <p className="text-xs text-text-muted italic">Noch keine Positionen – kaufe erste Assets.</p>
+        <p className="text-xs text-text-muted italic">Noch keine Positionen. Kaufe erste Assets.</p>
       )}
 
       {/* Runden-PnL */}

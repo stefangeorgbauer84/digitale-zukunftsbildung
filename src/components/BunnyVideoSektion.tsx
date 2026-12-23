@@ -161,12 +161,11 @@ export default function BunnyVideoSektion({
                         setConsentAskedFor(null)
                         play(v.guid)
                       }}
-                      className="px-5 py-2.5 rounded-xl text-sm font-body font-700 text-white transition-all hover:opacity-90 active:scale-95"
-                      style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}
+                      className="px-5 py-2.5 rounded-xl text-sm font-body font-700 btn-primary transition-all active:scale-95"
                     >
                       Video laden und abspielen
                     </button>
-                    <p className="text-white/50 font-body text-[11px]">
+                    <p className="text-white/80 font-body text-xs">
                       Mehr in der{' '}
                       <a href="/impressum#datenschutz" className="underline hover:text-white">
                         Datenschutzerklärung
@@ -196,7 +195,7 @@ export default function BunnyVideoSektion({
 
                     {/* Zielgruppen-Badge */}
                     <span
-                      className="absolute top-4 left-4 text-[11px] font-body font-700 uppercase tracking-widest px-3 py-1.5 rounded-full text-white"
+                      className="absolute top-4 left-4 text-xs font-body font-700 uppercase tracking-widest px-3 py-1.5 rounded-full text-white"
                       style={{ background: 'rgba(10,5,30,0.55)', border: '1px solid rgba(255,255,255,0.3)', backdropFilter: 'blur(8px)' }}
                     >
                       {v.badge}
@@ -204,7 +203,7 @@ export default function BunnyVideoSektion({
 
                     {/* Laufzeit */}
                     <span
-                      className="absolute top-4 right-4 text-[11px] font-body font-700 px-2.5 py-1.5 rounded-full text-white tabular-nums"
+                      className="absolute top-4 right-4 text-xs font-body font-700 px-2.5 py-1.5 rounded-full text-white tabular-nums"
                       style={{ background: 'rgba(10,5,30,0.55)', backdropFilter: 'blur(8px)' }}
                     >
                       {laufzeit(v.sekunden)}

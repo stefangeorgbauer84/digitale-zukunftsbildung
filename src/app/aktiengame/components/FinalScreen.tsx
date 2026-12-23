@@ -176,7 +176,7 @@ export default function FinalScreen({ state, assets, onRestart }: FinalScreenPro
   const avgConf = state.avgConfidence ?? 0
   const achievementNames = earnedAchievements.map((a) => `${a.emoji} ${a.name}`).join(', ') || 'keine'
   const copyText = [
-    '🎮 Skills-UP! Aktiengame – Mein Ergebnis',
+    '🎮 Skills-UP! Aktiengame: Mein Ergebnis',
     `📅 Zeitraum: ${START_YEAR}–${START_YEAR + state.totalRounds - 1} (${state.totalRounds} Jahre)`,
     `👤 Spielname: ${state.playerName} · Rolle: ${roleDef.name}`,
     `💰 Startkapital: 10.000 € → Endvermögen: ${totalWealth.toFixed(0)} €`,
@@ -218,7 +218,7 @@ export default function FinalScreen({ state, assets, onRestart }: FinalScreenPro
           <div className="pb-5">
             <div className="flex items-center gap-2 mb-2">
               <Image src="/fotos/Logo.png" alt="Skills-UP!" width={28} height={28} className="rounded-md" />
-              <span className="text-xs font-bold uppercase tracking-widest text-white/50">Skills-UP! Investment Spiel</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-white/80">Skills-UP! Investment Spiel</span>
             </div>
             <div className="text-white/70 text-sm">{START_YEAR}–{START_YEAR + state.totalRounds - 1} · {state.playerName}</div>
           </div>
@@ -330,7 +330,7 @@ export default function FinalScreen({ state, assets, onRestart }: FinalScreenPro
           <div>
             <div className="text-sm font-semibold text-text-primary">Durchschnittliche Entscheidungssicherheit</div>
             <div className="text-xs text-text-muted">
-              Ø {avgConf.toFixed(1)} / 3 · {avgConf >= 2.5 ? 'Du hast sehr sicher entschieden.' : avgConf >= 1.5 ? 'Mittlere Entscheidungssicherheit.' : 'Du warst oft unsicher – das ist normal beim Investieren!'}
+              Ø {avgConf.toFixed(1)} / 3 · {avgConf >= 2.5 ? 'Du hast sehr sicher entschieden.' : avgConf >= 1.5 ? 'Mittlere Entscheidungssicherheit.' : 'Du warst oft unsicher. Das ist normal beim Investieren!'}
             </div>
           </div>
         </div>

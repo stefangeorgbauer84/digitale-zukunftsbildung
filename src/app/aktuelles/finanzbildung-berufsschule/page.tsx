@@ -48,25 +48,25 @@ export default function FinanzbildungBerufsschulePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <SiteNav />
       <main id="main-content">
-        <section className="pt-32 pb-16 px-6" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+        <section className="pt-32 pb-16 px-6" style={{ background: 'var(--brand-gradient)' }}>
           <div className="max-w-3xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 text-xs font-body text-white/75">
+              <ol className="flex items-center gap-2 text-xs font-body text-white/80">
                 <li><Link href="/" className="hover:text-white/70 transition-colors">Home</Link></li>
                 <li aria-hidden="true">/</li>
                 <li><Link href="/aktuelles" className="hover:text-white/70 transition-colors">Aktuelles</Link></li>
                 <li aria-hidden="true">/</li>
-                <li className="text-white/60">Finanzbildung Berufsschule</li>
+                <li className="text-white/80">Finanzbildung Berufsschule</li>
               </ol>
             </nav>
             <div className="inline-flex items-center gap-2 text-xs font-body font-700 uppercase tracking-widest px-3 py-1.5 rounded-full mb-6"
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.15)' }}>
+              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.15)' }}>
               Praxis · April 2025
             </div>
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
               Duale Ausbildung und Finanzbildung: warum gerade Lehrlinge das Programm brauchen.
             </h1>
-            <p className="font-body text-white/70 text-xl leading-relaxed">
+            <p className="font-body text-white/80 text-xl leading-relaxed">
               Lehrlinge verdienen ab dem ersten Ausbildungstag echtes Geld. Aber wer erklärt ihnen den Lohnzettel, die Sozialversicherung oder was ein Kollektivvertrag ist? Berufsschulen haben hier eine einmalige Chance.
             </p>
           </div>
@@ -129,7 +129,7 @@ export default function FinanzbildungBerufsschulePage() {
               ].map((c) => (
                 <div key={c.title} className="rounded-xl p-4 border border-gray-100 bg-gray-50">
                   <p className="font-heading font-bold text-sm mb-1" style={{ color: '#1a1040' }}>{c.title}</p>
-                  <p className="font-body text-xs text-gray-500 leading-relaxed">{c.desc}</p>
+                  <p className="font-body text-xs text-text-muted leading-relaxed">{c.desc}</p>
                 </div>
               ))}
             </div>
@@ -144,19 +144,18 @@ export default function FinanzbildungBerufsschulePage() {
               Skills-UP! ist genau so aufgebaut: Lehrkräfte starten ein Modul, die Jugendlichen arbeiten selbstständig oder in Gruppen, das Dashboard zeigt den Fortschritt. Kein Vorbereitungsaufwand, kein Vorwissen in Finanzthemen nötig.
             </p>
 
-            <div className="not-prose rounded-2xl overflow-hidden" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+            <div className="not-prose rounded-2xl overflow-hidden" style={{ background: 'var(--brand-gradient)' }}>
               <div className="p-8 md:p-10 flex flex-col md:flex-row items-center gap-6">
                 <div className="flex-1">
                   <p className="font-heading text-xl font-bold text-white mb-2">Für Berufsschulen: Demo anfordern</p>
-                  <p className="font-body text-white/60 text-sm leading-relaxed">Skills-UP! hat spezifische Module für Berufsschulen und das duale System. Jetzt Demo anfragen: kostenlos und unverbindlich.</p>
+                  <p className="font-body text-white/80 text-sm leading-relaxed">Skills-UP! hat spezifische Module für Berufsschulen und das duale System. Jetzt Demo anfragen: kostenlos und unverbindlich.</p>
                 </div>
                 <div className="flex gap-3 shrink-0 flex-wrap justify-center">
                   <Link href="/schulen/berufsschule"
-                    className="font-body font-700 text-sm px-5 py-3 rounded-xl text-white transition-all hover:opacity-90"
-                    style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
+                    className="font-body font-700 text-sm px-5 py-3 rounded-xl btn-gold transition-all">
                     Berufsschule ansehen
                   </Link>
-                  <Link href="/#kontakt"
+                  <Link href="/demo-anfragen"
                     className="font-body font-700 text-sm px-5 py-3 rounded-xl text-white/80 border border-white/20 hover:border-white/40 transition-all">
                     Demo anfragen
                   </Link>

@@ -10,9 +10,9 @@ interface SetupScreenProps {
 }
 
 const DIFFICULTY_OPTIONS: { value: Difficulty; label: string; hint: string; color: string }[] = [
-  { value: 'einsteiger', label: DIFFICULTY_LABELS.einsteiger, hint: 'Kleine Schwankungen – zum Kennenlernen', color: 'border-status-teal text-status-teal bg-status-teal-light' },
-  { value: 'fortgeschritten', label: DIFFICULTY_LABELS.fortgeschritten, hint: 'Realistisch – für Workshops empfohlen', color: 'border-primary-medium text-primary-dark bg-primary-50' },
-  { value: 'experte', label: DIFFICULTY_LABELS.experte, hint: 'Starke Volatilität – für Erfahrene', color: 'border-status-orange text-status-orange bg-status-orange-light' },
+  { value: 'einsteiger', label: DIFFICULTY_LABELS.einsteiger, hint: 'Kleine Schwankungen, zum Kennenlernen', color: 'border-status-teal text-status-teal bg-status-teal-light' },
+  { value: 'fortgeschritten', label: DIFFICULTY_LABELS.fortgeschritten, hint: 'Realistisch, für Workshops empfohlen', color: 'border-primary-medium text-primary-dark bg-primary-50' },
+  { value: 'experte', label: DIFFICULTY_LABELS.experte, hint: 'Starke Volatilität, für Erfahrene', color: 'border-status-orange text-status-orange bg-status-orange-light' },
 ]
 
 const ROLE_ORDER: PlayerRole[] = [
@@ -75,7 +75,7 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
           <div className="flex items-center gap-3">
             <Image src="/fotos/Logo.png" alt="Skills-UP!" width={36} height={36} className="rounded-lg" />
             <div>
-              <div className="text-xs font-bold uppercase tracking-widest text-white/50">Skills-UP!</div>
+              <div className="text-xs font-bold uppercase tracking-widest text-white/80">Skills-UP!</div>
               <div className="text-white font-heading font-bold text-lg leading-tight">Investment Spiel</div>
             </div>
           </div>

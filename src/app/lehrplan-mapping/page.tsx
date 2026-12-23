@@ -104,6 +104,15 @@ const STAERKEN: { wer: [string, string][]; was: string }[] = [
   },
 ]
 
+// Überschrift, unter der die geprüften Lehrpläne einer Schulform stehen.
+const QUELLENGRUPPE: Record<string, string> = {
+  ms: 'Mittelschule und AHS',
+  'ahs-us': 'Mittelschule und AHS',
+  ahs: 'Mittelschule und AHS',
+  pts: 'Polytechnische Schule und Berufsschule',
+  berufsschule: 'Polytechnische Schule und Berufsschule',
+}
+
 // Kurz erklärt für Leserinnen und Leser ohne Lehrplanwissen.
 const BEGRIFFE: [string, string][] = [
   ['Lehrplanstelle', 'Ein Satz oder Spiegelstrich im Lehrplan, der ein Thema verlangt. Die Seite zählt diese Stellen.'],
@@ -131,10 +140,10 @@ export default function LehrplanMappingPage() {
   const entwurf = daten.schultypen.flatMap((t) =>
     t.stufen.flatMap((s) => s.faecher.filter((f) => f.entwurf).flatMap((f) => f.punkte)),
   ).length
-  const lehrplaene = new Map<string, { titel: string; fundstelle: string; schultypen: string[] }>()
+  const lehrplaene = new Map<string, { titel: string; fundstelle: string; gruppe: string; schultypen: string[] }>()
   for (const t of daten.schultypen) {
     for (const l of t.lehrplaene) {
-      const eintrag = lehrplaene.get(l.url) ?? { titel: l.titel, fundstelle: l.fundstelle, schultypen: [] }
+      const eintrag = lehrplaene.get(l.url) ?? { titel: l.titel, fundstelle: l.fundstelle, gruppe: QUELLENGRUPPE[t.schultyp_id] ?? 'Berufsbildende mittlere und höhere Schulen', schultypen: [] }
       if (!eintrag.schultypen.includes(t.kurzname)) eintrag.schultypen.push(t.kurzname)
       lehrplaene.set(l.url, eintrag)
     }
@@ -247,28 +256,43 @@ export default function LehrplanMappingPage() {
               <h3 className="font-heading text-xl font-bold" style={{ color: '#1a1040' }}>
                 Geprüfte Lehrpläne
               </h3>
-              <ul className="mt-4 divide-y divide-gray-200 font-body text-sm">
-                {[...lehrplaene.entries()].map(([url, l]) => (
-                  <li key={url} className="py-3">
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-700 underline underline-offset-2"
-                      style={{ color: '#4a2d8a' }}
-                    >
-                      {l.titel}
-                    </a>
-                    <span className="block text-gray-700">{l.fundstelle}</span>
-                    <span className="block text-gray-600">Für: {l.schultypen.join(', ')}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-2 font-body text-gray-700">
+                {lehrplaene.size} Dokumente, jedes mit Fundstelle und Link zum Original.
+              </p>
+              <div className="mt-4 divide-y divide-gray-200 border-y border-gray-200 font-body text-sm">
+                {[...new Set([...lehrplaene.values()].map((l) => l.gruppe))].map((g) => {
+                  const liste = [...lehrplaene.entries()].filter(([, l]) => l.gruppe === g)
+                  return (
+                    <details key={g} className="py-3">
+                      <summary className="cursor-pointer text-base font-700" style={{ color: '#4a2d8a' }}>
+                        {g} ({liste.length})
+                      </summary>
+                      <ul className="mt-2 divide-y divide-gray-200 pl-4">
+                        {liste.map(([url, l]) => (
+                          <li key={url} className="py-3">
+                            <a
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-700 underline underline-offset-2"
+                              style={{ color: '#4a2d8a' }}
+                            >
+                              {l.titel}
+                            </a>
+                            <span className="block text-gray-700">{l.fundstelle}</span>
+                            <span className="block text-gray-600">Für: {l.schultypen.join(', ')}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )
+                })}
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="px-6 py-14" style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
+        <section className="px-6 py-14" style={{ background: 'var(--brand-gradient)' }}>
           <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div>
               <p className="font-heading text-2xl font-bold leading-snug text-white">
@@ -281,7 +305,7 @@ export default function LehrplanMappingPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/demo-anfragen"
-                className="whitespace-nowrap rounded-xl bg-white px-6 py-3 font-body text-sm font-bold text-[#4a2d8a] transition-colors hover:bg-white/90"
+                className="whitespace-nowrap rounded-xl btn-gold px-6 py-3 font-body text-sm font-bold transition-colors"
               >
                 Demo anfragen
               </Link>

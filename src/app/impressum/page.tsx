@@ -32,7 +32,7 @@ export default function Impressum() {
       <main id="main-content">
       {/* Hero */}
       <section className="relative overflow-hidden pt-32 pb-16 px-6"
-        style={{ background: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 60%, #1a5c4e 100%)' }}>
+        style={{ background: 'var(--brand-gradient)' }}>
         <div className="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] rounded-full animate-float-orb pointer-events-none"
           style={{ background: 'radial-gradient(circle, rgba(155,126,212,0.25) 0%, transparent 70%)' }} />
         <div className="max-w-3xl mx-auto relative z-10">
@@ -50,11 +50,6 @@ export default function Impressum() {
               Zur Datenschutzerklärung
             </a>
           </div>
-        </div>
-        <div className="relative z-10 mt-10">
-          <svg viewBox="0 0 1440 40" className="w-full" preserveAspectRatio="none" style={{ display: 'block' }}>
-            <path d="M0,20 C360,40 720,0 1080,20 C1260,30 1380,10 1440,20 L1440,40 L0,40 Z" fill="white" />
-          </svg>
         </div>
       </section>
 

@@ -72,20 +72,20 @@ export default function FaqPage() {
       <main id="main-content">
         {/* Hero */}
         <section className="relative overflow-hidden pt-32 pb-16 px-6"
-          style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+          style={{ background: 'var(--brand-gradient)' }}>
           <div className="absolute top-[-20%] right-[-10%] w-[420px] h-[420px] rounded-full animate-float-orb pointer-events-none"
             style={{ background: 'radial-gradient(circle, rgba(155,126,212,0.3) 0%, transparent 70%)' }} />
           <div className="max-w-3xl mx-auto relative z-10">
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 text-xs font-body text-white/75">
+              <ol className="flex items-center gap-2 text-xs font-body text-white/80">
                 <li><Link href="/" className="hover:text-white/70 transition-colors">Home</Link></li>
                 <li aria-hidden="true">/</li>
-                <li className="text-white/60">FAQ Finanzbildung</li>
+                <li className="text-white/80">FAQ Finanzbildung</li>
               </ol>
             </nav>
 
             <div className="inline-flex items-center gap-2 text-xs font-body font-700 uppercase tracking-widest px-3 py-1.5 rounded-full mb-6"
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.15)' }}>
+              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.15)' }}>
               <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" />
               </svg>
@@ -95,7 +95,7 @@ export default function FaqPage() {
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
               Finanzbildung unterrichten: {faqTotalCount} Fragen, {faqTotalCount} Antworten.
             </h1>
-            <p className="font-body text-white/70 text-xl leading-relaxed mb-4">
+            <p className="font-body text-white/80 text-xl leading-relaxed mb-4">
               Vom Lehrplan über Didaktik bis zu Krypto, Betrugsschutz und Materialien: Hier beantworten wir die häufigsten Fragen, die uns Lehrkräfte zur Finanzbildung an österreichischen Schulen stellen.
             </p>
             <p className="font-body text-white/80 text-base leading-relaxed">
@@ -112,7 +112,7 @@ export default function FaqPage() {
               {faqCategories.map((cat, i) => (
                 <a key={cat.id} href={`#${cat.id}`}
                   className="bg-white rounded-2xl border border-gray-100 shadow-sm px-4 py-3.5 hover:shadow-card-hover hover:-translate-y-0.5 transition-all group">
-                  <p className="text-[11px] font-body font-700 uppercase tracking-widest text-primary-medium mb-1">
+                  <p className="text-xs font-body font-700 uppercase tracking-widest text-primary-medium mb-1">
                     Block {i + 1} · {cat.items.length} Fragen
                   </p>
                   <p className="font-heading font-700 text-sm text-text-primary leading-snug group-hover:text-primary-dark transition-colors">
@@ -146,7 +146,7 @@ export default function FaqPage() {
                       <details key={item.q} className="group bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                         <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden px-6 py-5 flex items-start justify-between gap-4">
                           <span className="flex items-start gap-3">
-                            <span aria-hidden="true" className="shrink-0 mt-0.5 text-[11px] font-body font-700 text-primary-medium bg-primary-50 rounded-full px-2 py-0.5">
+                            <span aria-hidden="true" className="shrink-0 mt-0.5 text-xs font-body font-700 text-primary-medium bg-primary-50 rounded-full px-2 py-0.5">
                               {questionNumber}
                             </span>
                             <span className="font-heading font-700 text-base text-text-primary leading-snug">{item.q}</span>
@@ -211,17 +211,17 @@ export default function FaqPage() {
           </div>
         </section>
         {/* Marktplatz CTA */}
-        <section className="py-10 px-6" style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
+        <section className="py-10 px-6" style={{ background: 'var(--brand-gradient)' }}>
           <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
-              <p className="font-body text-white/70 text-xs font-bold uppercase tracking-widest mb-1">Österreichischer Marktplatz Lernapps</p>
+              <p className="font-body text-white/80 text-xs font-bold uppercase tracking-widest mb-1">Österreichischer Marktplatz Lernapps</p>
               <p className="font-heading text-white text-xl font-bold leading-snug">Skills-UP! für das Schuljahr 2026/27 auswählen</p>
-              <p className="font-body text-white/65 text-sm mt-1">Direkt über den offiziellen Marktplatz Lernapps buchen</p>
+              <p className="font-body text-white/80 text-sm mt-1">Direkt über den offiziellen Marktplatz Lernapps buchen</p>
             </div>
             <a
               href="https://www.marktplatz-lernapps.at/product-detail?product=859"
               target="_blank" rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-2 font-body font-bold text-sm px-6 py-3 rounded-xl bg-white text-[#4a2d8a] hover:bg-white/90 transition-all whitespace-nowrap">
+              className="shrink-0 inline-flex items-center gap-2 font-body font-bold text-sm px-6 py-3 rounded-xl btn-gold transition-all whitespace-nowrap">
               Lern-Apps das Programm bestellen
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>

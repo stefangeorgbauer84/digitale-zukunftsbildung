@@ -27,43 +27,43 @@ const YEARLY_LEARNINGS: YearlyLearning[] = [
     title: 'Wie funktioniert eine Börse?',
     concept: 'Angebot & Nachfrage',
     explanation:
-      'Eine Börse ist ein Marktplatz, auf dem Kauf- und Verkaufsangebote zusammenkommen. Der Kurs einer Aktie steigt, wenn mehr Menschen kaufen wollen als verkaufen – und fällt, wenn das Gegenteil der Fall ist. Niemand setzt den Preis fest: Er entsteht durch Millionen von Entscheidungen jeden Tag.',
+      'Eine Börse ist ein Marktplatz, auf dem Kauf- und Verkaufsangebote zusammenkommen. Der Kurs einer Aktie steigt, wenn mehr Menschen kaufen wollen als verkaufen, und fällt, wenn das Gegenteil der Fall ist. Niemand setzt den Preis fest: Er entsteht durch Millionen von Entscheidungen jeden Tag.',
     deepDive: [
-      'Aktien werden in Millisekunden gehandelt – elektronische Handelssysteme führen täglich Milliarden Transaktionen durch.',
+      'Aktien werden in Millisekunden gehandelt. Elektronische Handelssysteme führen täglich Milliarden Transaktionen durch.',
       'Der „Bid-Ask-Spread" ist die Differenz zwischen Kauf- und Verkaufspreis. Je liquider ein Markt, desto kleiner dieser Spread.',
       'Marktindizes wie der ATX oder DAX messen die durchschnittliche Entwicklung vieler Aktien gleichzeitig.',
       'Es gibt verschiedene Ordertypen: Marktorder (sofort zum aktuellen Preis) und Limitorder (nur zu einem bestimmten Wunschpreis).',
     ],
-    tip: 'Merke: Kurse spiegeln Erwartungen wider – nicht die aktuelle Realität, sondern was die meisten für die Zukunft erwarten.',
+    tip: 'Merke: Kurse spiegeln Erwartungen wider, nicht die aktuelle Realität, sondern was die meisten für die Zukunft erwarten.',
     capybaraTip: 'Ich esse auch lieber langsam. Hastige Käufe enden selten gut.',
   },
   {
     year: 2027,
     emoji: '📈',
-    title: 'Zinseszins – der mächtigste Effekt im Investieren',
+    title: 'Zinseszins: der mächtigste Effekt im Investieren',
     concept: 'Zinseszins (Compounding)',
     explanation:
-      'Wenn dein Geld Rendite erwirtschaftet und diese Rendite wieder investiert wird, wächst dein Kapital exponentiell. Aus 10.000 € werden bei 7 % jährlicher Rendite nach 10 Jahren fast 20.000 € – ohne einen Cent zusätzlich einzuzahlen. Je früher man beginnt, desto stärker wirkt dieser Effekt.',
+      'Wenn dein Geld Rendite erwirtschaftet und diese Rendite wieder investiert wird, wächst dein Kapital exponentiell. Aus 10.000 € werden bei 7 % jährlicher Rendite nach 10 Jahren fast 20.000 €, ohne einen Cent zusätzlich einzuzahlen. Je früher man beginnt, desto stärker wirkt dieser Effekt.',
     deepDive: [
       'Albert Einstein soll den Zinseszins als „achtes Weltwunder" bezeichnet haben.',
-      'Wer mit 25 anfängt zu sparen, braucht nur halb so viel einzuzahlen wie jemand, der erst mit 35 beginnt – bei gleichem Ziel.',
+      'Wer mit 25 anfängt zu sparen, braucht nur halb so viel einzuzahlen wie jemand, der erst mit 35 beginnt, bei gleichem Ziel.',
       'Dividenden-Reinvestition ist Zinseszins in Aktienform: Dividenden kaufen neue Anteile, die wieder Dividenden zahlen.',
       'Gebühren wirken wie negativer Zinseszins: 1 % Kosten pro Jahr kosten über 30 Jahre bis zu 26 % des Endvermögens.',
     ],
-    tip: 'Faustregel: Teile 72 durch die Rendite in Prozent – so viele Jahre dauert es, bis sich dein Kapital verdoppelt. Bei 7 %: ca. 10 Jahre.',
-    capybaraTip: 'Ich wachse auch langsam – aber stetig. Geduld zahlt sich aus.',
+    tip: 'Faustregel: Teile 72 durch die Rendite in Prozent. So viele Jahre dauert es, bis sich dein Kapital verdoppelt. Bei 7 %: ca. 10 Jahre.',
+    capybaraTip: 'Ich wachse auch langsam, aber stetig. Geduld zahlt sich aus.',
   },
   {
     year: 2028,
     emoji: '🌊',
-    title: 'Marktzyklen – Boom und Krise',
+    title: 'Marktzyklen: Boom und Krise',
     concept: 'Bullen- und Bärenmärkte',
     explanation:
-      'Aktienmärkte verlaufen in Zyklen: Aufschwung (Bullenmarkt), Überhitzung, Korrektur, Abschwung (Bärenmarkt), Erholung. Diese Zyklen dauern selten gleich lang – manche Booms halten ein Jahrzehnt, manche Krisen sind in Monaten vorbei. Wer in der Krise verkauft, realisiert Verluste. Wer hält oder sogar nachkauft, profitiert oft von der Erholung.',
+      'Aktienmärkte verlaufen in Zyklen: Aufschwung (Bullenmarkt), Überhitzung, Korrektur, Abschwung (Bärenmarkt), Erholung. Diese Zyklen dauern selten gleich lang: Manche Booms halten ein Jahrzehnt, manche Krisen sind in Monaten vorbei. Wer in der Krise verkauft, realisiert Verluste. Wer hält oder sogar nachkauft, profitiert oft von der Erholung.',
     deepDive: [
       'Ein Bärenmarkt ist offiziell definiert als ein Kursrückgang von mehr als 20 % vom letzten Höchststand.',
-      'Die längste Börsenhausse der Geschichte dauerte von 2009 bis 2020 – über 11 Jahre ohne Bärenmarkt.',
-      '„Buy the Dip" – in Korrekturen nachkaufen – hat historisch langfristig fast immer funktioniert.',
+      'Die längste Börsenhausse der Geschichte dauerte von 2009 bis 2020, über 11 Jahre ohne Bärenmarkt.',
+      '„Buy the Dip" (in Korrekturen nachkaufen) hat historisch langfristig fast immer funktioniert.',
       'Marktzyklen hängen eng mit dem wirtschaftlichen Konjunkturzyklus zusammen: Aufschwung, Boom, Abschwung, Rezession.',
     ],
     tip: 'Historisch steigen Aktienmärkte langfristig trotz aller Krisen. Das schnellste Bärmarkterholung dauerte nur 33 Tage (Corona-Crash 2020).',
@@ -72,15 +72,15 @@ const YEARLY_LEARNINGS: YearlyLearning[] = [
   {
     year: 2029,
     emoji: '⚖️',
-    title: 'Risiko und Rendite – zwei Seiten einer Medaille',
+    title: 'Risiko und Rendite: zwei Seiten einer Medaille',
     concept: 'Risiko-Rendite-Verhältnis',
     explanation:
       'Kein Investment bietet hohe Rendite ohne Risiko. Anleihen und Sparkonten sind sicher, werfen aber kaum Ertrag ab. Aktien schwanken stark, bieten aber langfristig deutlich mehr Wachstum. Das Risiko-Rendite-Verhältnis ist ein Kernprinzip: Wer mehr Risiko trägt, soll dafür langfristig entschädigt werden.',
     deepDive: [
       'Die Standardabweichung misst, wie stark ein Investment schwankt. Hohe Standardabweichung = hohes Risiko.',
       'Der Sharpe-Ratio zeigt, wie viel Rendite man pro Risikoeinheit bekommt. Je höher, desto effizienter das Investment.',
-      'Risiko ist nicht gleich Verlust: Es ist die Ungewissheit über die zukünftige Entwicklung – auch nach oben.',
-      'Klumpenrisiko entsteht, wenn zu viel Kapital in einem einzigen Bereich steckt – gefährlicher als normales Marktrisiko.',
+      'Risiko ist nicht gleich Verlust: Es ist die Ungewissheit über die zukünftige Entwicklung, auch nach oben.',
+      'Klumpenrisiko entsteht, wenn zu viel Kapital in einem einzigen Bereich steckt, gefährlicher als normales Marktrisiko.',
     ],
     tip: 'Frage dich bei jedem Investment: Wie viel Verlust kann ich verkraften, ohne panisch zu verkaufen? Das bestimmt deinen persönlichen Risikohorizont.',
     capybaraTip: 'Ich spring auch nicht in jedes Gewässer. Erst schauen, dann springen.',
@@ -88,15 +88,15 @@ const YEARLY_LEARNINGS: YearlyLearning[] = [
   {
     year: 2030,
     emoji: '🗺️',
-    title: 'Diversifikation – nicht alles auf eine Karte',
+    title: 'Diversifikation: nicht alles auf eine Karte',
     concept: 'Portfoliostreuung',
     explanation:
-      'Wenn du nur eine Aktie hältst und das Unternehmen Pleite geht, verlierst du alles. Hältst du 20 verschiedene Aktien aus 5 Branchen und 3 Ländern, trifft dich ein Einzelverlust viel schwächer. Diversifikation ist der einzige „Free Lunch" im Investieren – du reduzierst Risiko, ohne automatisch Rendite aufzugeben.',
+      'Wenn du nur eine Aktie hältst und das Unternehmen Pleite geht, verlierst du alles. Hältst du 20 verschiedene Aktien aus 5 Branchen und 3 Ländern, trifft dich ein Einzelverlust viel schwächer. Diversifikation ist der einzige „Free Lunch" im Investieren: Du reduzierst Risiko, ohne automatisch Rendite aufzugeben.',
     deepDive: [
       'Bereits 15–20 verschiedene Aktien aus unterschiedlichen Branchen reduzieren das unsystematische Risiko fast vollständig.',
       'Geografische Diversifikation schützt vor regionalen Krisen: Wenn Europa schwächelt, können Asien oder USA ausgleichen.',
       'Auch Anlageklassen diversifizieren: Aktien, Anleihen, Rohstoffe und Immobilien reagieren oft unterschiedlich auf Ereignisse.',
-      'Korrelation ist der Schlüssel: Ideal sind Assets, die sich gegenläufig verhalten – wenn eines fällt, steigt das andere.',
+      'Korrelation ist der Schlüssel: Ideal sind Assets, die sich gegenläufig verhalten: Wenn eines fällt, steigt das andere.',
     ],
     tip: 'ETFs sind der einfachste Weg zur Diversifikation: Ein einziger ETF kann Anteile an Tausenden Unternehmen weltweit enthalten.',
     capybaraTip: 'Ich fresse auch nicht nur eine Pflanzensorte. Abwechslung hält gesund.',
@@ -104,15 +104,15 @@ const YEARLY_LEARNINGS: YearlyLearning[] = [
   {
     year: 2031,
     emoji: '💡',
-    title: 'Behavioral Finance – warum wir irrationale Entscheidungen treffen',
+    title: 'Behavioral Finance: warum wir irrationale Entscheidungen treffen',
     concept: 'Kognitive Verzerrungen',
     explanation:
-      'Menschen investieren nicht rational. Wir verkaufen in Panik, wenn Kurse fallen (Verlustaversion). Wir halten Verlustpositionen zu lange, weil wir hoffen, sie erholen sich (Sunk-Cost-Fallacy). Wir kaufen was alle kaufen, wenn Kurse steigen (Herdenverhalten). Diese Fehler kosten Rendite – das Wissen darum hilft, sie zu vermeiden.',
+      'Menschen investieren nicht rational. Wir verkaufen in Panik, wenn Kurse fallen (Verlustaversion). Wir halten Verlustpositionen zu lange, weil wir hoffen, sie erholen sich (Sunk-Cost-Fallacy). Wir kaufen was alle kaufen, wenn Kurse steigen (Herdenverhalten). Diese Fehler kosten Rendite. Das Wissen darum hilft, sie zu vermeiden.',
     deepDive: [
       'Verlustaversion: Laut Kahneman und Tversky schmerzt ein Verlust von 100 € doppelt so stark wie eine Freude über 100 € Gewinn.',
       'Overconfidence: Die meisten Menschen, die investieren, überschätzen ihre Fähigkeit, den Markt zu schlagen. Studien zeigen: die wenigsten schaffen es.',
-      'Recency Bias: Wir gewichten aktuelle Ereignisse stärker. Nach langen Booms erwarten wir weiteres Wachstum – kurz vor der Krise.',
-      'Anchoring: Wir klammern uns an einen ersten Preis (z. B. Kaufkurs) und bewerten alles relativ dazu – selbst wenn er irrelevant ist.',
+      'Recency Bias: Wir gewichten aktuelle Ereignisse stärker. Nach langen Booms erwarten wir weiteres Wachstum, selbst kurz vor der Krise.',
+      'Anchoring: Wir klammern uns an einen ersten Preis (z. B. Kaufkurs) und bewerten alles relativ dazu, selbst wenn er irrelevant ist.',
     ],
     tip: 'Strategie vor Emotion: Wer einen Plan hat und ihn durchhält, schlägt meist den, der auf Bauchgefühl reagiert.',
     capybaraTip: 'Meine Herde läuft manchmal in die falsche Richtung. Ich schaue lieber selbst nach.',
@@ -120,13 +120,13 @@ const YEARLY_LEARNINGS: YearlyLearning[] = [
   {
     year: 2032,
     emoji: '🌍',
-    title: 'Nachhaltiges Investieren – ESG und was dahintersteckt',
+    title: 'Nachhaltiges Investieren: ESG und was dahintersteckt',
     concept: 'ESG (Environment, Social, Governance)',
     explanation:
-      'ESG-Kriterien bewerten Unternehmen nicht nur nach Gewinn, sondern auch nach Umweltauswirkungen (E), sozialer Verantwortung (S) und guter Unternehmensführung (G). Nachhaltige Fonds wachsen stark – nicht nur aus ethischen, sondern auch aus wirtschaftlichen Gründen: Unternehmen mit schlechtem ESG-Profil tragen oft höhere Regulierungs- und Reputationsrisiken.',
+      'ESG-Kriterien bewerten Unternehmen nicht nur nach Gewinn, sondern auch nach Umweltauswirkungen (E), sozialer Verantwortung (S) und guter Unternehmensführung (G). Nachhaltige Fonds wachsen stark, nicht nur aus ethischen, sondern auch aus wirtschaftlichen Gründen: Unternehmen mit schlechtem ESG-Profil tragen oft höhere Regulierungs- und Reputationsrisiken.',
     deepDive: [
-      'Weltweit fließen inzwischen über 30 Billionen USD in nachhaltige Investments – Tendenz stark steigend.',
-      'Die EU-Taxonomie klassifiziert Wirtschaftsaktivitäten als „grün" – das beeinflusst, welche Unternehmen in ESG-Fonds aufgenommen werden.',
+      'Weltweit fließen inzwischen über 30 Billionen USD in nachhaltige Investments, Tendenz stark steigend.',
+      'Die EU-Taxonomie klassifiziert Wirtschaftsaktivitäten als „grün". Das beeinflusst, welche Unternehmen in ESG-Fonds aufgenommen werden.',
       'Impact Investing geht weiter als ESG: Kapital wird gezielt eingesetzt, um messbare soziale oder ökologische Wirkung zu erzielen.',
       'Greenwashing ist ein reales Problem: Manche Fonds nutzen ESG-Labels als Marketing, ohne echte Nachhaltigkeitskriterien anzuwenden.',
     ],
@@ -136,14 +136,14 @@ const YEARLY_LEARNINGS: YearlyLearning[] = [
   {
     year: 2033,
     emoji: '💰',
-    title: 'Inflation – die stille Enteignung',
+    title: 'Inflation: die stille Enteignung',
     concept: 'Kaufkraftverlust',
     explanation:
       'Inflation bedeutet, dass Geld über Zeit weniger wert wird. Bei 3 % Inflation pro Jahr kauft dein heutiger 100-€-Schein in 10 Jahren nur noch Waren im Wert von ca. 74 €. Wer sein Erspartes auf dem Sparbuch lässt, verliert real an Kaufkraft. Aktien und Sachwerte gelten deshalb als langfristiger Schutz vor Inflation.',
     deepDive: [
       'Der Verbraucherpreisindex (VPI) misst Inflation anhand eines Warenkorbs typischer Haushaltsausgaben.',
-      'Hyperinflation (über 50 % pro Monat) hat historisch ganze Ersparnisse vernichtet – zuletzt in Simbabwe und Venezuela.',
-      'Die EZB hat das Ziel, Inflation bei ca. 2 % zu halten – zu wenig gefährdet die Wirtschaft genauso wie zu viel.',
+      'Hyperinflation (über 50 % pro Monat) hat historisch ganze Ersparnisse vernichtet, zuletzt in Simbabwe und Venezuela.',
+      'Die EZB hat das Ziel, Inflation bei ca. 2 % zu halten. Zu wenig gefährdet die Wirtschaft genauso wie zu viel.',
       'Anleihen leiden unter Inflation besonders: Fixe Zinszahlungen verlieren real an Wert, wenn die Preise steigen.',
     ],
     tip: 'Reale Rendite = Nominale Rendite minus Inflation. Bei 7 % Rendite und 3 % Inflation beträgt die reale Rendite ca. 4 %.',
@@ -152,28 +152,28 @@ const YEARLY_LEARNINGS: YearlyLearning[] = [
   {
     year: 2034,
     emoji: '🤖',
-    title: 'Technologie und Märkte – Disruption als Anlage-Chance',
+    title: 'Technologie und Märkte: Disruption als Anlage-Chance',
     concept: 'Technologischer Wandel',
     explanation:
-      'Neue Technologien schaffen neue Gewinner und zerstören bestehende Branchen. Kodak verpasste die Digitalkamera, Nokia das Smartphone, Blockbuster das Streaming. Wer früh in Disruption investiert, kann stark profitieren – trägt aber auch das Risiko, auf den falschen Durchbruch zu setzen. ETFs auf Technologieindizes bieten hier eine breite Streuung.',
+      'Neue Technologien schaffen neue Gewinner und zerstören bestehende Branchen. Kodak verpasste die Digitalkamera, Nokia das Smartphone, Blockbuster das Streaming. Wer früh in Disruption investiert, kann stark profitieren, trägt aber auch das Risiko, auf den falschen Durchbruch zu setzen. ETFs auf Technologieindizes bieten hier eine breite Streuung.',
     deepDive: [
       'Die „Gartner Hype Curve" zeigt: Neue Technologien durchlaufen erst übertriebene Begeisterung, dann Ernüchterung, dann reales Wachstum.',
       'Künstliche Intelligenz, Quantencomputing und Biotech gelten als nächste große Disruptions-Wellen für Aktienmärkte.',
       'Platform-Unternehmen (Google, Amazon, Meta) haben Netzwerkeffekte: Je mehr Menschen sie nutzen, desto wertvoller die Plattform.',
       'Themen-ETFs (z. B. „Cybersecurity ETF" oder „Clean Energy ETF") bieten Zugang zu Megatrends ohne Einzelaktien-Risiko.',
     ],
-    tip: 'Nicht jede neue Technologie überlebt den Hype. Viele Internet-Firmen aus dem Jahr 2000 existieren heute nicht mehr – Amazon schon.',
+    tip: 'Nicht jede neue Technologie überlebt den Hype. Viele Internet-Firmen aus dem Jahr 2000 existieren heute nicht mehr, Amazon schon.',
     capybaraTip: 'Auch ich musste mich an Smartphones gewöhnen. Wer sich nicht anpasst, stirbt aus.',
   },
   {
     year: 2035,
     emoji: '🎯',
-    title: 'Langfristiges Denken – der wichtigste Vorteil beim privaten Investieren',
+    title: 'Langfristiges Denken: der wichtigste Vorteil beim privaten Investieren',
     concept: 'Zeit als Wettbewerbsvorteil',
     explanation:
       'Professionelles Fondsmanagement steht unter Druck, kurzfristige Quartalsziele zu erfüllen. Wer privat anlegt, muss das nicht. Wer 10, 20 oder 30 Jahre investiert bleibt, hat einen strukturellen Vorteil und kann Krisen aussitzen, Volatilität ignorieren und vom langfristigen Wachstum profitieren.',
     deepDive: [
-      'Studien zeigen: Die meisten aktiv gemanagten Fonds schlagen ihren Vergleichsindex langfristig nicht – nach Kosten schon gar nicht.',
+      'Studien zeigen: Die meisten aktiv gemanagten Fonds schlagen ihren Vergleichsindex langfristig nicht, nach Kosten schon gar nicht.',
       'Time in the Market schlägt Timing the Market: Wer die 10 besten Börsentage in 20 Jahren verpasst, halbiert seine Rendite.',
       'Das 3-Phasen-Modell: Aufbauphase (viel investieren), Wachstumsphase (halten), Entnahmephase (schrittweise verkaufen).',
       'Ein schriftlicher Investmentplan mit klaren Regeln schützt vor emotionalen Fehlentscheidungen in Krisenzeiten.',
@@ -226,19 +226,19 @@ function getNextRoundTip(state: GameState, assets: Asset[]): string | null {
   switch (state.role) {
     case 'sicherheitsdenker':
       if (cashPct > 50) return `Du hast noch ${cashPct.toFixed(0)} % Cash. Mit Fokus auf Sicherheit könntest du einen defensiven ETF in Betracht ziehen, um dein Kapital arbeiten zu lassen.`
-      if (posCount < 3) return `Du hast erst ${posCount} Position(en). Deine Mission fordert mindestens 3 verschiedene Assets – streue breiter.`
-      return `Dein Portfolio wirkt solide. Überprüfe, ob du zu viel in einem einzelnen Asset hast – auch bei niedrigem Risiko gilt: Streuung schützt.`
+      if (posCount < 3) return `Du hast erst ${posCount} Position(en). Deine Mission fordert mindestens 3 verschiedene Assets. Streue breiter.`
+      return `Dein Portfolio wirkt solide. Überprüfe, ob du zu viel in einem einzelnen Asset hast. Auch bei niedrigem Risiko gilt: Streuung schützt.`
     case 'wachstumssucher':
       if (cashPct > 40) return `${cashPct.toFixed(0)} % Cash generiert keine Rendite. Wenn du auf Wachstum setzt, solltest du Wachstumswerte konsequenter aufbauen.`
-      return `Halte Wachstumswerte auch bei Kursrückgängen – kurzfristige Verluste gehören zur Strategie. Überprüfe: Hast du Technologie und Mobilität abgedeckt?`
+      return `Halte Wachstumswerte auch bei Kursrückgängen. Kurzfristige Verluste gehören zur Strategie. Überprüfe: Hast du Technologie und Mobilität abgedeckt?`
     case 'nachhaltigkeitsinvestor':
       if (posCount === 0) return `Noch keine Positionen. Für nachhaltiges Investieren sind GreenEnergy Europe und der Austria Stability ETF ideal.`
-      return `Prüfe, ob mindestens 50 % deines investierten Kapitals in nachhaltigen Assets liegen – das ist deine Missions-Bedingung.`
+      return `Prüfe, ob mindestens 50 % deines investierten Kapitals in nachhaltigen Assets liegen. Das ist deine Missions-Bedingung.`
     case 'diversifizierer':
       if (posCount < 4) return `Du hast ${posCount} Position(en). Deine Mission verlangt mindestens 4 Assets aus 3 verschiedenen Sektoren. Erkunde neue Branchen.`
       return `Gut gestreut! Stelle sicher, dass kein einzelnes Asset mehr als 30 % deines Portfolios ausmacht.`
     case 'spekulant':
-      return `Du hast bisher ${state.transactions.length} Transaktionen. Ziel: mindestens 8. Reagiere aktiv auf Ereignisse – aber reflektiere nach jeder Entscheidung.`
+      return `Du hast bisher ${state.transactions.length} Transaktionen. Ziel: mindestens 8. Reagiere aktiv auf Ereignisse, aber reflektiere nach jeder Entscheidung.`
   }
 }
 
@@ -345,13 +345,13 @@ export default function RoundEndScreen({ state, assets, onReflectionSubmit, onNe
           {/* Expandable learning hints (improvement 10) */}
           <div className="space-y-2">
             <LernHinweis title="Was sind Leitzinsen?">
-              Der Leitzins ist der Zinssatz, zu dem sich Banken bei der Zentralbank (EZB) Geld leihen können. Steigt er, werden Kredite teurer – das belastet Unternehmen, die viel auf Pump finanzieren, besonders stark.
+              Der Leitzins ist der Zinssatz, zu dem sich Banken bei der Zentralbank (EZB) Geld leihen können. Steigt er, werden Kredite teurer. Das belastet Unternehmen, die viel auf Pump finanzieren, besonders stark.
             </LernHinweis>
             <LernHinweis title="Warum reagieren Aktienmärkte auf Nachrichten?">
-              Aktienkurse spiegeln die Erwartungen des Marktes wider. Wenn eine Nachricht die zukünftigen Gewinne eines Unternehmens wahrscheinlicher oder unwahrscheinlicher macht, reagieren die Kurse sofort – oft noch bevor die eigentlichen Zahlen bekannt sind.
+              Aktienkurse spiegeln die Erwartungen des Marktes wider. Wenn eine Nachricht die zukünftigen Gewinne eines Unternehmens wahrscheinlicher oder unwahrscheinlicher macht, reagieren die Kurse sofort, oft noch bevor die eigentlichen Zahlen bekannt sind.
             </LernHinweis>
             <LernHinweis title="Was ist der Unterschied zwischen Sektor und Einzelaktie?">
-              Ein Sektor umfasst viele Unternehmen der gleichen Branche (z. B. Technologie). Eine Einzelaktie ist ein Anteil an genau einem Unternehmen. Ereignisse können ganze Sektoren treffen – oder nur bestimmte Firmen darin.
+              Ein Sektor umfasst viele Unternehmen der gleichen Branche (z. B. Technologie). Eine Einzelaktie ist ein Anteil an genau einem Unternehmen. Ereignisse können ganze Sektoren treffen oder nur bestimmte Firmen darin.
             </LernHinweis>
           </div>
         </div>

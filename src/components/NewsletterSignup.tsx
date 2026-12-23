@@ -32,13 +32,13 @@ export default function NewsletterSignup() {
     <section id="newsletter" aria-labelledby="newsletter-heading" className="py-14 bg-white scroll-mt-20">
       <div className="max-w-4xl mx-auto px-6">
         <div className="relative overflow-hidden rounded-3xl p-8 pt-32 md:p-12 md:pl-56 text-center md:text-left"
-          style={{ background: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 55%, #6b46c1 100%)', boxShadow: '0 20px 50px -20px rgba(74,45,138,0.6)' }}>
+          style={{ background: 'var(--brand-gradient)', boxShadow: '0 20px 50px -20px rgba(74,45,138,0.6)' }}>
           <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full" style={{ background: 'rgba(255,255,255,0.07)' }} />
           <Image src="/capybara-mascot.png" alt="" aria-hidden="true" width={154} height={192}
             className="absolute left-1/2 -translate-x-1/2 top-4 h-28 w-auto md:left-12 md:translate-x-0 md:top-1/2 md:-translate-y-1/2 md:h-48 drop-shadow-xl" />
 
           <div className="inline-flex items-center gap-2 text-xs font-body font-700 uppercase tracking-widest px-3 py-1.5 rounded-full mb-5"
-            style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.15)' }}>
+            style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.85)', border: '1px solid rgba(255,255,255,0.15)' }}>
             <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
@@ -84,8 +84,7 @@ export default function NewsletterSignup() {
                 <button
                   type="submit"
                   disabled={status === 'loading' || !consent}
-                  className="shrink-0 px-6 py-3 rounded-xl text-sm font-body font-700 transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
-                  style={{ background: '#F5B82E', color: '#2d1b69' }}
+                  className="shrink-0 px-6 py-3 rounded-xl text-sm font-body font-700 btn-gold transition-all active:scale-95 disabled:opacity-60"
                 >
                   {status === 'loading' ? 'Wird gesendet…' : 'Newsletter abonnieren'}
                 </button>
@@ -101,7 +100,7 @@ export default function NewsletterSignup() {
                   onChange={(e) => setConsent(e.target.checked)}
                   className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 accent-primary-light cursor-pointer"
                 />
-                <label htmlFor="newsletter-consent" className="text-xs font-body leading-relaxed text-white/75 cursor-pointer">
+                <label htmlFor="newsletter-consent" className="text-xs font-body leading-relaxed text-white/85 cursor-pointer">
                   Ich habe die{' '}
                   <a href="/impressum#datenschutz" target="_blank" rel="noopener noreferrer"
                     className="underline hover:text-white">
@@ -119,7 +118,7 @@ export default function NewsletterSignup() {
             </p>
           )}
 
-          <p className="text-white/65 text-xs font-body mt-4">
+          <p className="text-white/85 text-xs font-body mt-4">
             Kein Spam. Abmeldung jederzeit möglich.
           </p>
         </div>

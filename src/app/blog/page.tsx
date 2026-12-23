@@ -51,10 +51,10 @@ export default function BlogIndex() {
       <SiteNav />
       <main id="main-content">
         {/* Hero */}
-        <section className="pt-32 pb-16 px-6" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+        <section className="pt-32 pb-16 px-6" style={{ background: 'var(--brand-gradient)' }}>
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 text-xs font-body font-700 uppercase tracking-widest px-3 py-1.5 rounded-full mb-6"
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.15)' }}>
+              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.15)' }}>
               <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
               </svg>
@@ -63,7 +63,7 @@ export default function BlogIndex() {
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
               Materialien &amp; Tipps
             </h1>
-            <p className="font-body text-white/60 text-lg max-w-2xl mx-auto">
+            <p className="font-body text-white/80 text-lg max-w-2xl mx-auto">
               Fertige Unterrichtsideen, einfache Erklärungen und Praxismaterial für Finanzbildung an österreichischen Schulen: zum direkten Einsetzen.
             </p>
           </div>
