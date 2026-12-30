@@ -245,14 +245,14 @@ export default function TradeModal({
               {tab === 'buy' && assetContraRole && (
                 <div className="bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm text-text-muted">
                   <span className="font-semibold text-text-secondary">Hinweis: </span>
-                  Dieses Asset passt nicht direkt zu deiner Strategie ({roleDef.name}). Überlege, ob es trotzdem Sinn ergibt – und warum.
+                  Dieses Asset passt nicht direkt zu deiner Strategie ({roleDef.name}). Überlege, ob es trotzdem Sinn ergibt, und warum.
                 </div>
               )}
 
               {/* Warning */}
               {showConcentrationWarning && (
                 <div className="bg-status-orange-light border border-status-orange rounded-xl p-3 text-sm text-status-orange">
-                  <strong>Lernhinweis:</strong> Dieser Kauf würde über 40 % deines Portfolios in einem einzigen Wert konzentrieren. Das erhöht dein Risiko deutlich – Diversifikation schützt vor Verlusten.
+                  <strong>Lernhinweis:</strong> Dieser Kauf würde über 40 % deines Portfolios in einem einzigen Wert konzentrieren. Das erhöht dein Risiko deutlich: Diversifikation schützt vor Verlusten.
                 </div>
               )}
 

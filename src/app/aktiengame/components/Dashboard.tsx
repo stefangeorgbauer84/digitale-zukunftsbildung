@@ -50,7 +50,7 @@ const RISK_COLORS: Record<string, string> = {
 // ---------------------------------------------------------------------------
 const EVENT_HEADLINES: Record<string, string[]> = {
   zinsen: [
-    'EZB hebt Leitzins um 0,5 % an – Technologiewerte unter Druck',
+    'EZB hebt Leitzins um 0,5 % an: Technologiewerte unter Druck',
     'Steigende Zinsen belasten wachstumsorientierte Unternehmen',
     'Anleihen gewinnen an Attraktivität gegenüber Aktien',
     'Kreditkosten steigen: Investitionsbereitschaft sinkt',
@@ -66,7 +66,7 @@ const EVENT_HEADLINES: Record<string, string[]> = {
   lieferketten: [
     'Lieferengpässe lösen sich schneller als erwartet auf',
     'Technologiebranche profitiert von stabilisierten Lieferketten',
-    'Produktionskosten sinken – Unternehmen optimistischer',
+    'Produktionskosten sinken: Unternehmen optimistischer',
     'Automobilsektor meldet wieder volle Produktionskapazitäten',
     'Österreichische Industrie meldet Auftragsplus',
   ],
@@ -80,12 +80,12 @@ const EVENT_HEADLINES: Record<string, string[]> = {
   gesundheit: [
     'Neue Studie bestätigt Wirksamkeit digitaler Diagnostik',
     'HealthCare-Sektor zeigt Stärke in unsicherem Markt',
-    'Telemedizin-Nachfrage steigt – Branche wächst',
+    'Telemedizin-Nachfrage steigt: Branche wächst',
     'Medizintechnik gilt als defensiver Hafen in volatilen Zeiten',
     'Der Markt setzt auf defensive Qualitätswerte im Gesundheitssektor',
   ],
   inflation: [
-    'Inflation übersteigt Erwartungen – Kaufkraft sinkt',
+    'Inflation übersteigt Erwartungen: Kaufkraft sinkt',
     'Verbraucherpreise steigen stärker als prognostiziert',
     'Anleihen unter Druck durch höhere Inflationserwartungen',
     'Sachwerte als Inflationsschutz rücken in den Fokus',
@@ -565,7 +565,7 @@ export default function Dashboard({ state, assets, onBuy, onSell, onEndRound, on
                         </div>
                       </td>
                       <td className="px-4 py-3 text-right text-text-secondary">
-                        {pos ? pos.quantity : '—'}
+                        {pos ? pos.quantity : '0'}
                       </td>
                       <td className="px-4 py-3">
                         <button
@@ -637,7 +637,7 @@ export default function Dashboard({ state, assets, onBuy, onSell, onEndRound, on
               Unangelegtes Geld kann sich im Lauf der Zeit weniger entwickeln als ein investiertes Portfolio.
             </p>
             <p className="text-xs text-text-muted italic">
-              Lernhinweis: Das nennt man „Cash drag“ – zu viel Bargeld reduziert oft die langfristige Rendite.
+              Lernhinweis: Das nennt man „Cash drag“: Zu viel Bargeld reduziert oft die langfristige Rendite.
             </p>
             <div className="flex gap-3">
               <button

@@ -51,7 +51,7 @@ const kostenModelle = [
       '1 Modul vollständig freigeschalten',
       'Bis zu 35 Jugendliche',
       'Demo-Dashboard für Lehrkräfte',
-      'Kein Kreditkarte, kein Vertrag',
+      'Keine Kreditkarte, kein Vertrag',
     ],
     farbe: '#2a8a76',
     cta: 'Demo starten',
@@ -94,25 +94,25 @@ export default function FinanzbildungKostenPage() {
       <SiteNav />
       <main id="main-content">
         {/* Hero */}
-        <section className="pt-32 pb-16 px-6" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+        <section className="pt-32 pb-16 px-6" style={{ background: 'var(--brand-gradient)' }}>
           <div className="max-w-3xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 text-xs font-body text-white/75">
+              <ol className="flex items-center gap-2 text-xs font-body text-white/80">
                 <li><Link href="/" className="hover:text-white/70 transition-colors">Home</Link></li>
                 <li aria-hidden="true">/</li>
                 <li><Link href="/aktuelles" className="hover:text-white/70 transition-colors">Aktuelles</Link></li>
                 <li aria-hidden="true">/</li>
-                <li className="text-white/60">Kosten & Förderung</li>
+                <li className="text-white/80">Kosten & Förderung</li>
               </ol>
             </nav>
             <div className="inline-flex items-center gap-2 text-xs font-body font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-6"
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.15)' }}>
+              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.15)' }}>
               Kosten & Förderung · Juni 2025
             </div>
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
               Was kostet Skills-UP! für Schulen?
             </h1>
-            <p className="font-body text-white/70 text-xl leading-relaxed">
+            <p className="font-body text-white/80 text-xl leading-relaxed">
               Transparente Antwort auf die häufigste Frage von Schulleitungen und Lehrkräften: inklusive Förderoptionen, Gratiseinstieg und einem Vergleich mit anderen Angeboten.
             </p>
           </div>
@@ -125,7 +125,7 @@ export default function FinanzbildungKostenPage() {
               Finanzbildung hat einen Ruf: teuer, aufwendig, nicht budgetierbar. Das ist oft der Grund, warum Schulen trotz Interesse nichts unternehmen. Deshalb beantworten wir die Kostenfrage direkt und vollständig, ohne Kleingedrucktes.
             </p>
 
-            <h2 className="font-heading text-2xl font-bold mb-6 mt-10" style={{ color: '#1a1040' }}>
+            <h2 className="font-heading text-2xl md:text-3xl font-bold mb-6 mt-10" style={{ color: '#1a1040' }}>
               Drei Modelle, ein Einstieg ohne Risiko
             </h2>
 
@@ -135,7 +135,7 @@ export default function FinanzbildungKostenPage() {
                   <div className="flex items-center justify-between p-5 md:p-6" style={{ background: m.farbe + '0a', borderBottom: `1px solid ${m.farbe}20` }}>
                     <div>
                       <p className="font-heading font-bold text-lg" style={{ color: '#1a1040' }}>{m.titel}</p>
-                      <p className="font-body text-sm text-gray-500 mt-0.5">{m.beschreibung}</p>
+                      <p className="font-body text-sm text-text-muted mt-0.5">{m.beschreibung}</p>
                     </div>
                     <span className="shrink-0 font-heading font-bold text-xl ml-4" style={{ color: m.farbe }}>{m.preis}</span>
                   </div>
@@ -150,8 +150,7 @@ export default function FinanzbildungKostenPage() {
                     </ul>
                     <div className="shrink-0 flex items-center">
                       <Link href={m.ctaHref}
-                        className="font-body font-bold text-sm px-5 py-3 rounded-xl text-white transition-all hover:opacity-90 whitespace-nowrap"
-                        style={{ background: `linear-gradient(135deg, ${m.farbe}, ${m.farbe}cc)` }}>
+                        className="font-body font-bold text-sm px-5 py-3 rounded-xl btn-primary transition-all whitespace-nowrap">
                         {m.cta}
                       </Link>
                     </div>
@@ -160,13 +159,13 @@ export default function FinanzbildungKostenPage() {
               ))}
             </div>
 
-            <h2 className="font-heading text-2xl font-bold mb-4 mt-12" style={{ color: '#1a1040' }}>
+            <h2 className="font-heading text-2xl md:text-3xl font-bold mb-4 mt-12" style={{ color: '#1a1040' }}>
               Welche Förderungen gibt es?
             </h2>
             <p className="font-body text-gray-700 leading-relaxed mb-6">
               Mehrere österreichische Institutionen fördern Finanzbildungsprojekte an Schulen. Skills-UP! ist bereits mit der Hochschule Burgenland und der MEGA Bildungsstiftung vernetzt: was die Finanzierung in vielen Fällen vereinfacht.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
               {[
                 { name: 'MEGA Bildungsstiftung', detail: 'Skills-UP! war Top-3 bei der MEGA Bildungsmillion 2025. Stiftungsförderung für gemeinnützige Bildungsprojekte möglich.' },
                 { name: 'Hochschule Burgenland', detail: 'Akademische Zertifizierung des Programms. Kooperation ermöglicht günstigere Konditionen für Schulen im Burgenland.' },
@@ -174,12 +173,12 @@ export default function FinanzbildungKostenPage() {
               ].map((f) => (
                 <div key={f.name} className="rounded-xl p-4 border border-gray-100 bg-white">
                   <p className="font-heading font-bold text-sm mb-1" style={{ color: '#1a1040' }}>{f.name}</p>
-                  <p className="font-body text-sm text-gray-500 leading-relaxed">{f.detail}</p>
+                  <p className="font-body text-sm text-text-muted leading-relaxed">{f.detail}</p>
                 </div>
               ))}
             </div>
 
-            <h2 className="font-heading text-2xl font-bold mb-4" style={{ color: '#1a1040' }}>
+            <h2 className="font-heading text-2xl md:text-3xl font-bold mb-4" style={{ color: '#1a1040' }}>
               Was kostet es im Vergleich?
             </h2>
             <p className="font-body text-gray-700 leading-relaxed mb-6">
@@ -190,15 +189,14 @@ export default function FinanzbildungKostenPage() {
             </p>
 
             {/* CTA */}
-            <div className="not-prose rounded-2xl overflow-hidden" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+            <div className="not-prose rounded-2xl overflow-hidden" style={{ background: 'var(--brand-gradient)' }}>
               <div className="p-8 md:p-10 flex flex-col md:flex-row items-center gap-6">
                 <div className="flex-1">
                   <p className="font-heading text-xl font-bold text-white mb-2">Kostenlos starten: jetzt Demo anfragen.</p>
-                  <p className="font-body text-white/60 text-sm leading-relaxed">Wir zeigen euch das Programm live, besprechen Förderoptionen und erstellen ein individuelles Angebot. Unverbindlich, kostenlos.</p>
+                  <p className="font-body text-white/80 text-sm leading-relaxed">Wir zeigen euch das Programm live, besprechen Förderoptionen und erstellen ein individuelles Angebot. Unverbindlich, kostenlos.</p>
                 </div>
                 <Link href="/demo-anfragen"
-                  className="shrink-0 font-body font-bold text-sm px-6 py-3 rounded-xl text-white transition-all hover:opacity-90"
-                  style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
+                  className="shrink-0 font-body font-bold text-sm px-6 py-3 rounded-xl btn-gold transition-all">
                   Demo anfragen
                 </Link>
               </div>

@@ -145,7 +145,7 @@ export default function KonsumfallenCTA() {
                       style={{ background: `${item.color}15` }}
                     >
                       <p className="text-xl mb-0.5">{item.icon}</p>
-                      <p className="text-[10px] font-semibold" style={{ color: item.color }}>
+                      <p className="text-xs font-semibold" style={{ color: item.color }}>
                         {item.label}
                       </p>
                     </div>
@@ -167,13 +167,11 @@ export default function KonsumfallenCTA() {
             {/* CTA Button */}
             <Link
               href="/demo"
-              className="w-full flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl font-bold text-base transition-all hover:scale-[1.02] hover:shadow-2xl"
-              style={{
-                background: 'linear-gradient(135deg, #C84040 0%, #4a2d8a 100%)',
-                color: '#fff',
-              }}
+              className="w-full flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl font-bold text-base transition-all active:scale-95 btn-gold"
             >
-              <span className="text-xl">🛒</span>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
               Jetzt kostenlos ausprobieren
             </Link>
             <p className="text-white/35 text-xs text-center">

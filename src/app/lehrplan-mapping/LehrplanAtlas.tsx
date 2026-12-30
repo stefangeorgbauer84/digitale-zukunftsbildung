@@ -12,6 +12,7 @@ import {
   WELTEN,
   type Welt,
 } from './daten/inventar'
+import { alsText } from './daten/auswahl'
 import {
   GRAD_RANG,
   GRAD_TEXT,
@@ -39,6 +40,9 @@ const GRUPPEN: { titel: string; ids: string[] }[] = [
 ]
 
 const START = 'hak'
+
+const AUSWAHL =
+  'mt-1 block w-full min-w-0 rounded-xl border border-[#9b84d6] bg-white px-3 py-2.5 font-body text-base font-600 text-gray-900'
 
 // Einstieg je Schulform: Stufen und Material aus den stärksten Feldern der Stufen-Matrix.
 const EINSTIEG: Record<string, string> = {
@@ -235,6 +239,15 @@ function ohneEntwurf(t: Schultyp): Schultyp {
 // Stufenwahl "alle": alle Stufen eines Schultyps untereinander (Standard, steht so auch ohne JavaScript im HTML).
 const ALLE = '__alle'
 
+function passendeStellen(t: Schultyp, stufe: string, modul: string | null, fach: string | null): Punkt[] {
+  return t.stufen
+    .filter((x) => stufe === ALLE || x.id === stufe)
+    .flatMap((x) => x.faecher)
+    .filter((x) => !fach || x.fach === fach)
+    .flatMap((x) => x.punkte)
+    .filter((p) => !modul || trifftModul(p, modul))
+}
+
 function hatEntwurf(t: Schultyp): boolean {
   return t.stufen.some((s) => s.faecher.some((f) => f.entwurf))
 }
@@ -270,10 +283,16 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
   const typ = typById.get(typId) ?? typen[0]
   const [stufeId, setStufeId] = useState<string>(ALLE)
   const [filter, setFilter] = useState<string | null>(null)
+  const [fach, setFach] = useState<string | null>(null)
+  const [kopiert, setKopiert] = useState<'ja' | 'nein' | null>(null)
   const detailRef = useRef<HTMLDivElement>(null)
   const listeRef = useRef<HTMLDivElement>(null)
-  const springe = (ref: RefObject<HTMLElement | null>) =>
-    window.setTimeout(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
+  // sofort: beim Öffnen einer Adresse mit Auswahl, sonst fährt die Seite sichtbar über alle Abschnitte.
+  const springe = (ref: RefObject<HTMLElement | null>, sofort = false) =>
+    window.setTimeout(() => {
+      const ruhig = sofort || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ref.current?.scrollIntoView({ behavior: ruhig ? 'instant' : 'smooth', block: 'start' })
+    }, 60)
 
   // Tiefe Links wie /lehrplan-mapping#hak öffnen den passenden Reiter.
   useEffect(() => {
@@ -284,6 +303,7 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
         setTypId(id)
         setStufeId(ALLE)
         setFilter(null)
+        setFach(null)
         springe(detailRef)
       }
     }
@@ -304,6 +324,49 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
     }
   }, [stammById])
 
+  // Unterseiten: Auswahl steht in der Adresse (?stufe=…&fach=…&modul=…), damit man sie weitergeben kann.
+  useEffect(() => {
+    if (!einzeln) return
+    const q = new URLSearchParams(window.location.search)
+    const t = alle[0]
+    const s = t.stufen.find((x) => x.id === q.get('stufe'))
+    const f = t.stufen.flatMap((x) => x.faecher).find((x) => x.fach === q.get('fach'))
+    const m = MODUL_BY_SLUG.get(q.get('modul') ?? '')
+    if (!s && !f && !m) return
+    if (!passendeStellen(t, s?.id ?? ALLE, m?.slug ?? null, f?.fach ?? null).length) return
+    setStufeId(s?.id ?? ALLE)
+    setFach(f?.fach ?? null)
+    setFilter(m?.slug ?? null)
+    springe(listeRef, true)
+  }, [alle, einzeln])
+
+  const passend = (s: string, m: string | null, f: string | null) => passendeStellen(typ, s, m, f)
+
+  /** Entwürfe ein- oder ausblenden. Bleibt von der Auswahl dann nichts übrig, wird sie aufgehoben. */
+  function schalteEntwurf(an: boolean) {
+    setMitEntwurf(an)
+    const voll = stammById.get(typ.schultyp_id) ?? typ
+    if (!passendeStellen(an ? voll : ohneEntwurf(voll), stufe?.id ?? ALLE, filter, fach).length)
+      waehle({ stufe: ALLE, modul: null, fach: null })
+  }
+
+  /** Auswahl setzen. Passt die Kombination zu keiner Stelle, bleibt nur das eben Gewählte stehen. */
+  function waehle(neu: { stufe?: string; modul?: string | null; fach?: string | null }) {
+    let a = { stufe: stufe?.id ?? ALLE, modul: filter, fach, ...neu }
+    if (!passend(a.stufe, a.modul, a.fach).length) a = { stufe: ALLE, modul: null, fach: null, ...neu }
+    setStufeId(a.stufe)
+    setFilter(a.modul)
+    setFach(a.fach)
+    setKopiert(null)
+    if (einzeln) {
+      const q = new URLSearchParams()
+      if (a.stufe !== ALLE) q.set('stufe', a.stufe)
+      if (a.fach) q.set('fach', a.fach)
+      if (a.modul) q.set('modul', a.modul)
+      window.history.replaceState(null, '', window.location.pathname + (q.toString() && `?${q}`))
+    }
+  }
+
   function waehleTyp(id: string, opts?: { modul?: string | null; scrollen?: boolean }) {
     const t = typById.get(id)
     if (!t) return
@@ -311,6 +374,8 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
     // Alle Stufen zeigen, damit die Liste genau die Stellen enthält, die das Feld der Übersicht zählt.
     setStufeId(ALLE)
     setFilter(opts?.modul ?? null)
+    setFach(null)
+    setKopiert(null)
     window.history.replaceState(null, '', `#${id}`)
     if (opts?.scrollen) springe(opts.modul ? listeRef : detailRef)
   }
@@ -327,6 +392,7 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
       id: st.id,
       label: st.label,
       faecher: st.faecher
+        .filter((f) => !fach || f.fach === fach)
         .map((f) => ({
           fach: f.fach,
           entwurf: f.entwurf,
@@ -337,6 +403,34 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
     .filter((st) => st.faecher.length)
   const mehrereStufen = sichtbar.length > 1 || (!stufe && typ.stufen.length > 1)
   const FachTitel = mehrereStufen ? 'h5' : 'h4'
+
+  const anzahl = sichtbar.flatMap((st) => st.faecher.flatMap((f) => f.punkte)).length
+  const anzahlEntwurf = sichtbar.flatMap((st) => st.faecher.filter((f) => f.entwurf).flatMap((f) => f.punkte)).length
+  const gewaehlt = Boolean(stufe || filter || fach)
+  // Auswahllisten zeigen nur, was mit der übrigen Auswahl Stellen hat, mit deren Zahl.
+  const faecher = [...new Set(typ.stufen.flatMap((s) => s.faecher.map((f) => f.fach)))]
+    .map((f) => ({
+      wert: f,
+      n: passend(stufe?.id ?? ALLE, filter, f).length,
+      entwurf: typ.stufen.flatMap((s) => s.faecher).every((x) => x.fach !== f || x.entwurf),
+    }))
+    .filter((f) => f.n || f.wert === fach)
+  const modulWahl = MODULE.map((m) => ({ wert: m.slug, titel: m.titel, n: passend(stufe?.id ?? ALLE, m.slug, fach).length })).filter(
+    (m) => m.n || m.wert === filter,
+  )
+  // Ohne Auswahl ist das Fach mit den stärksten Stellen offen, sonst wird die Seite am Handy 50 Bildschirme lang.
+  const staerkstes = sichtbar
+    .flatMap((st) => st.faecher.map((f) => ({ id: `${st.id}-${f.fach}`, entwurf: f.entwurf, z: zaehle(f.punkte) })))
+    .sort((a, b) => Number(a.entwurf) - Number(b.entwurf) || b.z.voll - a.z.voll || b.z.gut - a.z.gut)[0]?.id
+
+  async function kopiere() {
+    try {
+      await navigator.clipboard.writeText(alsText(typ, sichtbar))
+      setKopiert('ja')
+    } catch {
+      setKopiert('nein')
+    }
+  }
 
   const filterModul = filter ? (MODUL_BY_SLUG.get(filter) ?? null) : null
 
@@ -372,7 +466,7 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
               <div>
                 <Legende />
                 <div className="mt-4">
-                  <EntwurfSchalter id="entwurf-ueberblick" an={mitEntwurf} setAn={setMitEntwurf} />
+                  <EntwurfSchalter id="entwurf-ueberblick" an={mitEntwurf} setAn={schalteEntwurf} />
                 </div>
               </div>
               <details className="font-body">
@@ -395,7 +489,7 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
                 </caption>
                 <thead>
                   <tr>
-                    <th scope="col" className="w-36 px-2 pb-2 align-bottom text-sm font-700 text-gray-700">
+                    <th scope="col" className="sticky left-0 z-10 w-36 bg-white px-2 pb-2 align-bottom text-sm font-700 text-gray-700">
                       Schultyp
                     </th>
                     {MODULE.map((m) => (
@@ -412,7 +506,7 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
                     const punkte = t.stufen.flatMap(punkteVon)
                     return (
                       <tr key={t.schultyp_id}>
-                        <th scope="row" className="px-2 text-sm">
+                        <th scope="row" className="sticky left-0 z-10 bg-white px-2 text-sm">
                           <button
                             type="button"
                             onClick={() => waehleTyp(t.schultyp_id, { scrollen: true })}
@@ -494,7 +588,7 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
                 <>
                   <h2
                     id="schultyp-titel"
-                    className="font-heading text-3xl font-bold leading-tight"
+                    className="scroll-mt-24 font-heading text-3xl font-bold leading-tight"
                     style={{ color: '#1a1040' }}
                   >
                     Alle Stellen im Lehrplan
@@ -511,7 +605,7 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
                 <>
                   <h2
                     id="schultyp-titel"
-                    className="font-heading text-3xl font-bold leading-tight"
+                    className="scroll-mt-24 font-heading text-3xl font-bold leading-tight"
                     style={{ color: '#1a1040' }}
                   >
                     {typ.name}
@@ -576,7 +670,7 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
                   <p>{typ.hinweis}</p>
                   {hatEntwurf(stamm) && (
                     <div className="mt-3">
-                      <EntwurfSchalter id="entwurf-steckbrief" an={mitEntwurf} setAn={setMitEntwurf} />
+                      <EntwurfSchalter id="entwurf-steckbrief" an={mitEntwurf} setAn={schalteEntwurf} />
                     </div>
                   )}
                 </div>
@@ -602,8 +696,7 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
                             <button
                               type="button"
                               onClick={() => {
-                                setStufeId(e.stufe)
-                                setFilter(e.modul)
+                                waehle({ stufe: e.stufe, modul: e.modul, fach: null })
                                 springe(listeRef)
                               }}
                               className="text-left font-body font-800 underline-offset-2 hover:underline"
@@ -691,7 +784,7 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
                   <caption className="sr-only">Abdeckung je Modul und Schulstufe für {typ.name}</caption>
                   <thead>
                     <tr>
-                      <th scope="col" className="min-w-[9.5rem] text-left text-sm font-700 text-gray-700">
+                      <th scope="col" className="sticky left-0 z-10 min-w-[9.5rem] bg-white text-left text-sm font-700 text-gray-700">
                         Modul
                       </th>
                       {typ.stufen.map((s) => (
@@ -713,12 +806,14 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
                           colSpan={typ.stufen.length + 1}
                           className="pt-3 text-left text-xs font-700 text-gray-600"
                         >
-                          Welt {w}: {WELTEN[w]}
+                          <span className="sticky left-0 inline-block">
+                            Welt {w}: {WELTEN[w]}
+                          </span>
                         </th>
                       </tr>
                       {MODULE.filter((m) => m.welt === w).map((m) => (
                         <tr key={m.slug}>
-                          <th scope="row" className="pr-2 text-left text-sm font-600 leading-tight text-gray-800">
+                          <th scope="row" className="sticky left-0 z-10 bg-white pr-2 text-left text-sm font-600 leading-tight text-gray-800">
                             {m.titel}
                           </th>
                           {typ.stufen.map((s) => (
@@ -728,8 +823,7 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
                                 beschriftung={`${m.titel}, ${s.label}`}
                                 aktiv={stufe?.id === s.id && filter === m.slug}
                                 onClick={() => {
-                                  setStufeId(s.id)
-                                  setFilter(m.slug)
+                                  waehle({ stufe: s.id, modul: m.slug, fach: null })
                                   springe(listeRef)
                                 }}
                               />
@@ -745,8 +839,8 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
           </div>
 
           {/* Lehrplanpunkte einer Stufe */}
-          <div ref={listeRef} className="mt-14 max-w-4xl scroll-mt-20" aria-live="polite">
-            <div className="flex flex-col gap-4 border-b border-gray-200 pb-4 md:flex-row md:items-end md:justify-between">
+          <div ref={listeRef} id="stellen" className="mt-14 max-w-4xl scroll-mt-20">
+            <div className="flex flex-col gap-4">
               <h3 className="font-heading text-2xl font-bold" style={{ color: '#1a1040' }}>
                 Was im Lehrplan steht
                 {stufe
@@ -765,13 +859,8 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
                     key={s.id}
                     type="button"
                     aria-pressed={s.id === (stufe?.id ?? ALLE)}
-                    onClick={() => {
-                      setStufeId(s.id)
-                      // Modulfilter nur behalten, wenn er in dieser Stufe Stellen hat.
-                      const st = typ.stufen.find((x) => x.id === s.id)
-                      if (filter && st && !zelle(punkteVon(st), filter).grad) setFilter(null)
-                    }}
-                    className="rounded-full border px-3 py-1 font-body text-sm font-700"
+                    onClick={() => waehle({ stufe: s.id })}
+                    className="min-h-10 rounded-full border px-4 py-1 font-body text-sm font-700"
                     style={
                       s.id === (stufe?.id ?? ALLE)
                         ? { background: '#1a1040', borderColor: '#1a1040', color: '#ffffff' }
@@ -784,15 +873,82 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
               </div>
             </div>
 
+            <div className="mt-5 grid gap-4 font-body sm:grid-cols-2">
+              <div className="min-w-0">
+                <label htmlFor="wahl-fach" className="text-sm font-700 text-gray-800">
+                  Fach
+                </label>
+                <select
+                  id="wahl-fach"
+                  value={fach ?? ''}
+                  onChange={(e) => waehle({ fach: e.target.value || null })}
+                  className={AUSWAHL}
+                >
+                  <option value="">Alle Fächer</option>
+                  {faecher.map((f) => (
+                    <option key={f.wert} value={f.wert}>
+                      {f.wert}
+                      {f.entwurf ? ', Entwurf 2027' : ''} ({f.n})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="min-w-0">
+                <label htmlFor="wahl-modul" className="text-sm font-700 text-gray-800">
+                  Modul
+                </label>
+                <select
+                  id="wahl-modul"
+                  value={filter ?? ''}
+                  onChange={(e) => waehle({ modul: e.target.value || null })}
+                  className={AUSWAHL}
+                >
+                  <option value="">Alle Module</option>
+                  {modulWahl.map((m) => (
+                    <option key={m.wert} value={m.wert}>
+                      {m.titel} ({m.n})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-body text-sm">
+              <p role="status" className="font-800 text-gray-900">
+                {stellen(anzahl)} {gewaehlt ? 'in Ihrer Auswahl' : 'insgesamt'}
+                {anzahlEntwurf > 0 && `, davon ${anzahlEntwurf} aus dem Lehrplanentwurf 2027`}
+              </p>
+              {gewaehlt && (
+                <button
+                  type="button"
+                  onClick={() => waehle({ stufe: ALLE, modul: null, fach: null })}
+                  className="min-h-10 font-700 underline underline-offset-4"
+                  style={{ color: '#4a2d8a' }}
+                >
+                  Auswahl aufheben
+                </button>
+              )}
+              {anzahl > 0 && (
+                <button
+                  type="button"
+                  onClick={kopiere}
+                  className="rounded-xl border bg-white px-4 py-2 font-700"
+                  style={{ borderColor: '#4a2d8a', color: '#4a2d8a' }}
+                >
+                  Für die Jahresplanung kopieren
+                </button>
+              )}
+              <span role="status" className="text-gray-700">
+                {kopiert === 'ja' && 'Kopiert, mit Wortlaut, Fundstelle und Material.'}
+                {kopiert === 'nein' && 'Der Browser hat das Kopieren blockiert.'}
+              </span>
+            </div>
+
             {filterModul && (
               <ModulFokus
                 modul={filterModul.slug}
-                ort={`${typ.kurzname}, ${stufe ? stufe.label : 'alle Stufen'}`}
+                ort={`${typ.kurzname}, ${stufe ? stufe.label : 'alle Stufen'}${fach ? `, ${fach}` : ''}`}
                 punkte={sichtbar.flatMap((st) => st.faecher.flatMap((f) => f.punkte))}
-                zuruecksetzen={() => {
-                  setFilter(null)
-                  setStufeId(ALLE)
-                }}
+                zuruecksetzen={() => waehle({ stufe: ALLE, modul: null, fach: null })}
               />
             )}
 
@@ -808,19 +964,25 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
               <div key={st.id}>
                 {mehrereStufen && (
                   <h4
-                    className="mt-12 border-b-2 pb-1 font-heading text-xl font-bold"
+                    className="mt-8 border-b-2 pb-1 font-heading text-xl font-bold"
                     style={{ color: '#1a1040', borderColor: '#e3dbf4' }}
                   >
                     {st.label}
                   </h4>
                 )}
                 {st.faecher.map((f) => (
-                  <div key={f.fach} className="mt-8">
+                  <details
+                    key={`${stufe?.id ?? ALLE}-${filter}-${fach}-${f.fach}`}
+                    open={gewaehlt || staerkstes === `${st.id}-${f.fach}`}
+                    className="mt-4 border-b border-gray-200 pb-4"
+                  >
+                    <summary className="cursor-pointer py-1" style={{ color: '#4a2d8a' }}>
                     <FachTitel
-                      className="flex flex-wrap items-center gap-x-3 gap-y-1 font-heading text-lg font-bold"
+                      className="inline-flex max-w-[calc(100%-1.5rem)] align-top flex-wrap items-center gap-x-3 gap-y-1 font-heading text-lg font-bold"
                       style={{ color: '#4a2d8a' }}
                     >
                       <span>{f.fach}</span>
+                      <span className="font-body text-sm font-600 text-gray-700">{stellen(f.punkte.length)}</span>
                       {f.entwurf && (
                         <span
                           className="rounded-full border px-2.5 py-0.5 font-body text-xs font-800"
@@ -830,12 +992,13 @@ export default function LehrplanAtlas({ daten, einzeln = false }: { daten: Mappi
                         </span>
                       )}
                     </FachTitel>
+                    </summary>
                     <ol className="mt-3 space-y-5">
                       {f.punkte.map((p) => (
                         <PunktZeile key={p.id} p={p} />
                       ))}
                     </ol>
-                  </div>
+                  </details>
                 ))}
               </div>
             ))}

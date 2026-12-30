@@ -65,7 +65,7 @@ const formate = [
       'Scam erkennen: 5 Screenshots, 5 echte oder gefälschte Angebote bewerten',
     ],
     tipp: 'Kein Login nötig für die Demo. Einfach starten, Klasse mitmachen lassen, Ergebnisse besprechen.',
-    farbe: '#2a8a76',
+    farbe: '#1E6B5B',
   },
   {
     nr: '03',
@@ -77,7 +77,7 @@ const formate = [
       '"Wie funktioniert eigentlich ein Kollektivvertrag?"',
     ],
     tipp: 'Lehrkräfte schreiben Antworten der Klasse an die Tafel. Richtig/falsch gemeinsam bewerten. 10 Minuten, keine Vorbereitung.',
-    farbe: '#D87228',
+    farbe: '#A84E12',
   },
 ]
 
@@ -87,25 +87,25 @@ export default function Finanzbildung10MinutenPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <SiteNav />
       <main id="main-content">
-        <section className="pt-32 pb-16 px-6" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+        <section className="pt-32 pb-16 px-6" style={{ background: 'var(--brand-gradient)' }}>
           <div className="max-w-3xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex items-center gap-2 text-xs font-body text-white/75">
+              <ol className="flex items-center gap-2 text-xs font-body text-white/80">
                 <li><Link href="/" className="hover:text-white/70 transition-colors">Home</Link></li>
                 <li aria-hidden="true">/</li>
                 <li><Link href="/aktuelles" className="hover:text-white/70 transition-colors">Aktuelles</Link></li>
                 <li aria-hidden="true">/</li>
-                <li className="text-white/60">Finanzbildung 10 Minuten</li>
+                <li className="text-white/80">Finanzbildung 10 Minuten</li>
               </ol>
             </nav>
             <div className="inline-flex items-center gap-2 text-xs font-body font-700 uppercase tracking-widest px-3 py-1.5 rounded-full mb-6"
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.15)' }}>
+              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.15)' }}>
               Praxistipp · Mai 2025
             </div>
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
               Finanzbildung in 10 Minuten Unterricht: 3 Formate, die wirklich funktionieren.
             </h1>
-            <p className="font-body text-white/70 text-xl leading-relaxed">
+            <p className="font-body text-white/80 text-xl leading-relaxed">
               Keine Zeit für lange Einheiten? Kein Problem. Diese drei Formate bringen echte Finanzbildung in kurze Unterrichtsblöcke, ohne Vorbereitung, ohne Fachkenntnisse, sofort einsetzbar.
             </p>
           </div>
@@ -132,7 +132,7 @@ export default function Finanzbildung10MinutenPage() {
                       </span>
                       <div>
                         <h2 className="font-heading text-xl font-bold leading-tight" style={{ color: '#1a1040' }}>{f.titel}</h2>
-                        <p className="font-body text-gray-600 text-sm mt-1 leading-relaxed">{f.beschreibung}</p>
+                        <p className="font-body text-text-muted text-sm mt-1 leading-relaxed">{f.beschreibung}</p>
                       </div>
                     </div>
                   </div>
@@ -154,7 +154,7 @@ export default function Finanzbildung10MinutenPage() {
               ))}
             </div>
 
-            <h2 className="font-heading text-2xl font-bold mt-12 mb-4" style={{ color: '#1a1040' }}>
+            <h2 className="font-heading text-2xl md:text-3xl font-bold mt-12 mb-4" style={{ color: '#1a1040' }}>
               Das Prinzip dahinter: Anknüpfen, nicht belehren
             </h2>
             <p className="font-body text-gray-700 leading-relaxed mb-6">
@@ -164,19 +164,18 @@ export default function Finanzbildung10MinutenPage() {
               Lehrkräfte brauchen dafür kein Vorwissen in Finanzthemen. Das Programm übernimmt den fachlichen Teil. Die Lehrkraft moderiert, stellt Fragen, lässt diskutieren, das reicht.
             </p>
 
-            <div className="not-prose rounded-2xl overflow-hidden" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+            <div className="not-prose rounded-2xl overflow-hidden" style={{ background: 'var(--brand-gradient)' }}>
               <div className="p-8 md:p-10 flex flex-col md:flex-row items-center gap-6">
                 <div className="flex-1">
                   <p className="font-heading text-xl font-bold text-white mb-2">Module für alle drei Formate: fertig aufbereitet.</p>
-                  <p className="font-body text-white/60 text-sm leading-relaxed">Skills-UP! liefert alle Materialien für Module, Einstiegsfragen und Rückfragerunden. Sofort, ohne Vorbereitung.</p>
+                  <p className="font-body text-white/80 text-sm leading-relaxed">Skills-UP! liefert alle Materialien für Module, Einstiegsfragen und Rückfragerunden. Sofort, ohne Vorbereitung.</p>
                 </div>
                 <div className="flex gap-3 shrink-0 flex-wrap justify-center">
                   <Link href="/schulen"
-                    className="font-body font-700 text-sm px-5 py-3 rounded-xl text-white transition-all hover:opacity-90"
-                    style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
+                    className="font-body font-700 text-sm px-5 py-3 rounded-xl btn-gold transition-all">
                     Schultyp auswählen
                   </Link>
-                  <Link href="/#kontakt"
+                  <Link href="/demo-anfragen"
                     className="font-body font-700 text-sm px-5 py-3 rounded-xl text-white/80 border border-white/20 hover:border-white/40 transition-all">
                     Demo anfragen
                   </Link>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { VEREIN_POSTAL_ADDRESS } from '@/lib/verein-data'
+import Wischreihe from '@/components/Wischreihe'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import BackToTop from '@/components/BackToTop'
@@ -340,14 +341,16 @@ export default function HomePage() {
         <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'url(/videos/peer-50-euro-gespart.jpg)' }}>
           <video
             className="w-full h-full object-cover"
-            src="/videos/peer-50-euro-gespart.mp4"
             poster="/videos/peer-50-euro-gespart.jpg"
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
-          />
+          >
+            {/* Am Handy und bei reduzierter Bewegung bleibt das Standbild, das spart 2,8 MB. */}
+            <source src="/videos/peer-50-euro-gespart.mp4" type="video/mp4" media="(min-width: 768px) and (prefers-reduced-motion: no-preference)" />
+          </video>
         </div>
         {/* Mesh gradient über dem Video */}
         <div
@@ -394,8 +397,7 @@ export default function HomePage() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-3">
             <Link href="/demo"
-              className="inline-flex items-center justify-center gap-2 font-body font-700 text-base md:text-lg px-7 md:px-9 py-3.5 md:py-4 rounded-xl shadow-2xl transition-all duration-200 hover:scale-105 active:scale-95 text-white"
-              style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #6b4db0 50%, #2a8a76 100%)', boxShadow: '0 8px 32px rgba(107,77,176,0.5)' }}
+              className="inline-flex items-center justify-center gap-2 font-body font-700 text-base md:text-lg px-7 md:px-9 py-3.5 md:py-4 rounded-xl shadow-2xl transition-all duration-200 hover:scale-105 active:scale-95 btn-gold"
             >
               Gratis Demo starten
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -610,8 +612,7 @@ export default function HomePage() {
             <p className="font-body text-text-secondary text-lg max-w-2xl mx-auto mb-4">
               Skills-UP! ist das lehrplankonforme Finanzbildungsprogramm für Jugendliche ab 15 Jahren: sofort einsetzbar für AHS, HAK, HTL, HLW, BAfEP, BASOP, PTS und Berufsschulen.
             </p>
-            <Link href="/schulen" className="inline-flex items-center gap-2 font-body font-700 text-sm px-5 py-3 rounded-xl transition-all hover:scale-105"
-              style={{ background: '#4a2d8a', color: '#fff' }}>
+            <Link href="/schulen" className="inline-flex items-center gap-2 font-body font-700 text-sm px-5 py-3 rounded-xl transition-all active:scale-95 btn-primary">
               Alle Schultypen entdecken
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
@@ -720,13 +721,13 @@ export default function HomePage() {
               Was Skills-UP! einzigartig macht
             </div>
             <h2 className="font-heading text-3xl md:text-5xl font-bold mb-5" style={{ color: '#1a1040' }}>
-              So funktioniert<br /><span className="text-primary-medium">lehrplankonformes Finanzbildung.</span>
+              So funktioniert<br /><span className="text-primary-medium">lehrplankonforme Finanzbildung.</span>
             </h2>
             <p className="text-text-muted text-lg max-w-2xl mx-auto font-body">
               Skills-UP! kombiniert bewährte Didaktik mit moderner Lerntechnologie: Peer-Videos, Microlearning und Gamification, damit Finanzkompetenz bei Jugendlichen wirklich hängen bleibt.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Wischreihe name="So funktioniert Skills-UP!" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {platformFeatures.map((f) => (
               <div key={f.title} className="bg-white rounded-2xl p-6 shadow-card hover:shadow-card-hover transition-all group">
                 <div className="flex items-start gap-4 mb-4">
@@ -742,7 +743,7 @@ export default function HomePage() {
                 <p className="text-text-muted text-sm font-body leading-relaxed">{f.desc}</p>
               </div>
             ))}
-          </div>
+          </Wischreihe>
         </div>
       </section>
 
@@ -762,7 +763,7 @@ export default function HomePage() {
             Sechs Themenbereiche, aufgebaut auf dem, was junge Menschen ab 15 für echte Finanzentscheidungen wirklich brauchen.
           </p>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Wischreihe name="Themenbereiche" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {modulThemen.map((m) => (
             <div key={m.title} className="rounded-2xl p-6 border border-gray-100 hover:shadow-card-hover transition-all group" style={{ background: m.bg }}>
               <div className="flex items-start gap-3 mb-4">
@@ -784,7 +785,7 @@ export default function HomePage() {
               </ul>
             </div>
           ))}
-        </div>
+        </Wischreihe>
       </section>
 
       {/* ══════════════════════════════════════════════════
@@ -1006,9 +1007,8 @@ export default function HomePage() {
                     </span>
                   ))}
                 </div>
-                <a href="#kontakt"
-                  className="inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl text-white transition-all hover:opacity-90 active:scale-95"
-                  style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
+                <a href="/demo-anfragen"
+                  className="inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl btn-primary transition-all active:scale-95">
                   Jetzt vorausplanen: Demo anfragen
                   <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </a>
@@ -1054,8 +1054,7 @@ export default function HomePage() {
                 ))}
               </ul>
               <a href="#kontakt"
-                className="inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3.5 rounded-xl transition-all hover:opacity-90 active:scale-95"
-                style={{ background: 'linear-gradient(135deg, #6b4db0 0%, #2a8a76 100%)', color: '#fff' }}>
+                className="inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3.5 rounded-xl transition-all active:scale-95 btn-gold">
                 Kooperation anfragen
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
@@ -1099,7 +1098,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Wischreihe name="Neuigkeiten" className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             {
               href: '/aktuelles/l2bgreen-lernplattform-oeffentlich',
@@ -1149,7 +1148,7 @@ export default function HomePage() {
               </div>
             </Link>
           ))}
-        </div>
+        </Wischreihe>
       </section>
 
       {/* ══════════════════════════════════════════════════
@@ -1165,7 +1164,7 @@ export default function HomePage() {
             Echtes Feedback. Keine Hochglanzbroschüre.
           </h2>
         </div>
-        <div className="grid md:grid-cols-3 gap-6">
+        <Wischreihe name="Rückmeldungen" className="grid md:grid-cols-3 gap-6">
           {[
             {
               quote: 'Aufgrund von Skills-UP! hab ich es endlich geschafft, für den Führerschein zu sparen. Zum ersten Mal hab ich verstanden, wo mein Geld eigentlich hingeht.',
@@ -1206,7 +1205,7 @@ export default function HomePage() {
               </div>
             </div>
           ))}
-        </div>
+        </Wischreihe>
       </section>
 
       {/* ══════════════════════════════════════════════════
@@ -1293,7 +1292,8 @@ export default function HomePage() {
                 icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>,
                 title: 'Für Schulen',
                 text: 'Programm vorstellen, Demo vereinbaren oder direkt mit dem Rollout starten.',
-                subject: 'Anfrage%20f%C3%BCr%20unsere%20Schule',
+                href: '/demo-anfragen',
+                subject: '',
               },
               {
                 icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>,
@@ -1310,7 +1310,7 @@ export default function HomePage() {
             ].map((k) => (
               <a
                 key={k.title}
-                href={`mailto:info@digitale-zukunftsbildung.eu?subject=${k.subject}`}
+                href={k.href ?? `mailto:info@digitale-zukunftsbildung.eu?subject=${k.subject}`}
                 className="group rounded-2xl p-5 transition-all hover:-translate-y-1"
                 style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }}
               >
@@ -1321,7 +1321,7 @@ export default function HomePage() {
                 <p className="font-heading font-700 text-white text-sm mb-1">{k.title}</p>
                 <p className="font-body text-white/55 text-sm leading-relaxed">{k.text}</p>
                 <div className="flex items-center gap-1 mt-3 text-white/40 group-hover:text-white/80 transition-colors text-xs font-body font-700">
-                  E-Mail öffnen
+                  {k.href ? 'Demo anfragen' : 'E-Mail öffnen'}
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
                   </svg>

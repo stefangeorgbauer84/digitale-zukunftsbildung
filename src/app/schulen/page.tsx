@@ -237,7 +237,7 @@ export default function SchulenUebersicht() {
       <main id="main-content">
       {/* Hero */}
       <section className="relative overflow-hidden pt-32 pb-0"
-        style={{ background: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 50%, #1a5c4e 100%)' }}>
+        style={{ background: 'var(--brand-gradient)' }}>
         <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full animate-float-orb pointer-events-none"
           style={{ background: 'radial-gradient(circle, rgba(155,126,212,0.35) 0%, transparent 70%)' }} />
         <div className="absolute bottom-[20%] left-[-5%] w-[400px] h-[400px] rounded-full animate-float-orb-reverse pointer-events-none"
@@ -366,8 +366,8 @@ export default function SchulenUebersicht() {
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-14">
-            <p className="text-xs font-body font-700 uppercase tracking-widest mb-3" style={{ color: '#2A8A76' }}>Jahrgangsstufen</p>
-            <h2 className="font-heading text-3xl font-bold mb-4" style={{ color: '#1a1040' }}>
+            <p className="text-xs font-body font-700 uppercase tracking-widest mb-3" style={{ color: '#6b4db0' }}>Jahrgangsstufen</p>
+            <h2 className="font-heading text-4xl font-bold mb-4" style={{ color: '#1a1040' }}>
               Warum die 9. bis 12. Schulstufe entscheidend ist.
             </h2>
             <p className="font-body text-text-muted max-w-xl mx-auto">
@@ -376,12 +376,12 @@ export default function SchulenUebersicht() {
           </div>
 
           <div className="relative">
-            <div className="absolute left-6 top-0 bottom-0 w-px" style={{ background: 'linear-gradient(to bottom, #4a2d8a, #2A8A76)' }} />
+            <div className="absolute left-10 top-4 bottom-4 w-px bg-primary-100" />
             <div className="space-y-8 pl-16">
               {schulstufen.map((s, i) => (
                 <div key={s.stufe} className="relative">
                   <div className="absolute -left-10 w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-heading font-700 shadow-md"
-                    style={{ background: `linear-gradient(135deg, #4a2d8a, #2A8A76)`, left: '-2.5rem' }}>
+                    style={{ background: '#4a2d8a', left: '-2.5rem' }}>
                     {i + 9}
                   </div>
                   <div className="bg-gray-50 rounded-2xl p-5">
@@ -396,7 +396,7 @@ export default function SchulenUebersicht() {
       </section>
 
       {/* Für Lehrkräfte & Schulleitungen */}
-      <section className="py-20" style={{ background: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 50%, #1a5c4e 100%)' }}>
+      <section className="py-20" style={{ background: 'var(--brand-gradient)' }}>
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-8">
             {[
@@ -419,7 +419,7 @@ export default function SchulenUebersicht() {
                 <h3 className="font-heading text-xl font-700 text-white mb-5">{block.title}</h3>
                 <ul className="space-y-3">
                   {block.punkte.map((p) => (
-                    <li key={p} className="flex items-center gap-3 text-white/80 font-body text-sm">
+                    <li key={p} className="flex items-center gap-3 text-white/90 font-body text-sm">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="20 6 9 17 4 12"/>
                       </svg>
@@ -433,8 +433,7 @@ export default function SchulenUebersicht() {
 
           <div className="text-center mt-12">
             <Link href="/#kontakt"
-              className="inline-flex items-center gap-2 font-body font-700 text-base px-8 py-4 rounded-xl text-white transition-all hover:scale-105 active:scale-95"
-              style={{ background: 'linear-gradient(135deg, #7c3aed, #2a8a76)', boxShadow: '0 8px 32px rgba(107,77,176,0.4)' }}>
+              className="inline-flex items-center gap-2 font-body font-700 text-base px-8 py-4 rounded-xl btn-gold transition-all active:scale-95">
               Jetzt Kontakt aufnehmen
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>

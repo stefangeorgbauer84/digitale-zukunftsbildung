@@ -157,8 +157,8 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
           <h2 className="font-bold text-base text-gray-800 mb-3">Deine Kosten-Bilanz</h2>
           <div className="grid grid-cols-2 gap-3 mb-3">
             <div className="bg-[#e6f4f1] rounded-xl p-3 text-center">
-              <CheckCircle size={18} className="text-[#2A8A76] mx-auto mb-1" />
-              <p className="text-[#2A8A76] font-black text-xl">
+              <CheckCircle size={18} className="text-status-teal mx-auto mb-1" />
+              <p className="text-status-teal font-black text-xl">
                 €{state.totalCostAvoided.toFixed(2)}
               </p>
               <p className="text-[#1a7a68] text-xs font-medium">Kosten vermieden</p>
@@ -170,7 +170,7 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
             </div>
           </div>
           <div className="bg-gray-50 rounded-xl p-3 flex items-center justify-between">
-            <span className="text-gray-600 text-sm font-medium">Fallen erkannt</span>
+            <span className="text-text-muted text-sm font-medium">Fallen erkannt</span>
             <div className="flex gap-1">
               {state.results.map((r, i) => (
                 <div
@@ -191,17 +191,17 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
         {weakCategories.length > 0 && (
           <div className="bg-white rounded-2xl shadow-md p-4 mb-4 border border-orange-200">
             <div className="flex items-start gap-2 mb-2">
-              <Target size={16} className="text-[#D87228] shrink-0 mt-0.5" />
+              <Target size={16} className="text-status-orange shrink-0 mt-0.5" />
               <div>
                 <h2 className="font-bold text-sm text-gray-800">Deine häufigsten Schwächen</h2>
-                <p className="text-gray-400 text-xs">Hier hast du öfter nicht erkannt</p>
+                <p className="text-text-muted text-xs">Hier hast du öfter nicht erkannt</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {weakCategories.map((cat) => (
                 <span
                   key={cat}
-                  className="px-2.5 py-1 bg-[#fdf0e6] text-[#D87228] text-xs font-semibold rounded-full"
+                  className="px-2.5 py-1 bg-[#fdf0e6] text-status-orange text-xs font-semibold rounded-full"
                 >
                   {cat}
                 </span>
@@ -239,13 +239,13 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
                       <p className="font-semibold text-gray-800 text-xs leading-snug">
                         {i + 1}. {falle.title}
                       </p>
-                      <p className="text-gray-400 text-[10px]">
+                      <p className="text-text-muted text-xs">
                         {getCategoryName(falle.category)} · €{falle.cost.toFixed(2)}
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5">
                       {erkannt ? (
-                        <CheckCircle size={15} className="text-[#2A8A76] shrink-0" />
+                        <CheckCircle size={15} className="text-status-teal shrink-0" />
                       ) : (
                         <XCircle size={15} className="text-[#C84040] shrink-0" />
                       )}
@@ -259,16 +259,16 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
                   {isExpanded && (
                     <div className="bg-white p-3 border-t border-gray-100 space-y-2">
                       <div>
-                        <p className="text-gray-400 text-[10px] uppercase tracking-wider mb-0.5">
+                        <p className="text-text-muted text-xs uppercase tracking-wider mb-0.5">
                           Die Falle
                         </p>
-                        <p className="text-gray-600 text-xs leading-relaxed">{falle.trap}</p>
+                        <p className="text-text-muted text-xs leading-relaxed">{falle.trap}</p>
                       </div>
                       <div>
-                        <p className="text-gray-400 text-[10px] uppercase tracking-wider mb-0.5">
+                        <p className="text-text-muted text-xs uppercase tracking-wider mb-0.5">
                           So schützt du dich
                         </p>
-                        <p className="text-gray-600 text-xs leading-relaxed">
+                        <p className="text-text-muted text-xs leading-relaxed">
                           {falle.correctAction}
                         </p>
                       </div>
@@ -294,7 +294,7 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
                 <span className="text-xl shrink-0">{regel.emoji}</span>
                 <div>
                   <p className="font-semibold text-gray-800 text-xs mb-0.5">{regel.title}</p>
-                  <p className="text-gray-600 text-xs leading-relaxed">{regel.text}</p>
+                  <p className="text-text-muted text-xs leading-relaxed">{regel.text}</p>
                 </div>
               </div>
             ))}
@@ -304,7 +304,7 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
         {/* Mini-Quiz */}
         <div className="bg-white rounded-2xl shadow-md p-4 mb-6">
           <div className="flex items-center gap-2 mb-3">
-            <BookOpen size={18} className="text-[#D87228]" />
+            <BookOpen size={18} className="text-status-orange" />
             <h2 className="font-bold text-base text-gray-800">Mini-Quiz: 3 Fragen</h2>
           </div>
           <div className="space-y-4">
@@ -317,7 +317,7 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
                   {q.optionen.map((opt, oi) => {
                     const selected = quizAnswers[qi] === oi
                     const isCorrect = oi === q.richtig
-                    let style = 'bg-gray-50 border-gray-200 text-gray-600'
+                    let style = 'bg-gray-50 border-gray-200 text-text-muted'
                     if (quizSubmitted) {
                       if (isCorrect) style = 'bg-[#e6f4f1] border-[#2A8A76] text-[#1a7a68]'
                       else if (selected && !isCorrect)
@@ -343,7 +343,7 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
                 </div>
                 {quizSubmitted && (
                   <div className="mt-1.5 bg-gray-50 rounded-lg p-2">
-                    <p className="text-gray-400 text-[10px] leading-relaxed">💡 {q.erklaerung}</p>
+                    <p className="text-text-muted text-xs leading-relaxed">💡 {q.erklaerung}</p>
                   </div>
                 )}
               </div>
@@ -366,15 +366,15 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
               <p
                 className={`font-bold text-base ${
                   quizScore === 3
-                    ? 'text-[#2A8A76]'
+                    ? 'text-status-teal'
                     : quizScore >= 2
-                      ? 'text-[#D87228]'
+                      ? 'text-status-orange'
                       : 'text-[#C84040]'
                 }`}
               >
                 {quizScore}/3 richtig {quizScore === 3 ? '🏆' : quizScore >= 2 ? '👍' : '💡'}
               </p>
-              <p className="text-gray-600 text-xs mt-0.5">
+              <p className="text-text-muted text-xs mt-0.5">
                 {quizScore === 3
                   ? 'Perfekt! Du bist gut vorbereitet.'
                   : 'Lies die Erklärungen durch, das Wissen schützt dich!'}
@@ -387,7 +387,7 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
         <div className="space-y-2">
           <button
             onClick={onReset}
-            className="w-full flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-[#4a2d8a] to-[#6b4db0] text-white font-semibold rounded-xl text-sm hover:from-[#5a3d9a] hover:to-[#7b5dc0] transition active:scale-95 shadow-md"
+            className="w-full flex items-center justify-center gap-2 py-3.5 btn-primary text-white font-semibold rounded-xl text-sm  transition active:scale-95 shadow-md"
           >
             <RefreshCw size={16} />
             Nochmal spielen
@@ -396,7 +396,7 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
             href="https://skillsup.digitale-zukunftsbildung.eu"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2 py-3 bg-white border border-gray-200 text-gray-600 font-medium rounded-xl text-sm hover:bg-gray-50 transition active:scale-95"
+            className="w-full flex items-center justify-center gap-2 py-3 bg-white border border-gray-200 text-text-muted font-medium rounded-xl text-sm hover:bg-gray-50 transition active:scale-95"
           >
             <ExternalLink size={15} />
             Zur vollständigen Skills-UP! Plattform
@@ -404,7 +404,7 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
           {onBack && (
             <button
               onClick={onBack}
-              className="w-full flex items-center justify-center gap-2 py-3 bg-white border border-gray-200 text-gray-400 font-medium rounded-xl text-sm hover:bg-gray-50 transition active:scale-95"
+              className="w-full flex items-center justify-center gap-2 py-3 bg-white border border-gray-200 text-text-muted font-medium rounded-xl text-sm hover:bg-gray-50 transition active:scale-95"
             >
               <ArrowLeft size={15} />
               Zurück zur Website
@@ -412,7 +412,7 @@ export function KonsumResult({ state, onReset, onBack }: Props) {
           )}
         </div>
 
-        <p className="text-gray-400 text-xs text-center mt-4">
+        <p className="text-text-muted text-xs text-center mt-4">
           Teile dein Ergebnis mit deinem Freundeskreis: schütze ihn vor Konsumfallen!
         </p>
       </div>

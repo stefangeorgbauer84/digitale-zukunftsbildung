@@ -130,7 +130,7 @@ export default function ContactForm({ light = false }: { light?: boolean }) {
         aria-busy={status === 'loading'}
         className={`w-full py-3.5 rounded-xl text-sm font-body font-700 transition-all active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2 ${
           light
-            ? 'bg-white text-primary-dark hover:bg-gray-50'
+            ? 'btn-gold'
             : 'bg-primary-dark text-white hover:bg-primary-medium'
         }`}
       >

@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
+import Sprungmarken from '@/components/Sprungmarken'
+import Wischreihe from '@/components/Wischreihe'
 import SiteNav from '@/components/SiteNav'
 import AktiengameCTA from '@/components/AktiengameCTA'
 import SiteFooter from '@/components/SiteFooter'
@@ -108,6 +110,7 @@ export default function SchulPage({
 
   const totalMinuten = unterrichtsEinheiten.reduce((s, e) => s + e.zeitMinuten, 0)
   const pathname = usePathname()
+  const demoHref = `/demo-anfragen?schule=${pathname.split('/').pop()}`
   const canonicalUrl = `https://www.digitale-zukunftsbildung.eu${pathname}`
 
   const breadcrumbJsonLd = {
@@ -155,14 +158,14 @@ export default function SchulPage({
         <div className="max-w-6xl mx-auto px-6 relative z-10 pb-20">
           {/* Breadcrumb */}
           <div className="flex items-center gap-3 mb-8">
-            <Link href="/schulen" className="text-white/60 hover:text-white/90 text-sm font-body flex items-center gap-1.5 transition-colors">
+            <Link href="/schulen" className="text-white/80 hover:text-white/90 text-sm font-body flex items-center gap-1.5 transition-colors">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="15 18 9 12 15 6"/>
               </svg>
               Alle Schultypen
             </Link>
             <span className="text-white/30" aria-hidden="true">/</span>
-            <span className="text-white/70 text-sm font-body font-600">{kurzname}</span>
+            <span className="text-white/80 text-sm font-body font-600">{kurzname}</span>
           </div>
 
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -173,8 +176,8 @@ export default function SchulPage({
                   {icon}
                 </div>
                 <div>
-                  <p className="text-white/50 text-xs font-body font-700 uppercase tracking-widest">{schulstufen}</p>
-                  <p className="text-white/70 text-xs font-body mt-0.5">{lehrplanFach}</p>
+                  <p className="text-white/80 text-xs font-body font-700 uppercase tracking-widest">{schulstufen}</p>
+                  <p className="text-white/80 text-xs font-body mt-0.5">{lehrplanFach}</p>
                 </div>
               </div>
 
@@ -193,39 +196,36 @@ export default function SchulPage({
               <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
                 Skills-UP! für<br />{name}
               </h1>
-              <p className="text-white/50 font-body text-base italic mb-5 leading-relaxed border-l-2 border-white/20 pl-4">
+              <p className="text-white/80 font-body text-base italic mb-5 leading-relaxed border-l-2 border-white/20 pl-4">
                 &ldquo;{lehrerProblem}&rdquo;
               </p>
-              <p className="text-white/75 font-body text-lg leading-relaxed mb-8">{intro}</p>
+              <p className="text-white/80 font-body text-lg leading-relaxed mb-8">{intro}</p>
 
               <div className="flex flex-wrap gap-3">
                 {kontaktStattMarktplatz ? (
-                  <a href="mailto:info@digitale-zukunftsbildung.eu?subject=Individuelles%20Angebot%20Berufsschule&body=Hallo%2C%0A%0Awir%20interessieren%20uns%20f%C3%BCr%20Skills-UP!%20an%20unserer%20Berufsschule%20und%20m%C3%B6chten%20ein%20individuelles%20Angebot%20erhalten.%0A%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen"
-                    className="inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-105 active:scale-95"
-                    style={{ background: 'rgba(255,255,255,0.25)', border: '1px solid rgba(255,255,255,0.35)' }}>
+                  <a href="#kontakt"
+                    className="inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl btn-gold transition-all active:scale-95">
                     Uns kontaktieren für ein individuelles Angebot
                     {arrowIcon}
                   </a>
                 ) : (
                   <a href="https://www.marktplatz-lernapps.at/product-detail?product=859"
                     target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-105 active:scale-95"
-                    style={{ background: 'rgba(255,255,255,0.25)', border: '1px solid rgba(255,255,255,0.35)' }}>
+                    className="inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl btn-gold transition-all active:scale-95">
                     Skills-UP! am Marktplatz Lernapps für das Schuljahr 2026/27 auswählen
                     {arrowIcon}
                   </a>
                 )}
-                <a href="#unterricht"
-                  className="inline-flex items-center gap-2 font-body font-600 text-sm px-6 py-3 rounded-xl text-white/80 hover:text-white transition-all"
-                  style={{ border: '1px solid rgba(255,255,255,0.2)' }}>
-                  So funktioniert&apos;s
-                </a>
+                <Link href={demoHref}
+                  className="inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl text-white border border-white/40 hover:bg-white/10 transition-all">
+                  Demo anfragen
+                </Link>
               </div>
             </div>
 
             {/* Quick Wins für Lehrkräfte */}
             <div className="glass rounded-2xl p-6 border border-white/20">
-              <p className="text-white/60 text-xs font-body font-700 uppercase tracking-widest mb-5">Was Lehrkräfte sofort haben</p>
+              <p className="text-white/80 text-xs font-body font-700 uppercase tracking-widest mb-5">Was Lehrkräfte sofort haben</p>
               <ul className="space-y-4">
                 {[
                   { text: '0 Minuten Vorbereitung pro Einheit', detail: 'Fertige Module, Aufgaben und Simulationen. Alles startklar.' },
@@ -238,7 +238,7 @@ export default function SchulPage({
                     <span className="mt-0.5 shrink-0">{checkIcon}</span>
                     <div>
                       <p className="text-white font-body font-600 text-sm leading-tight">{item.text}</p>
-                      <p className="text-white/55 font-body text-xs mt-0.5 leading-relaxed">{item.detail}</p>
+                      <p className="text-white/95 font-body text-xs mt-0.5 leading-relaxed">{item.detail}</p>
                     </div>
                   </li>
                 ))}
@@ -253,6 +253,14 @@ export default function SchulPage({
           </svg>
         </div>
       </section>
+
+      <Sprungmarken ziele={[
+        ['lehrplan', 'Lehrplan'],
+        ['unterricht', 'So läuft eine Stunde'],
+        ['module', 'Module und Simulationen'],
+        ...(faqs?.length ? [['fragen', 'Häufige Fragen'] as [string, string]] : []),
+        ['kontakt', 'Kontakt'],
+      ]} />
 
       {/* ── Video 16.1: Willkommen für Lehrkräfte ───────────── */}
       <BunnyVideoSektion
@@ -336,9 +344,9 @@ export default function SchulPage({
       <section className="py-10 bg-white">
         <div className="max-w-4xl mx-auto px-6">
           {kontaktStattMarktplatz ? (
-            <a href="mailto:info@digitale-zukunftsbildung.eu?subject=Individuelles%20Angebot%20Berufsschule&body=Hallo%2C%0A%0Awir%20interessieren%20uns%20f%C3%BCr%20Skills-UP!%20an%20unserer%20Berufsschule%20und%20m%C3%B6chten%20ein%20individuelles%20Angebot%20erhalten.%0A%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen"
+            <a href="#kontakt"
               className="flex flex-col sm:flex-row items-center justify-between gap-5 rounded-2xl px-8 py-6 transition-all hover:scale-[1.01] active:scale-[0.99]"
-              style={{ background: 'linear-gradient(135deg, #4a2d8a 0%, #2a8a76 100%)', boxShadow: '0 8px 40px rgba(74,45,138,0.25)' }}>
+              style={{ background: 'var(--brand-gradient)', boxShadow: '0 8px 40px rgba(74,45,138,0.25)' }}>
               <div className="flex items-center gap-4">
                 <div className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.2)' }}>
                   <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -347,11 +355,10 @@ export default function SchulPage({
                 </div>
                 <div>
                   <p className="font-heading font-700 text-white text-lg leading-tight">Uns kontaktieren für ein individuelles Angebot</p>
-                  <p className="font-body text-white/65 text-sm mt-0.5">Kein Marktplatz · Direkte Absprache · Individuell auf eure Schule zugeschnitten</p>
+                  <p className="font-body text-white/80 text-sm mt-0.5">Kein Marktplatz · Direkte Absprache · Individuell auf eure Schule zugeschnitten</p>
                 </div>
               </div>
-              <span className="shrink-0 inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl text-white"
-                style={{ background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.35)' }}>
+              <span className="shrink-0 inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl btn-gold">
                 Jetzt schreiben
                 {arrowIcon}
               </span>
@@ -360,7 +367,7 @@ export default function SchulPage({
             <a href="https://www.marktplatz-lernapps.at/product-detail?product=859"
               target="_blank" rel="noopener noreferrer"
               className="flex flex-col sm:flex-row items-center justify-between gap-5 rounded-2xl px-8 py-6 transition-all hover:scale-[1.01] active:scale-[0.99]"
-              style={{ background: 'linear-gradient(135deg, #4a2d8a 0%, #2a8a76 100%)', boxShadow: '0 8px 40px rgba(74,45,138,0.25)' }}>
+              style={{ background: 'var(--brand-gradient)', boxShadow: '0 8px 40px rgba(74,45,138,0.25)' }}>
               <div className="flex items-center gap-4">
                 <div className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.2)' }}>
                   <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -369,11 +376,10 @@ export default function SchulPage({
                 </div>
                 <div>
                   <p className="font-heading font-700 text-white text-lg leading-tight">Skills-UP! am Marktplatz Lernapps für das Schuljahr 2026/27 auswählen</p>
-                  <p className="font-body text-white/65 text-sm mt-0.5">Offiziell zertifiziert · Sofort verfügbar · Für alle Schultypen</p>
+                  <p className="font-body text-white/80 text-sm mt-0.5">Offiziell zertifiziert · Sofort verfügbar · Für alle Schultypen</p>
                 </div>
               </div>
-              <span className="shrink-0 inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl text-white"
-                style={{ background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.35)' }}>
+              <span className="shrink-0 inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl btn-gold">
                 Jetzt auswählen
                 {arrowIcon}
               </span>
@@ -383,11 +389,11 @@ export default function SchulPage({
       </section>
 
       {/* ── So läuft eine Unterrichtsstunde ─────────────────── */}
-      <section id="unterricht" className="py-20 bg-white">
+      <section id="unterricht" className="scroll-mt-16 py-20 bg-white">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-12">
             <p className="text-xs font-body font-700 uppercase tracking-widest mb-2" style={{ color: farbe }}>Praxisbeispiel</p>
-            <h2 className="font-heading text-3xl font-bold mb-3" style={{ color: '#1a1040' }}>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-3" style={{ color: '#1a1040' }}>
               Eine echte Unterrichtseinheit mit Skills-UP!.
             </h2>
             <p className="font-body text-text-muted max-w-lg mx-auto">
@@ -405,7 +411,7 @@ export default function SchulPage({
                     <span className="font-heading font-800 text-lg leading-none" style={{ color: i === 0 || i === unterrichtsEinheiten.length - 1 ? '#fff' : farbe }}>
                       {e.zeitMinuten}
                     </span>
-                    <span className="text-[9px] font-body" style={{ color: i === 0 || i === unterrichtsEinheiten.length - 1 ? '#ffffff' : farbe }}>
+                    <span className="text-[11px] font-body" style={{ color: i === 0 || i === unterrichtsEinheiten.length - 1 ? '#ffffff' : farbe }}>
                       min
                     </span>
                   </div>
@@ -438,7 +444,7 @@ export default function SchulPage({
           </div>
 
           {/* 3-Spalten Feature-Grid */}
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
+          <Wischreihe name="Was enthalten ist" className="grid md:grid-cols-3 gap-6 mb-12">
             {/* Module */}
             <div className="rounded-3xl p-7 flex flex-col gap-4 border border-gray-100 hover:shadow-card transition-all" style={{ background: farbeHell }}>
               <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shrink-0" style={{ background: farbe }}>
@@ -507,7 +513,7 @@ export default function SchulPage({
                 ))}
               </ul>
             </div>
-          </div>
+          </Wischreihe>
 
           {/* Breitere 2-Spalten Karten: Analytics + Setup/Support */}
           <div className="grid md:grid-cols-2 gap-6">
@@ -579,10 +585,10 @@ export default function SchulPage({
                   <p className="font-body text-sm text-white/65 leading-relaxed">
                     Fragen zur Lehrplanintegration, zum Rollout oder zu einem bestimmten Modul? Du bekommst eine Antwort von einem Menschen, innerhalb von 24 Stunden. Kein Helpdesk-Ticket, kein Chatbot.
                   </p>
-                  <Link href="/#kontakt" className="inline-flex items-center gap-1.5 mt-3 text-xs font-body font-700 transition-colors hover:opacity-80" style={{ color: '#9b7ed4' }}>
+                  <a href="#kontakt" className="inline-flex items-center gap-1.5 mt-3 text-xs font-body font-700 transition-colors hover:opacity-80" style={{ color: '#9b7ed4' }}>
                     Jetzt anfragen
                     <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
@@ -591,11 +597,11 @@ export default function SchulPage({
       </section>
 
       {/* ── Module & Simulationen ────────────────────────────── */}
-      <section className="py-20 bg-white">
+      <section id="module" className="scroll-mt-16 py-20 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <p className="text-xs font-body font-700 uppercase tracking-widest mb-2" style={{ color: farbe }}>Inhalte der Plattform</p>
-            <h2 className="font-heading text-3xl font-bold mb-3" style={{ color: '#1a1040' }}>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-3" style={{ color: '#1a1040' }}>
               Module &amp; Simulationen für {name}
             </h2>
             <p className="font-body text-text-muted text-sm max-w-md mx-auto">
@@ -790,8 +796,7 @@ export default function SchulPage({
                       return null
                     })}
                     <div className="pt-2">
-                      <div className="w-full rounded-xl py-3 text-center font-body font-700 text-sm text-white"
-                        style={{ background: gradient }}>
+                      <div className="w-full rounded-xl py-3 text-center font-body font-700 text-sm btn-primary">
                         Weiter zur nächsten Aufgabe
                       </div>
                     </div>
@@ -916,17 +921,15 @@ export default function SchulPage({
                 </p>
               </div>
               {kontaktStattMarktplatz ? (
-                <a href="mailto:info@digitale-zukunftsbildung.eu?subject=Individuelles%20Angebot%20Berufsschule&body=Hallo%2C%0A%0Awir%20interessieren%20uns%20f%C3%BCr%20Skills-UP!%20an%20unserer%20Berufsschule%20und%20m%C3%B6chten%20ein%20individuelles%20Angebot%20erhalten.%0A%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen"
-                  className="shrink-0 inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-105 active:scale-95"
-                  style={{ background: gradient }}>
+                <a href="#kontakt"
+                  className="shrink-0 inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl btn-primary transition-all active:scale-95">
                   Uns kontaktieren für ein individuelles Angebot
                   {arrowIcon}
                 </a>
               ) : (
                 <a href="https://www.marktplatz-lernapps.at/product-detail?product=859"
                   target="_blank" rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-105 active:scale-95"
-                  style={{ background: gradient }}>
+                  className="shrink-0 inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl btn-primary transition-all active:scale-95">
                   Skills-UP! am Marktplatz Lernapps für das Schuljahr 2026/27 auswählen
                   {arrowIcon}
                 </a>
@@ -941,12 +944,12 @@ export default function SchulPage({
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <p className="text-xs font-body font-700 uppercase tracking-widest mb-2" style={{ color: farbe }}>Werkzeuge</p>
-            <h2 className="font-heading text-3xl font-bold" style={{ color: '#1a1040' }}>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold" style={{ color: '#1a1040' }}>
               Kein Aufwand. Mehr Wirkung im Unterricht.
             </h2>
             <p className="font-body text-text-muted text-sm mt-2 max-w-md mx-auto">Alles, was du brauchst, ist bereits fertig. Du bringst die Klasse mit.</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-6">
+          <Wischreihe name="Vorteile für Lehrkräfte" className="grid md:grid-cols-2 gap-6">
             {features.map((f) => (
               <div key={f.titel} className="flex gap-5 p-6 rounded-2xl border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all">
                 <div className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white"
@@ -959,7 +962,7 @@ export default function SchulPage({
                 </div>
               </div>
             ))}
-          </div>
+          </Wischreihe>
         </div>
       </section>
 
@@ -983,7 +986,7 @@ export default function SchulPage({
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <Wischreihe name="Vorteile je Zielgruppe" className="grid md:grid-cols-3 gap-6">
             {/* Schüler:innen */}
             <div className="rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-card transition-all">
               <div className="px-6 py-5 flex items-center gap-3" style={{ background: gradient }}>
@@ -1104,7 +1107,7 @@ export default function SchulPage({
                 </ul>
               </div>
             </div>
-          </div>
+          </Wischreihe>
 
           {/* Vergleichs-Banner */}
           <div className="mt-10 rounded-2xl overflow-hidden">
@@ -1433,7 +1436,7 @@ export default function SchulPage({
       <AktiengameCTA />
 
       {/* ── CTA ─────────────────────────────────────────────── */}
-      <section className="py-20" style={{ background: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 50%, #1a5c4e 100%)' }}>
+      <section className="py-20" style={{ background: 'var(--brand-gradient)' }}>
         <div className="max-w-4xl mx-auto px-6 text-center">
           {/* Capybara im CTA */}
           <div className="flex justify-center mb-6">
@@ -1447,22 +1450,20 @@ export default function SchulPage({
           <h2 className="font-heading text-3xl font-bold text-white mb-4">
             Bereit für Skills-UP! an deiner Schule?
           </h2>
-          <p className="font-body text-white/70 text-lg mb-8 max-w-xl mx-auto">
+          <p className="font-body text-white/80 text-lg mb-8 max-w-xl mx-auto">
             Kein Ausfüllen langer Formulare. Ein kurzes Gespräch reicht, um zu wissen, ob Skills-UP! zu deiner Schule passt.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             {kontaktStattMarktplatz ? (
-              <a href="mailto:info@digitale-zukunftsbildung.eu?subject=Individuelles%20Angebot%20Berufsschule&body=Hallo%2C%0A%0Awir%20interessieren%20uns%20f%C3%BCr%20Skills-UP!%20an%20unserer%20Berufsschule%20und%20m%C3%B6chten%20ein%20individuelles%20Angebot%20erhalten.%0A%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen"
-                className="inline-flex items-center gap-2 font-body font-700 text-base px-8 py-4 rounded-xl text-white transition-all hover:scale-105 active:scale-95"
-                style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)', boxShadow: '0 8px 32px rgba(107,77,176,0.4)' }}>
+              <a href="#kontakt"
+                className="inline-flex items-center gap-2 font-body font-700 text-base px-8 py-4 rounded-xl btn-gold transition-all active:scale-95">
                 Uns kontaktieren für ein individuelles Angebot
                 {arrowIcon}
               </a>
             ) : (
               <a href="https://www.marktplatz-lernapps.at/product-detail?product=859"
                 target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-body font-700 text-base px-8 py-4 rounded-xl text-white transition-all hover:scale-105 active:scale-95"
-                style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)', boxShadow: '0 8px 32px rgba(107,77,176,0.4)' }}>
+                className="inline-flex items-center gap-2 font-body font-700 text-base px-8 py-4 rounded-xl btn-gold transition-all active:scale-95">
                 Skills-UP! am Marktplatz Lernapps für das Schuljahr 2026/27 auswählen
                 {arrowIcon}
               </a>
@@ -1476,7 +1477,7 @@ export default function SchulPage({
 
           {/* Verwandte Schultypen */}
           <div className="border-t border-white/10 pt-10">
-            <p className="text-white/40 text-xs font-body uppercase tracking-widest mb-5 text-center">Skills-UP! auch für andere Schultypen</p>
+            <p className="text-white/80 text-xs font-body uppercase tracking-widest mb-5 text-center">Skills-UP! auch für andere Schultypen</p>
             {verwandteSchultypen && verwandteSchultypen.length > 0 ? (
               <div className="grid sm:grid-cols-3 gap-4">
                 {verwandteSchultypen.map((s) => (
@@ -1484,8 +1485,8 @@ export default function SchulPage({
                     className="rounded-2xl p-5 flex flex-col gap-2 transition-all hover:scale-[1.02]"
                     style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)' }}>
                     <p className="font-heading font-700 text-white text-sm">{s.label}</p>
-                    <p className="font-body text-white/50 text-xs leading-relaxed">{s.teaser}</p>
-                    <span className="text-xs font-body font-700 mt-1 flex items-center gap-1" style={{ color: '#9b7ed4' }}>
+                    <p className="font-body text-white/80 text-xs leading-relaxed">{s.teaser}</p>
+                    <span className="text-xs font-body font-700 mt-1 flex items-center gap-1" style={{ color: '#e4d4ff' }}>
                       Mehr erfahren
                       <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                     </span>
@@ -1504,7 +1505,7 @@ export default function SchulPage({
                   { slug: 'berufsschule', label: 'Berufsschule' },
                 ].map((s) => (
                   <Link key={s.slug} href={`/schulen/${s.slug}`}
-                    className="text-white/60 hover:text-white text-sm font-body font-600 px-4 py-2 rounded-xl hover:bg-white/10 transition-all">
+                    className="text-white/80 hover:text-white text-sm font-body font-600 px-4 py-2 rounded-xl hover:bg-white/10 transition-all">
                     {s.label}
                   </Link>
                 ))}
@@ -1516,7 +1517,7 @@ export default function SchulPage({
 
       {/* ── FAQ ──────────────────────────────────────────────── */}
       {faqs && faqs.length > 0 && (
-        <section className="py-14" style={{ background: 'linear-gradient(135deg, #f3f1f9 0%, #e6f4f1 100%)' }}>
+        <section id="fragen" className="scroll-mt-16 py-14" style={{ background: 'linear-gradient(135deg, #f3f1f9 0%, #e6f4f1 100%)' }}>
           <div className="max-w-3xl mx-auto px-6">
             <p className="text-center text-xs font-body font-700 uppercase tracking-widest mb-6" style={{ color: farbe }}>
               Häufige Fragen
@@ -1565,7 +1566,7 @@ export default function SchulPage({
       {/* ── Kontakt direkt auf der Schulseite ───────────────── */}
       <section
         id="kontakt"
-        className="py-20"
+        className="scroll-mt-16 py-20"
         style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}
       >
         <div className="max-w-2xl mx-auto px-6">
@@ -1584,9 +1585,8 @@ export default function SchulPage({
               Meld dich direkt bei uns: wir antworten innerhalb von 24 Stunden. Kein Chatbot, kein Helpdesk.
             </p>
             <a
-              href={`mailto:info@digitale-zukunftsbildung.eu?subject=Demo-Anfrage%20Skills-UP!%20f%C3%BCr%20${encodeURIComponent(name)}&body=Hallo%20Marina%2C%0A%0Awir%20unterrichten%20an%20einer%20${encodeURIComponent(name)}%20und%20m%C3%B6chten%20gerne%20eine%20kurze%20Demo%20von%20Skills-UP!%20vereinbaren.%0A%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen`}
-              className="inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl text-white transition-all hover:opacity-90 active:scale-95 mb-8"
-              style={{ background: farbe, border: `1px solid ${farbe}` }}
+              href={demoHref}
+              className="inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl btn-gold transition-all active:scale-95 mb-8"
             >
               <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               Kostenlose Demo für {kurzname} anfragen
