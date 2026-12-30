@@ -1,0 +1,17 @@
+name: IndexNow
+
+# Meldet nach jedem erfolgreichen Produktions-Deploy alle Seiten an Bing und damit an Copilot.
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  melden:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment_status.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: node scripts/indexnow.mjs

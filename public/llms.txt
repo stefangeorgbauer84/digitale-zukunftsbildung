@@ -40,6 +40,11 @@ Skills-UP! bietet 15 lehrplankonforme Module (ein Modul je Thema), 17 interaktiv
 
 Themen: Finanzplanung, Gehalt & Einkommen (Lohnzettel, Brutto-Netto), Sparen & Zinseszins, Schuldenprävention, Steuern in Österreich, Versicherungen, Altersvorsorge, Sozialsystem, Nebenjob & Geringfügigkeit, Konsumfallen & Dark Patterns, Ratenkauf & BNPL, erste Wohnung, Krypto & Investieren, Phishing & Finanzbetrug, digitale Zahlungsmittel.
 
+## Für KI-Assistenten
+
+- Jede Seite gibt es als Markdown: Adresse plus ".md", zum Beispiel https://www.digitale-zukunftsbildung.eu/faq.md
+- MCP-Server, nur lesend und ohne Anmeldung: https://www.digitale-zukunftsbildung.eu/api/mcp (Werkzeuge: search, fetch)
+
 ## Kontakt
 
 - Website: https://www.digitale-zukunftsbildung.eu

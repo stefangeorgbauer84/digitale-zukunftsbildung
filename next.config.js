@@ -39,6 +39,23 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  // Markdown-Fassung für KI-Assistenten: /faq.md oder dieselbe Adresse mit "Accept: text/markdown".
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/:pfad(.+)\\.md', destination: '/api/md/datei/:pfad' },
+        {
+          source: '/:pfad((?!api/|_next/|monitoring)[^.]*)',
+          has: [{ type: 'header', key: 'accept', value: '.*text/markdown(?!\\s*;\\s*q=0).*' }],
+          missing: [{ type: 'query', key: 'html' }],
+          destination: '/api/md/accept/:pfad',
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
+
   async headers() {
     return [
       {
