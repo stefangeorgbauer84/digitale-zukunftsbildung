@@ -52,7 +52,7 @@ function server(origin: string) {
       annotations: NUR_LESEN,
     },
     async ({ id }) => {
-      const pfad = normPfad(id.startsWith(SITE) ? id.slice(SITE.length) : id);
+      const pfad = normPfad((id.startsWith(SITE) ? id.slice(SITE.length) : id).replace(/[?#].*$/, "").replace(/\.md$/, ""));
       const seite = await seiteLesen(pfad, origin);
       if (!seite) return { isError: true, content: [{ type: "text", text: `Keine öffentliche Seite unter ${pfad}. Bitte eine id aus search verwenden.` }] };
       const daten = { id: pfad, title: seite.titel, text: seite.text, url: SITE + pfad };

@@ -21,7 +21,7 @@ export function normPfad(pfad: string) {
 /** Auf Vercel immer die feste Produktionsadresse, lokal der eigene Server. */
 export const herkunft = (req: Request) => (process.env.VERCEL ? SITE : new URL(req.url).origin);
 
-const ENTFERNEN = new Set(["SCRIPT", "STYLE", "SVG", "FORM", "BUTTON", "IFRAME", "NOSCRIPT", "TEMPLATE", "VIDEO", "INPUT", "SELECT", "NAV"]);
+const ENTFERNEN = new Set(["SCRIPT", "STYLE", "SVG", "FORM", "IFRAME", "NOSCRIPT", "TEMPLATE", "VIDEO", "INPUT", "SELECT", "NAV"]);
 const eineZeile = (s: string) => s.replace(/\s+/g, " ").trim();
 
 const td = new TurndownService({ headingStyle: "atx", bulletListMarker: "-", codeBlockStyle: "fenced" });
@@ -54,10 +54,15 @@ td.addRule("link", {
   },
 });
 
+// Aufklappbare Fragen stehen in <button aria-expanded>. Ohne sie blieben nur Antworten ohne Frage übrig.
+td.addRule("frage", {
+  filter: "button",
+  replacement: (inhalt, n) => (/^(H[1-6]|DT)$/.test(n.parentNode?.nodeName ?? "") ? inhalt : `\n\n**${eineZeile(inhalt)}**\n\n`),
+});
 // Bilder als Alternativtext (z. B. Partnernamen), ohne Bildadresse.
 td.addRule("bild", { filter: "img", replacement: (_, n) => (n as HTMLElement).getAttribute("alt") ?? "" });
 // Zuletzt hinzugefügt, damit die Regel vor allen anderen greift (td.remove() käme erst nach den Standardregeln).
-td.addRule("weg", { filter: (n) => ENTFERNEN.has(n.nodeName.toUpperCase()) || n.getAttribute("aria-hidden") === "true", replacement: () => "" });
+td.addRule("weg", { filter: (n) => ENTFERNEN.has(n.nodeName.toUpperCase()) || (n.nodeName === "BUTTON" && !n.hasAttribute("aria-expanded")) || n.getAttribute("aria-hidden") === "true", replacement: () => "" });
 
 const ENTITAETEN: Record<string, string> = { amp: "&", quot: '"', "#x27": "'", "#39": "'", lt: "<", gt: ">" };
 const entschluesseln = (s: string) => s.replace(/&(#?\w+);/g, (ganz, n) => ENTITAETEN[n] ?? ganz);
@@ -90,21 +95,21 @@ export async function seiteLesen(pfad: string, origin: string) {
   return seite;
 }
 
-let index: { suche: ReturnType<typeof suchmaschine>; zeit: number } | undefined;
+let index: { suche: Promise<ReturnType<typeof suchmaschine>>; zeit: number } | undefined;
 
-/** Volltextsuche über alle Seiten der Sitemap. Der Index entsteht beim ersten Aufruf und gilt eine Stunde je Serverinstanz. */
+async function indexBauen(origin: string) {
+  const seiten = await Promise.all(
+    [...OEFFENTLICHE_PFADE].map(async (id) => ({ id, seite: await seiteLesen(id, origin).catch(() => null) })),
+  );
+  // Unvollständigen Index beim nächsten Aufruf neu bauen, sonst fehlt eine Seite eine Stunde lang.
+  if (seiten.some((s) => !s.seite)) index = undefined;
+  return suchmaschine(seiten.flatMap(({ id, seite }) => (seite ? [{ id, titel: seite.titel, kurz: seite.beschreibung, text: seite.text }] : [])));
+}
+
+/** Volltextsuche über alle Seiten der Sitemap. Gleichzeitige erste Aufrufe teilen sich denselben Aufbau; er gilt eine Stunde je Serverinstanz. */
 export async function seitenSuchen(frage: string, origin: string) {
-  if (!index || Date.now() - index.zeit > 3_600_000) {
-    const seiten = await Promise.all(
-      [...OEFFENTLICHE_PFADE].map(async (id) => ({ id, seite: await seiteLesen(id, origin).catch(() => null) })),
-    );
-    const dokumente = seiten.flatMap(({ id, seite }) => (seite ? [{ id, titel: seite.titel, kurz: seite.beschreibung, text: seite.text }] : []));
-    const neu = { suche: suchmaschine(dokumente), zeit: Date.now() };
-    // Unvollständigen Index nicht behalten, sonst fehlt eine Seite eine Stunde lang.
-    if (dokumente.length < seiten.length) return neu.suche(frage, 8).map(treffer);
-    index = neu;
-  }
-  return index.suche(frage, 8).map(treffer);
+  if (!index || Date.now() - index.zeit > 3_600_000) index = { suche: indexBauen(origin), zeit: Date.now() };
+  return (await index.suche)(frage, 8).map(treffer);
 }
 
 const treffer = (d: { id: string; titel: string; kurz: string }) => ({ id: d.id, title: d.titel, url: SITE + d.id, text: d.kurz.slice(0, 300) });

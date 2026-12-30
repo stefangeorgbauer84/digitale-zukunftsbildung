@@ -46,7 +46,7 @@ const nextConfig = {
         { source: '/:pfad(.+)\\.md', destination: '/api/md/datei/:pfad' },
         {
           source: '/:pfad((?!api/|_next/|monitoring)[^.]*)',
-          has: [{ type: 'header', key: 'accept', value: '.*text/markdown.*' }],
+          has: [{ type: 'header', key: 'accept', value: '.*text/markdown(?!\\s*;\\s*q=0).*' }],
           missing: [{ type: 'query', key: 'html' }],
           destination: '/api/md/accept/:pfad',
         },

@@ -245,31 +245,6 @@ export default function HomePage() {
     },
   }
 
-  const reviewsJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'Skills-UP! Finanzbildungsprogramm',
-    description: 'Lehrplankonformes Finanzbildungsprogramm für österreichische Schulen der Sekundarstufe II.',
-    brand: { '@type': 'Organization', name: 'Verein zur Entwicklung der digitalen Zukunftsbildung' },
-    review: [
-      {
-        '@type': 'Review',
-        author: { '@type': 'Person', name: 'Lisa M.' },
-        reviewBody: 'Aufgrund von Skills-UP! hab ich es endlich geschafft, für den Führerschein zu sparen. Zum ersten Mal hab ich verstanden, wo mein Geld eigentlich hingeht.',
-      },
-      {
-        '@type': 'Review',
-        author: { '@type': 'Person', name: 'Mag. Eva R.', jobTitle: 'Lehrerin', worksFor: { '@type': 'EducationalOrganization', name: 'BHS Burgenland' } },
-        reviewBody: 'Endlich Material, das ich ohne Vorbereitung sofort einsetzen kann. Die Simulationen nehmen mir die Erklärarbeit ab. Im Dashboard sehe ich auf einen Blick, wo meine Klasse steht.',
-      },
-      {
-        '@type': 'Review',
-        author: { '@type': 'Person', name: 'Mag. Thomas K.', jobTitle: 'Lehrer', worksFor: { '@type': 'EducationalOrganization', name: 'HAK Linz' } },
-        reviewBody: 'Die Gehaltsverhandlungs-Simulation war ein Augenöffner. Meine Klassen reden jetzt über Kollektivvertrag und Nettolohn. Themen, die vorher kein Thema waren.',
-      },
-    ],
-  }
-
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -307,10 +282,6 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewsJsonLd) }}
       />
       <script
         type="application/ld+json"
