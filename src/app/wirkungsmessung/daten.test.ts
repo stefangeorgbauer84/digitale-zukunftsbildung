@@ -24,7 +24,9 @@ describe('PROJ-2 Wirkungsmessung', () => {
   it('enthält die gestrichenen Sätze nicht mehr', () => {
     expect(quelltext).not.toMatch(/kein Zuwachs belegt/)
     expect(quelltext).not.toMatch(/bewusst nicht vorgesehen/)
-    expect(KIRKPATRICK[0].methode).toMatch(/April 2027/)
+    // Entscheidung 23.12.2026: nur Wissensfragen, keine Erhebungen an Schulen
+    expect(quelltext).not.toMatch(/Erhebungen|Schulbesuch|April 2027/)
+    expect(MESSPLAN[0].zeitpunkt).toMatch(/Pilotmodul/)
   })
 
   it('nennt Deadweight sichtbar höchstens einmal, in Klammern', () => {

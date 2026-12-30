@@ -523,7 +523,7 @@ export default function WirkungsberichtPage() {
         <Zitat {...STIMMEN[3]} />
 
         {/* 5 Methode */}
-        <Kapitel id="methode" nr={5} titel="Wie wir messen" intro="Das Vorgehen in sieben Schritten, was wir aus Nutzerdaten messen und wie die Begriffe gezählt werden. Quantitative und qualitative Erhebungen sind geplant, mit Schulbesuchen ab April 2027 im zweiten Semester.">
+        <Kapitel id="methode" nr={5} titel="Wie wir messen" intro="Das Vorgehen in sieben Schritten, was wir aus Nutzerdaten messen und wie die Begriffe gezählt werden. Geplant sind Wissensfragen vor und nach dem Modul, zuerst in einem Pilotmodul.">
           <Teil id="vorgehen" titel="Wirkungsanalyse in sieben Schritten" intro="Der Stand je Schritt. Für eine Aussage zur Nettowirkung brauchen wir die Schritte 4 bis 6.">
             <ol className="relative border-l-2 border-primary-100 ml-4 space-y-6">
               {SCHRITTE.map((s) => {
