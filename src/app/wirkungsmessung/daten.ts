@@ -276,7 +276,7 @@ export const SCHRITTE: Schritt[] = [
   { nr: '2', titel: 'Stakeholder', stand: 'erledigt', text: 'Zwölf Gruppen mit Priorität benannt.' },
   { nr: '3', titel: 'Wirkungsmodell', stand: 'erledigt', text: 'Erwartete Wirkungen je Gruppe in der Wirkungsbox.' },
   { nr: '4', titel: 'Priorisierung und Ziele', stand: 'teilweise', optional: true, text: 'Lernende und Lehrkräfte zuerst. Ziele im Ausblick.' },
-  { nr: '5', titel: 'Datenerhebung', stand: 'teilweise', optional: true, text: 'Kennzahlen aus Nutzerdaten je Quartal, Erhebungen an Schulen geplant.' },
+  { nr: '5', titel: 'Datenerhebung', stand: 'teilweise', optional: true, text: 'Kennzahlen aus Nutzerdaten je Quartal, Wissensfragen vor und nach dem Modul geplant.' },
   { nr: '6', titel: 'Bewertung', stand: 'offen', optional: true, text: 'Möglich, sobald der nicht zurechenbare Anteil gemessen ist.' },
   { nr: '7', titel: 'Darstellung', stand: 'erledigt', text: 'Dieser Bericht und der Quartalsbericht.' },
 ]
@@ -339,7 +339,7 @@ export const KETTEN_TABELLE: KettenZeile[] = [
     input: [`Zeit: Median ${fmt(wert(K.median, Q), 1)} Minuten bis zum Modulabschluss (${quartalName(Q)})`, 'Interesse am Thema', 'Commitment: mitmachen und dranbleiben', 'Eigenes Smartphone oder Schulgerät'],
     aktivitaeten: ['Module mit Peer-Videos', 'Simulationen wie erste Wohnung, Konto, Gehaltsverhandlung', 'Modulquiz', 'Workshops'],
     output: ['Anzahl aktiver Lernender je Quartal', 'Anzahl abgeschlossener Module', 'Anzahl bestandener Modulquiz', 'Anzahl Workshop-Teilnahmen'],
-    brutto: ['Wissen am Modulende zu Budget, Lohnzettel, Kredit (Zuwachs erst mit Fragen am Modulstart belegbar)', 'Bestandene Missionen in den Simulationen', 'Mehr Sicherheit bei Geldentscheidungen (noch nicht gemessen, Erhebungen geplant)', 'Unintendiert: Gespräche zu Hause über Geld'],
+    brutto: ['Wissen am Modulende zu Budget, Lohnzettel, Kredit (Zuwachs erst mit Fragen am Modulstart belegbar)', 'Bestandene Missionen in den Simulationen', 'Mehr Sicherheit bei Geldentscheidungen (noch nicht gemessen)', 'Unintendiert: Gespräche zu Hause über Geld'],
     deadweight: ['Anteil der Lernenden, die die Fragen schon am Modulstart richtig beantworten', 'Zuwachs in Vergleichsklassen ohne Skills-UP!'],
     netto: ['Auf Skills-UP! zurückführbarer Wissenszuwachs', 'Auf Skills-UP! zurückführbar bessere Entscheidungen in den Simulationen'],
   },
@@ -453,14 +453,14 @@ export const BEGRIFFE = [
 /* ------------------------------------------------------------------ */
 
 export const KIRKPATRICK = [
-  { ebene: 'Ebene 1: Reaktion', was: 'Zufriedenheit, wahrgenommene Nützlichkeit', methode: 'Quantitative und qualitative Erhebungen geplant, mit Schulbesuchen ab April 2027 im zweiten Semester', stand: `In Workshops über Übungen, Reflexion und Feedback, ${fmt(VEREIN.rueckmeldungen)} Rückmeldungen seit 2022`, beleg: 'verein' as Beleg },
+  { ebene: 'Ebene 1: Reaktion', was: 'Zufriedenheit, wahrgenommene Nützlichkeit', methode: 'Rückmeldungen aus Workshops', stand: `In Workshops über Übungen, Reflexion und Feedback, ${fmt(VEREIN.rueckmeldungen)} Rückmeldungen seit 2022`, beleg: 'verein' as Beleg },
   { ebene: 'Ebene 2: Lernen', was: 'Wissen und Wissenszuwachs', methode: 'Modulquiz, künftig mit Quizfragen am Modulstart', stand: 'Wissen am Modulende gemessen seit 12. August 2026, Zuwachs noch nicht', beleg: 'gemessen' as Beleg },
   { ebene: 'Ebene 3: Verhalten', was: 'Verhaltensänderung im Alltag', methode: 'Angenähert über Entscheidungen in Simulationen', stand: 'Simulationsergebnisse gemessen, Alltagsverhalten aus Nutzerdaten nicht messbar', beleg: 'gemessen' as Beleg },
   { ebene: 'Ebene 4: Ergebnisse', was: 'Wirkung in der Gesellschaft', methode: 'Nicht aus Nutzerdaten messbar, nur über Forschung mit Hochschulen', stand: 'Nicht gemessen', beleg: 'hypothese' as Beleg },
 ]
 
 export const MESSPLAN = [
-  { wirkung: 'Finanzwissen steigt', indikator: 'Differenz zwischen Fragen vor und nach dem Modul', methode: 'Zwei parallele Fragensets zum selben Inhalt, etwa fünf Einstiegsfragen', zeitpunkt: 'jedes Modul', quelle: 'Plattform', beleg: 'geplant' as Beleg },
+  { wirkung: 'Finanzwissen steigt', indikator: 'Differenz zwischen Fragen vor und nach dem Modul', methode: 'Zwei parallele Fragensets zum selben Inhalt, etwa fünf Einstiegsfragen', zeitpunkt: 'zuerst in einem Pilotmodul', quelle: 'Plattform', beleg: 'geplant' as Beleg },
   { wirkung: 'Wissen bleibt', indikator: 'Richtige Antworten bei parallelen Fragen zum selben Inhalt vier Wochen später', methode: 'Wiederholungsfragen im nächsten Modul', zeitpunkt: 'nach vier Wochen', quelle: 'Plattform', beleg: 'geplant' as Beleg },
   { wirkung: 'Entscheidungen in Simulationen gelingen', indikator: 'Anteil bestandener Simulationsmissionen (Zuwachs erst mit Vergleich der Versuche)', methode: 'Simulationsdaten im Quartalsbericht', zeitpunkt: 'je Quartal', quelle: 'Plattform', beleg: 'gemessen' as Beleg },
   { wirkung: 'Lernende bleiben dran', indikator: 'Aktive Lernende, Lernende mit bestandenem Modulquiz', methode: 'Quartalsbericht', zeitpunkt: 'je Quartal', quelle: 'Plattform', beleg: 'gemessen' as Beleg },
@@ -480,9 +480,8 @@ export const WIRKUNGSZIELE_HINWEIS =
 
 // Ausblick der Messung (PROJ-2, AK-9): knapp, ohne Zeitversprechen zur OeNB. Interna wie Kontenbereinigung nicht öffentlich (PROJ-3, AK-10).
 export const AUSBLICK_MESSUNG = [
-  { titel: 'Wissenszuwachs messen', text: 'Zwei parallele Fragensets zum selben Inhalt vor und nach dem Modul, damit die Vorfrage nicht schon übt. Etwa fünf Einstiegsfragen statt drei, damit Raten weniger ins Gewicht fällt.' },
+  { titel: 'Wissenszuwachs messen', text: 'Zwei parallele Fragensets zum selben Inhalt vor und nach dem Modul, damit die Vorfrage nicht schon übt. Etwa fünf Einstiegsfragen statt drei, damit Raten weniger ins Gewicht fällt. Wir beginnen mit einem Pilotmodul.' },
   { titel: 'Vergleichsklassen', text: 'Vergleichsklassen bzw. eine Kontrollgruppe planen wir vor der regulären Aufnahme in den Unterricht. Das braucht Vorlauf für die Gewinnung von Klassen und den Datenschutz.' },
-  { titel: 'Erhebungen an Schulen', text: 'Quantitative und qualitative Erhebungen mit Schulbesuchen ab April 2027 im zweiten Semester.' },
   { titel: 'Neue Schulstufen', text: 'Ausweitung auf die 4. Klasse Mittelschule und Gymnasium.' },
   { titel: 'Anschluss an die OeNB', text: 'Die OeNB arbeitet im Rahmen der Nationalen Finanzbildungsstrategie an einer Wirkungsmessung. Daran wollen wir uns anschließen.' },
 ]
