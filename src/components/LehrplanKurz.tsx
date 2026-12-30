@@ -92,9 +92,9 @@ export default function LehrplanKurz({ teile, farbe }: { teile: Kurzfassung[]; f
         <h3 className="mt-12 font-heading text-xl font-bold" style={{ color: TINTE }}>
           Fahrplan bis 2030/31
         </h3>
-        <ol className="mt-4 grid gap-4 font-body sm:grid-cols-2 lg:grid-cols-5">
+        <ol tabIndex={0} aria-label="Fahrplan je Schuljahr" className="-mx-6 mt-4 flex snap-x scroll-px-6 gap-4 overflow-x-auto px-6 pb-3 font-body sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:p-0 lg:grid-cols-5">
           {k.fahrplan.map((j) => (
-            <li key={j.schuljahr} className="border-t-2 pt-3" style={{ borderColor: farbe }}>
+            <li key={j.schuljahr} className="w-4/5 shrink-0 snap-start border-t-2 pt-3 sm:w-auto" style={{ borderColor: farbe }}>
               <p className="font-heading text-lg font-bold" style={{ color: farbe }}>
                 {j.schuljahr}
               </p>
@@ -105,8 +105,7 @@ export default function LehrplanKurz({ teile, farbe }: { teile: Kurzfassung[]; f
 
         <Link
           href={`/lehrplan-mapping/${k.schultyp_id}`}
-          className="mt-10 inline-block rounded-full px-6 py-3 font-body font-800 text-white"
-          style={{ background: farbe }}
+          className="mt-10 inline-block rounded-xl px-6 py-3 font-body font-700 btn-primary"
         >
           Alle {stellen(k.gesamt)} und den ganzen Fahrplan für {k.kurzname} ansehen
         </Link>

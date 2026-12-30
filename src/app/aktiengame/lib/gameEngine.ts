@@ -70,7 +70,7 @@ export const PLAYER_ROLES: Record<PlayerRole, RoleDefinition> = {
     bgClass: 'bg-primary-50',
     borderClass: 'border-primary-medium',
     tradeTip:
-      'Wenn du auf Wachstum setzt, lohnen sich Wachstumswerte – aber plane Schwankungen ein und verkaufe nicht panisch bei kurzfristigen Verlusten.',
+      'Wenn du auf Wachstum setzt, lohnen sich Wachstumswerte, aber plane Schwankungen ein und verkaufe nicht panisch bei kurzfristigen Verlusten.',
     bonusLabel: 'Wachstumsstrategie erfüllt (+15 Punkte)',
   },
   nachhaltigkeitsinvestor: {
@@ -78,7 +78,7 @@ export const PLAYER_ROLES: Record<PlayerRole, RoleDefinition> = {
     name: 'Nachhaltigkeitsorientiert',
     tagline: 'Rendite mit Verantwortung',
     description:
-      'Für dich müssen Investments einen positiven Beitrag leisten. Du bevorzugst Unternehmen, die ökologisch und sozial verantwortlich handeln – und glaubst, dass Nachhaltigkeit sich langfristig auszahlt.',
+      'Für dich müssen Investments einen positiven Beitrag leisten. Du bevorzugst Unternehmen, die ökologisch und sozial verantwortlich handeln, und glaubst, dass Nachhaltigkeit sich langfristig auszahlt.',
     mission:
       'Halte mindestens 50 % deines investierten Kapitals in nachhaltigen Assets (GreenEnergy, Austria ETF).',
     missionShort: '≥ 50 % in nachhaltigen Assets',
@@ -88,7 +88,7 @@ export const PLAYER_ROLES: Record<PlayerRole, RoleDefinition> = {
     bgClass: 'bg-green-50',
     borderClass: 'border-green-500',
     tradeTip:
-      'Wenn du nachhaltig investierst, achte auf GreenEnergy Europe und den Austria Stability ETF – beide gelten in dieser Simulation als nachhaltigkeitsorientiert.',
+      'Wenn du nachhaltig investierst, achte auf GreenEnergy Europe und den Austria Stability ETF: Beide gelten in dieser Simulation als nachhaltigkeitsorientiert.',
     bonusLabel: 'Nachhaltigkeitsstrategie erfüllt (+15 Punkte)',
   },
   diversifizierer: {
@@ -114,7 +114,7 @@ export const PLAYER_ROLES: Record<PlayerRole, RoleDefinition> = {
     name: 'Spekulativ',
     tagline: 'Mut zur Volatilität',
     description:
-      'Du liebst Bewegung an den Märkten. Hohe Schwankungen sind für dich Chancen, keine Gefahren. Du reagierst schnell auf Ereignisse – und lernst dabei viel über Marktpsychologie und Risiko.',
+      'Du liebst Bewegung an den Märkten. Hohe Schwankungen sind für dich Chancen, keine Gefahren. Du reagierst schnell auf Ereignisse und lernst dabei viel über Marktpsychologie und Risiko.',
     mission:
       'Führe in diesem Spiel mindestens 8 Transaktionen durch (Käufe + Verkäufe).',
     missionShort: '≥ 8 Transaktionen',
@@ -124,7 +124,7 @@ export const PLAYER_ROLES: Record<PlayerRole, RoleDefinition> = {
     bgClass: 'bg-red-50',
     borderClass: 'border-red-400',
     tradeTip:
-      'Spekulativ heißt: Reagiere auf Marktereignisse – aber reflektiere danach, ob die Entscheidung auf Analyse oder Emotion beruhte.',
+      'Spekulativ heißt: Reagiere auf Marktereignisse, aber reflektiere danach, ob die Entscheidung auf Analyse oder Emotion beruhte.',
     bonusLabel: 'Spekulationsstrategie erfüllt (+15 Punkte)',
   },
 }
@@ -153,7 +153,7 @@ export const SEED_ASSETS: Asset[] = [
     risk: 'mittel',
     price: 32,
     volatility: 0.09,
-    description: 'Europäischer Anbieter von erneuerbaren Energien – Solar, Wind und Wasserkraft.',
+    description: 'Europäischer Anbieter von erneuerbaren Energien: Solar, Wind und Wasserkraft.',
     sustainable: true,
   },
   {
@@ -198,7 +198,7 @@ export const SEED_ASSETS: Asset[] = [
     risk: 'niedrig',
     price: 78,
     volatility: 0.04,
-    description: 'ETF auf österreichische Bluechip-Unternehmen – stabil, dividendenstark.',
+    description: 'ETF auf österreichische Bluechip-Unternehmen: stabil, dividendenstark.',
     sustainable: true,
   },
   // Neu in Iteration 2
@@ -225,7 +225,7 @@ export const SEED_ASSETS: Asset[] = [
     price: 100,
     volatility: 0.02,
     description:
-      'Fiktiver Anleihen-ETF auf österreichische Staatsanleihen. Sehr stabil, kaum Wachstum – ideal zur Absicherung.',
+      'Fiktiver Anleihen-ETF auf österreichische Staatsanleihen. Sehr stabil, kaum Wachstum, ideal zur Absicherung.',
   },
 ]
 
@@ -282,9 +282,9 @@ export const EVENTS: GameEvent[] = [
   {
     id: 'inflation',
     title: 'Inflation überraschend hoch',
-    description: 'Die Inflation steigt stärker als erwartet – Kaufkraft sinkt.',
+    description: 'Die Inflation steigt stärker als erwartet, die Kaufkraft sinkt.',
     explanation:
-      'Hohe Inflation belastet Unternehmen mit hohen Kosten und Haushalte mit weniger Kaufkraft. Sachwerte und Rohstoffe gelten oft als Schutz vor Inflation – ETFs können stabilisierend wirken.',
+      'Hohe Inflation belastet Unternehmen mit hohen Kosten und Haushalte mit weniger Kaufkraft. Sachwerte und Rohstoffe gelten oft als Schutz vor Inflation. ETFs können stabilisierend wirken.',
     affectedSectors: ['Diversifiziert', 'Anleihen', 'Österreich'],
     impact: -0.04,
   },
@@ -314,10 +314,10 @@ export const EVENTS: GameEvent[] = [
 export const REFLECTION_QUESTIONS: string[] = [
   'Warum hast du dich für diese Käufe entschieden? Was hat dich geleitet?',
   'Hättest du anders reagiert, wenn dein echtes Geld auf dem Spiel stehen würde?',
-  'Was bedeutet Risiko für dich – und wie hast du es heute bewertet?',
+  'Was bedeutet Risiko für dich, und wie hast du es heute bewertet?',
   'Wie hat das Ereignis deine Entscheidung beeinflusst? Hast du impulsiv reagiert?',
-  'Welche Aktie bereust du gekauft – oder nicht gekauft – zu haben? Warum?',
-  'Was ist Diversifikation – und hast du sie in deinem Portfolio umgesetzt?',
+  'Welche Aktie bereust du gekauft (oder nicht gekauft) zu haben? Warum?',
+  'Was ist Diversifikation, und hast du sie in deinem Portfolio umgesetzt?',
   'Wie unterscheiden sich ETFs von Einzelaktien? Was bevorzugst du, und warum?',
   'Würdest du jetzt anders investieren als zu Beginn? Was hast du gelernt?',
   'Welche Emotion hat dich bei einer Entscheidung am stärksten beeinflusst?',
@@ -335,7 +335,7 @@ export const ROLE_REFLECTION_QUESTIONS: Record<PlayerRole, string> = {
   nachhaltigkeitsinvestor:
     'Hast du deine Nachhaltigkeitsstrategie konsequent umgesetzt? Wo war die Versuchung größer, auf reine Rendite zu setzen?',
   diversifizierer:
-    'Wie gut hast du dein Portfolio tatsächlich diversifiziert? Gab es Sektoren, die du vernachlässigt hast – und warum?',
+    'Wie gut hast du dein Portfolio tatsächlich diversifiziert? Gab es Sektoren, die du vernachlässigt hast, und warum?',
   spekulant:
     'Welche deiner schnellen Entscheidungen war rückblickend die richtige? Welche bereust du? Was trennst du Emotion von Analyse?',
 }

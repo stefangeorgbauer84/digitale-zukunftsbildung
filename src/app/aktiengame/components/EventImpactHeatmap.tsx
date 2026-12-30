@@ -53,9 +53,9 @@ function calcSentiment(roundChanges: Record<string, number>): 'bullish' | 'neutr
 }
 
 const SENTIMENT_CONFIG = {
-  bullish: { label: 'Bullish – positive Marktstimmung', color: 'text-status-teal', bg: 'bg-status-teal-light', icon: '↑' },
-  neutral: { label: 'Neutral – gemischte Signale', color: 'text-text-secondary', bg: 'bg-gray-100', icon: '→' },
-  bearish: { label: 'Bearish – negative Marktstimmung', color: 'text-red-600', bg: 'bg-red-50', icon: '↓' },
+  bullish: { label: 'Bullish: positive Marktstimmung', color: 'text-status-teal', bg: 'bg-status-teal-light', icon: '↑' },
+  neutral: { label: 'Neutral: gemischte Signale', color: 'text-text-secondary', bg: 'bg-gray-100', icon: '→' },
+  bearish: { label: 'Bearish: negative Marktstimmung', color: 'text-red-600', bg: 'bg-red-50', icon: '↓' },
 }
 
 export default function EventImpactHeatmap({ event, assets, state }: Props) {

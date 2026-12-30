@@ -74,12 +74,12 @@ export default function AktuellesPage() {
       <SiteNav />
       <main id="main-content">
         {/* Hero */}
-        <section className="pt-32 pb-16 px-6" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+        <section className="pt-32 pb-16 px-6" style={{ background: 'var(--brand-gradient)' }}>
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
               Aktuelles
             </h1>
-            <p className="font-body text-white/60 text-lg">
+            <p className="font-body text-white/80 text-lg">
               News aus dem Verein, Bildungspolitik und Praxistipps rund um Finanzbildung an österreichischen Schulen.
             </p>
           </div>

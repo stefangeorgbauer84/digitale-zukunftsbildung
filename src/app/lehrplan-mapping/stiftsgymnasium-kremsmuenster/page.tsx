@@ -205,21 +205,21 @@ export default function KremsmuensterMappingPage() {
       <SiteNav />
       <main id="main-content">
         {/* Hero */}
-        <section className="pt-32 pb-14 px-6" style={{ background: 'linear-gradient(135deg, #1a1040 0%, #2d1b69 60%, #1a5c4e 100%)' }}>
+        <section className="pt-32 pb-14 px-6" style={{ background: 'var(--brand-gradient)' }}>
           <div className="max-w-4xl mx-auto">
-            <nav aria-label="Brotkrümel" className="font-body text-sm text-white/60 mb-6">
+            <nav aria-label="Brotkrümel" className="font-body text-sm text-white/80 mb-6">
               <Link href="/lehrplan-mapping" className="hover:text-white underline-offset-2 hover:underline">Lehrplanmapping</Link>
               <span aria-hidden="true"> / </span>
               <span className="text-white/85">Stiftsgymnasium Kremsmünster</span>
             </nav>
             <div className="inline-flex items-center gap-2 text-xs font-body font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-6"
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.75)', border: '1px solid rgba(255,255,255,0.15)' }}>
+              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.15)' }}>
               Erstellt für das Kollegium · Stand 15. Oktober 2026
             </div>
             <h1 className="font-heading text-3xl md:text-5xl font-bold text-white mb-5 leading-tight">
               Skills-UP! im Lehrplan des Stiftsgymnasiums Kremsmünster
             </h1>
-            <p className="font-body text-white/75 text-lg max-w-3xl leading-relaxed">
+            <p className="font-body text-white/80 text-lg max-w-3xl leading-relaxed">
               Wo die Plattform im AHS-Lehrplan passt, Fach für Fach und Klasse für Klasse, abgeglichen mit Ihrer Stundentafel 2026/27.
               Grundlage ist der geltende Lehrplan im RIS und der aktuelle Stand aller 15 Module und 17 Simulationen.
             </p>
@@ -328,7 +328,7 @@ export default function KremsmuensterMappingPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-14 px-6" style={{ background: 'linear-gradient(135deg, #4a2d8a, #2a8a76)' }}>
+        <section className="py-14 px-6" style={{ background: 'var(--brand-gradient)' }}>
           <div className="max-w-4xl mx-auto grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl p-6" style={{ background: 'rgba(255,255,255,0.1)' }}>
               <p className="font-heading font-bold text-white text-xl mb-2">Selbst ausprobieren</p>
