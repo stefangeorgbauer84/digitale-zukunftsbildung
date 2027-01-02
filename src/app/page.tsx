@@ -1204,7 +1204,7 @@ export default function HomePage() {
             <p className="text-sm font-body text-text-muted mt-3">
               Oder{' '}
               <a href="#kontakt" className="text-primary-medium font-600 hover:text-primary-dark transition-colors">
-                schreib uns direkt.
+                schreiben Sie uns direkt.
               </a>
             </p>
           </div>

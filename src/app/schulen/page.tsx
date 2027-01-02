@@ -504,7 +504,7 @@ export default function SchulenUebersicht() {
       </section>
 
       {/* Vorstellungsvideos */}
-      <WillkommenVideos anrede="sie" />
+      <WillkommenVideos anrede="sie" mitHintergrund={false} />
 
       {/* IT & DSGVO: FAQ für die Schul-IT */}
       <section className="py-20 bg-gray-50">
