@@ -1003,17 +1003,17 @@ export default function HomePage() {
                 Für Unternehmen
               </div>
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-white mb-5 leading-tight">
-                Finanzbildung<br /><span style={{ color: '#9b7ed4' }}>für Ihre Lehrlinge.</span>
+                Finanzbildung für Lehrlinge.<br /><span style={{ color: '#9b7ed4' }}>Erprobt bei TGW Logistics.</span>
               </h2>
               <p className="text-white/70 font-body text-lg leading-relaxed mb-8">
-                <strong>TGW Logistics</strong> hat Skills-UP! in der Lehrlingsausbildung erprobt. Das Programm lässt sich an Ihren Betrieb anpassen.
+                Investieren Sie in die Finanzkompetenzen Ihrer Lehrlinge und Nachwuchskräfte. Skills-UP! wurde bei TGW Logistics in der Lehrlingsausbildung erprobt und lässt sich an Ihre Unternehmenskultur anpassen.
               </p>
               <ul className="space-y-3 mb-8">
                 {[
-                  'Lehrlingsprogramme mit praxisnahem Finanzwissen',
-                  'Employer Branding durch gesellschaftlichen Mehrwert',
-                  'Maßgeschneiderte Module für Ihre Branche',
-                  'Corporate-Social-Responsibility nachweisbar machen',
+                  'Mit dem ersten Gehalt planen',
+                  'Als Ausbildungsbetrieb Verantwortung zeigen',
+                  'Aufgaben an Ihre Branche anpassen',
+                  'Gesellschaftliches Engagement dokumentieren',
                 ].map((p) => (
                   <li key={p} className="flex items-start gap-3 text-white/75 font-body text-sm">
                     <svg className="shrink-0 mt-0.5" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1028,7 +1028,7 @@ export default function HomePage() {
               </a>
             </div>
             <div className="space-y-4">
-              <p className="text-white/40 text-xs font-body font-700 uppercase tracking-widest mb-5">Bisherige Referenz</p>
+              <p className="text-white/40 text-xs font-body font-700 uppercase tracking-widest mb-5">Referenz und Bildungspartner</p>
               {[
                 { name: 'TGW Logistics', sub: 'Lehrlingsprogramm Finanzkompetenzen', icon: '◈' },
                 { name: 'Bildungsdirektion Burgenland', sub: 'Regionale Bildungspartnerschaft', icon: '◈' },
