@@ -42,28 +42,28 @@ export default function TourismusPage() {
       schulstufen="9.–13. Schulstufe"
       lehrplanFach="Betriebswirtschaft · Rechnungswesen & Controlling · Tourismusmarketing · Persönlichkeitsbildung · Pflichtpraktikum"
       icon={icon}
-      lehrerProblem="Meine Klasse lernt, wie man einen Betrieb kalkuliert. Aber wenn das erste Trinkgeld da ist und die Saison im April endet, wissen viele nicht, wie sie ihr eigenes Geld über den Sommer bringen."
-      intro="An Tourismusschulen lernen Jugendliche Betriebswirtschaft, Rechnungswesen und Kalkulation für den Betrieb. Skills-UP! überträgt genau dieses Denken auf das eigene Leben: schwankendes Saisoneinkommen planen, Trinkgeld klug nutzen, Rücklagen für die Zwischensaison bilden und den Weg in die Selbstständigkeit finanziell vorbereiten."
+      lehrerProblem="Reicht der Sommerlohn für die Zwischensaison?"
+      intro="Die Klasse plant mit schwankenden Einnahmen aus Saisonarbeit und Trinkgeld. Sie vergleicht das private Budget mit dem ersten Finanzplan für einen Betrieb."
       lehrplan={['tourismus'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Einstieg: Die Saison-Rechnung',
-          was: '"Du verdienst von Juni bis September gut, samt Trinkgeld. Dann ist drei Monate Flaute. Wie viel darfst du im Sommer wirklich ausgeben?". Die Jugendlichen schätzen zuerst, dann zeigt die Simulation die Realität. Das löst sofort Diskussionen aus.',
+          was: 'Wie viel vom Einkommen zwischen Juni und September muss für drei ruhige Monate übrig bleiben?',
           zeitMinuten: 10,
         },
         {
           schritt: 'Simulation Saisoneinkommen',
-          was: 'Die App führt durch eine komplette Tourismus-Saison: Grundlohn nach Gastgewerbe-KV, Trinkgeld, Überstunden, dann die einkommensschwache Zwischensaison. Die Jugendlichen erleben, warum Rücklagen hier überlebenswichtig sind.',
+          was: 'Die Jugendlichen rechnen mit dem Grundlohn laut Kollektivvertrag, Trinkgeld und Überstunden und planen Rücklagen.',
           zeitMinuten: 20,
         },
         {
           schritt: 'Trinkgeld & Auslandsarbeit',
-          was: 'Ein eigenes Modul zu Trinkgeld in Österreich und zur Saison im Ausland (Hotel, Kreuzfahrt, Skigebiet). Was ist beim Trinkgeld steuerlich zu beachten, was bei Arbeit über die Grenze? Die App erklärt alles, Vorwissen brauchst du keines.',
+          was: 'Die Klasse prüft Steuerfragen zu Trinkgeld in Österreich und zur Saisonarbeit im Ausland.',
           zeitMinuten: 15,
         },
         {
           schritt: 'Eigener Betrieb: erster Finanzplan',
-          was: 'Optional: Die Jugendlichen skizzieren in Kurzform die Finanzen einer eigenen Geschäftsidee und vergleichen sie mit dem privaten Budget. Das trainiert genau das unternehmerische Denken, das an Tourismusschulen ohnehin Ziel ist.',
+          was: 'Wer möchte, skizziert die Finanzen einer Geschäftsidee und vergleicht sie mit dem privaten Budget.',
           zeitMinuten: 5,
         },
       ]}
@@ -100,22 +100,22 @@ export default function TourismusPage() {
       features={[
         {
           titel: 'Saison-Einkommen-Simulation',
-          nutzenfuerLehrer: 'Die Jugendlichen erleben virtuell eine komplette Tourismus-Saison samt Flaute danach. Das ist realistischer als jedes Lehrbuchbeispiel und macht sofort klar, warum Rücklagen in dieser Branche kein Luxus sind. Gestartet in 2 Minuten.',
+          nutzenfuerLehrer: 'In zwei Minuten starten Sie die Simulation einer Tourismussaison mit anschließender Einkommenslücke.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>,
         },
         {
           titel: 'BWL trifft eigenes Leben',
-          nutzenfuerLehrer: 'Deine Klasse kann bereits kalkulieren und Einnahmen-Ausgaben-Rechnungen lesen. Skills-UP! überträgt dieses Wissen direkt aufs Privatleben. Du baust auf dem auf, was im BW- und RW-Unterricht ohnehin gelehrt wird.',
+          nutzenfuerLehrer: 'Ihre Klasse überträgt die Einnahmen-Ausgaben-Rechnung aus dem Unterricht auf das private Budget.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>,
         },
         {
           titel: 'Auslands- & Selbstständigkeits-Module',
-          nutzenfuerLehrer: 'Viele Jugendliche an Tourismusschulen wollen ins Ausland oder später einen eigenen Betrieb. Eigene Module behandeln genau diese Wege sachlich: Chancen, Kosten, Risiken. Steuer- oder Auswanderungswissen brauchst du dafür keines.',
+          nutzenfuerLehrer: 'Eigene Module behandeln Kosten und Risiken von Auslandsarbeit und Selbstständigkeit.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
         },
         {
           titel: 'Selbstständige Module',
-          nutzenfuerLehrer: 'Die Jugendlichen arbeiten eigenständig und im eigenen Tempo, gerade in der Praktikumsvorbereitung oder in Randstunden ideal. Das spart dir Moderationszeit und passt zur Eigenverantwortung, die an Tourismusschulen ohnehin Ziel ist.',
+          nutzenfuerLehrer: 'Die Jugendlichen arbeiten selbstständig, etwa zur Vorbereitung auf das Praktikum oder in Randstunden.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
         },
       ]}

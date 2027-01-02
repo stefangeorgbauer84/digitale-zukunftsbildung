@@ -4,8 +4,6 @@ import BunnyVideoSektion, { type BunnyVideo } from '@/components/BunnyVideoSekti
 
 type Anrede = 'sie' | 'du'
 
-// Startseite siezt, die Schultyp-Seiten duzen durchgehend: beide Fassungen
-// nutzen dasselbe Bauteil, also muss die Anrede mitwandern.
 const anredeTexte = (a: Anrede) =>
   a === 'du'
     ? {
@@ -22,8 +20,7 @@ const anredeTexte = (a: Anrede) =>
       }
 
 // Bunny-Library 722507, Collection 16_VORSTELLUNG (7c06221f-c1ce-451b-9d53-2744f62ef67d).
-// 16.2 erscheint auf der Startseite (anrede='sie') und auf /demo-anfragen (VorstellungVideo.tsx).
-const videoListe = (a: Anrede): BunnyVideo[] => {
+const videoListe = (a: Anrede, mitHintergrund: boolean): BunnyVideo[] => {
   const t = anredeTexte(a)
   const basis: BunnyVideo[] = [
     {
@@ -45,7 +42,7 @@ const videoListe = (a: Anrede): BunnyVideo[] => {
       poster: '/willkommen/schueler.jpg',
     },
   ]
-  if (a === 'sie') {
+  if (mitHintergrund) {
     basis.push({
       guid: 'c73a50dd-401c-4556-a4b2-defe15c29303',
       badge: 'Hintergrund',
@@ -59,13 +56,19 @@ const videoListe = (a: Anrede): BunnyVideo[] => {
   return basis
 }
 
-export default function WillkommenVideos({ anrede = 'sie' }: { anrede?: Anrede }) {
+export default function WillkommenVideos({
+  anrede = 'sie',
+  mitHintergrund = true,
+}: {
+  anrede?: Anrede
+  mitHintergrund?: boolean
+}) {
   return (
     <BunnyVideoSektion
       eyebrow="Persönlich vorgestellt"
       headline="Marina und Stefan sagen kurz Hallo."
       lead={`Zwei Begrüßungsvideos aus der Plattform: ${anredeTexte(anrede).lead}. Zusammen keine 80 Sekunden.`}
-      videos={videoListe(anrede)}
+      videos={videoListe(anrede, mitHintergrund)}
     />
   )
 }

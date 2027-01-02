@@ -43,28 +43,28 @@ export default function HakPage() {
       schulstufen="9.–13. Schulstufe"
       lehrplanFach="Betriebswirtschaft · Rechnungswesen · Volkswirtschaft · Projektunterricht"
       icon={icon}
-      lehrerProblem="Meine Klasse kann Jahresabschlüsse lesen, aber viele wissen nicht, was nach Abzug auf ihrem eigenen Lohnzettel stehen wird."
-      intro="An der HAK gehört wirtschaftliches Denken zum Alltag. Aber der Sprung vom Betrieb zum persönlichen Haushalt fehlt oft. Skills-UP! macht genau diesen Schritt: Die Inhalte aus BWL und RW werden zu echten Alltagsentscheidungen, für Jugendliche, die das bald selbst erleben werden."
+      lehrerProblem="Wie viel vom Bruttolohn kann ich ausgeben?"
+      intro="Die Klasse überträgt die Lohnverrechnung auf den eigenen Alltag. Aus dem Nettolohn entsteht ein Monatsbudget."
       lehrplan={['hak', 'has'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Szenario aufmachen',
-          was: '"Du bekommst heute deinen ersten Lohnzettel. Brutto 2.100 €. Was bleibt übrig?". Die Jugendlichen schätzen erst selbst, bevor sie die Simulation starten. Das erzeugt sofort echte Beteiligung.',
+          was: 'Bei 2.100 € brutto schätzt die Klasse zunächst den Nettolohn.',
           zeitMinuten: 5,
         },
         {
           schritt: 'Simulation Lohnzettel',
-          was: 'Die App rechnet Schritt für Schritt: SV-Beiträge, Lohnsteuer, Nettolohn. Die Jugendlichen sehen, was von 2.100 € tatsächlich übrig bleibt, und staunen. Das ist in 10 Minuten erarbeitet, ohne Tafel, ohne Excel.',
+          was: 'Die Jugendlichen ziehen Sozialversicherung und Lohnsteuer ab und vergleichen das Ergebnis mit ihrer Schätzung.',
           zeitMinuten: 15,
         },
         {
           schritt: 'Budget erstellen',
-          was: 'Mit dem Nettolohn erstellen die Jugendlichen in der App einen persönlichen Monatsplan: Miete, Essen, Transport, Handy, Sparen. Das Dashboard zeigt dir, welche Ausgabentypen die Klasse unterschätzt hat.',
+          was: 'Sie planen Miete, Essen, Fahrtkosten, Handy und Sparen. Die Klassenübersicht zeigt unterschätzte Ausgaben.',
           zeitMinuten: 20,
         },
         {
-          schritt: 'Peer-Video & Diskussion',
-          was: 'Ein Peer-Video zeigt einen Lehrling, der nach dem ersten Monatsgehalt im Minus war, und warum. Das öffnet die Diskussion über Ratenkauf, Abos und Konsumfallen ohne pädagogischen Zeigefinger.',
+          schritt: 'Video & Diskussion',
+          was: 'Ein Lehrling berichtet vom Minus nach dem ersten Gehalt. Die Klasse diskutiert Abos und Ratenkäufe.',
           zeitMinuten: 10,
         },
       ]}
@@ -101,32 +101,32 @@ export default function HakPage() {
       features={[
         {
           titel: 'Lohnzettel-Simulation',
-          nutzenfuerLehrer: 'Die Jugendlichen sehen interaktiv, wie Brutto zu Netto wird: SV-Beiträge, Lohnsteuer, Abzüge. Das ist konkretes Rechnungswesen, und du musst keinen einzigen Lohnzettel selbst erklären.',
+          nutzenfuerLehrer: 'Die Klasse zieht Sozialversicherung und Lohnsteuer vom Bruttolohn ab.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>,
         },
         {
           titel: 'Haushaltsbudget-Tool',
-          nutzenfuerLehrer: 'Die Jugendlichen erstellen in der App ihren eigenen Monatsplan, mit realen Kategorien und automatischer Auswertung. Du siehst über das Dashboard, welche Ausgaben die Klasse systematisch unterschätzt.',
+          nutzenfuerLehrer: 'Die automatische Auswertung zeigt Ihnen, welche Ausgaben die Klasse unterschätzt.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
         },
         {
           titel: 'Fertige BWL-nahe Module',
-          nutzenfuerLehrer: 'Die Module bauen auf Konzepten auf, die Jugendliche an der HAK bereits kennen: Kosten, Erträge, Liquidität. Du kannst direkt anknüpfen, ohne Grundlagen neu erklären zu müssen.',
+          nutzenfuerLehrer: 'Sie knüpfen an bekannte Begriffe wie Kosten, Erträge und Liquidität an.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>,
         },
         {
           titel: 'Klassenweites Dashboard',
-          nutzenfuerLehrer: 'Du siehst auf einen Blick: Wer hat welches Modul abgeschlossen? Welche Themen zeigen Unsicherheit? Das gibt dir echten Einblick ohne Stundenaufsätze oder Tests.',
+          nutzenfuerLehrer: 'Sie sehen, wer ein Modul abgeschlossen hat und wo noch Unsicherheit besteht.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>,
         },
         {
           titel: 'Schuldenprävention-Modul',
-          nutzenfuerLehrer: 'Kredit, Ratenkauf, Überziehen, die Simulation zeigt, wie Schulden entstehen und eskalieren. Das ist ein sensibles Thema: Die App übernimmt die sachliche Vermittlung, du begleitest das Gespräch.',
+          nutzenfuerLehrer: 'Die Simulation zeigt, wie Ratenkäufe und Kontoüberziehungen zu Schulden führen. Sie begleiten das Gespräch.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>,
         },
         {
           titel: 'Zertifikat & Portfolionachweis',
-          nutzenfuerLehrer: 'Die Jugendlichen erhalten nach Abschluss ein Zertifikat. Das ist dokumentierbar, für Portfolios und Bewerbungen geeignet, und gibt deiner Klasse etwas Handfestes mit.',
+          nutzenfuerLehrer: 'Das Abschlusszertifikat eignet sich für Portfolios und Bewerbungen.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>,
         },
       ]}
@@ -184,7 +184,7 @@ export default function HakPage() {
           { zeile: 'Pensionsversicherung|− 420,00 €', typ: 'wert' },
           { zeile: 'Lohnsteuer|− 189,00 €', typ: 'wert' },
           { zeile: 'divider', typ: 'divider' },
-          { zeile: 'Dein Nettogehalt|1.344,00 €', typ: 'highlight' },
+          { zeile: 'Nettogehalt|1.344,00 €', typ: 'highlight' },
           { zeile: 'Abzüge gesamt|36 %|36%', typ: 'bar' },
         ],
       }}

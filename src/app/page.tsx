@@ -33,7 +33,6 @@ const partnerLogos = [
   { src: '/fotos/MEGA%20Bildungsstiftung%20Logo.jpeg', alt: 'MEGA Bildungsstiftung' },
   { src: '/fotos/logo-finanzbildungsstrategie.png', alt: 'Nationale Finanzbildungsstrategie' },
   { src: '/fotos/logo-guetesiegel.png', alt: 'Gütesiegel Lern-Apps' },
-  { src: '/fotos/Logo%20Ovos.jpeg', alt: 'Ovos' },
   { src: '/fotos/TGW%20Future%20Wings.png', alt: 'TGW Future Wings' },
   { src: '/fotos/TGW%20Logistics%20Logo.png', alt: 'TGW Logistics' },
   { src: '/fotos/Bildungsdirketion%20Burgenland.jpg', alt: 'Bildungsdirektion Burgenland' },
@@ -62,10 +61,10 @@ const angebote = [
     gradient: 'linear-gradient(135deg, #4a2d8a 0%, #6b4db0 100%)',
     title: '15 Module Finanzwissen',
     tag: 'Ein Modul je Thema',
-    zielgruppe: 'Mit Peer-Videos',
+    zielgruppe: 'Mit Videos von Gleichaltrigen',
     maxPersonen: 'Lehrplankonform',
     foerderbar: true,
-    text: 'Von Geldbiografie und Lohnabrechnung über Budgetplanung bis zu Schuldenprävention und Krypto-Mythen. Ein Modul je Thema, flexibel im Unterricht einsetzbar.',
+    text: 'Die Klasse liest Lohnzettel, plant Ausgaben und prüft Krypto-Versprechen.',
   },
   {
     icon: (
@@ -74,12 +73,12 @@ const angebote = [
       </svg>
     ),
     gradient: 'linear-gradient(135deg, #1a5c4e 0%, #2a8a76 100%)',
-    title: '17 Simulationen',
+    title: 'Finanzentscheidungen üben',
     tag: 'Das Herzstück',
     zielgruppe: 'Risikofrei & interaktiv',
     maxPersonen: 'Lernen durch Tun',
     foerderbar: true,
-    text: 'Virtuelles Depot eröffnen, Kontoüberweisung, Budgetplanung, Gehaltsverhandlung, Ratenkauf-Falle, Scam erkennen, Krypto-Mythen, Versicherungen, Notgroschen-Aufbau. Echte österreichische Szenarien in geschützter Umgebung.',
+    text: 'Jugendliche eröffnen ein virtuelles Depot, überweisen Geld und verhandeln ihr Gehalt.',
   },
   {
     icon: (
@@ -89,12 +88,12 @@ const angebote = [
       </svg>
     ),
     gradient: 'linear-gradient(135deg, #92400e 0%, #d87228 100%)',
-    title: 'Dashboard & Gamification',
+    title: 'Lernfortschritt verfolgen',
     tag: 'Für Lehrkräfte',
     zielgruppe: 'Alle Klassen im Blick',
     maxPersonen: 'Punkte, Quizzes, Badges',
     foerderbar: true,
-    text: 'Fortschritt, Noten und Deadlines aller Klassen auf einen Blick. Ideal für Elterngespräche. Gamification hält die Klasse motiviert.',
+    text: 'Sie sehen Noten, Fristen und Fortschritte aller Klassen auf einen Blick.',
   },
 ]
 
@@ -109,7 +108,7 @@ const trustFacts = [
     accent: '#6b4db0',
     bg: '#f3f1f9',
     headline: 'Top-3 Österreich',
-    detail: 'MEGA Bildungsmillion 2025 unter hunderten Einreichungen',
+    detail: 'MEGA Bildungsmillion 2025',
   },
   {
     icon: (
@@ -159,42 +158,42 @@ export default function HomePage() {
     {
       icon: (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>),
       gradient: 'linear-gradient(135deg, #1a5c4e 0%, #2a8a76 100%)', bg: '#e6f4f1', accent: '#1a5c4e',
-      title: 'Peer-Videos', badge: 'Jugendnah',
-      desc: 'Gleichaltrige erklären Gleichaltrigen, authentisch und auf Augenhöhe. Das trifft die Lebenswelt der Jugendlichen besser als jeder Frontalvortrag.',
+      title: 'Von Gleichaltrigen lernen', badge: 'Jugendnah',
+      desc: 'Jugendliche erzählen im Video von ihren Erfahrungen mit Geld.',
     },
     {
       icon: (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>),
       gradient: 'linear-gradient(135deg, #1a5c4e 0%, #2a8a76 100%)', bg: '#e6f4f1', accent: '#1a5c4e',
-      title: 'Microlearning', badge: 'Kurz & effektiv',
-      desc: 'Kurze Lerneinheiten statt langer Vorträge. Jedes Thema passt in eine Unterrichtsstunde oder lässt sich zwischendurch bearbeiten.',
+      title: 'In kurzen Etappen üben', badge: 'Kurz & effektiv',
+      desc: 'Jedes Thema passt in eine Stunde oder lässt sich aufteilen.',
     },
     {
       icon: (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>),
       gradient: 'linear-gradient(135deg, #4a2d8a 0%, #6b4db0 100%)', bg: '#f3f1f9', accent: '#4a2d8a',
-      title: 'Gamification', badge: 'Motivierend',
-      desc: 'Punkte, Quizzes und Badges halten die Motivation hoch, auch bei Jugendlichen, die sonst schwer zu erreichen sind. Lernen wird zum Wettbewerb.',
+      title: 'Punkte sammeln', badge: 'Motivierend',
+      desc: 'Für gelöste Quizfragen sammeln Jugendliche Punkte und Abzeichen.',
     },
     {
       icon: (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>),
       gradient: 'linear-gradient(135deg, #b85e20 0%, #D87228 100%)', bg: '#fdf0e6', accent: '#A84E12',
       title: 'Lehrkräfte-Dashboard', badge: 'Für Lehrkräfte',
-      desc: 'Fortschritt, Noten und Deadlines aller Klassen auf einen Blick. Ideal für Elterngespräche, ohne zusätzliche Korrekturarbeit.',
+      desc: 'Für Elterngespräche sehen Sie die Ergebnisse ohne zusätzliche Korrekturen.',
     },
     {
       icon: (<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>),
       gradient: 'linear-gradient(135deg, #1a5c4e 0%, #2a8a76 100%)', bg: '#e6f4f1', accent: '#1E6B5B',
       title: 'DSGVO-konform', badge: 'Datensicher',
-      desc: 'Im Browser gestartet, keine Installation nötig. EU-rechtssicher, datenschutzkonform, kein IT-Aufwand für die Schule.',
+      desc: 'Die Klasse arbeitet ohne Installation im Browser.',
     },
   ]
 
   const modulThemen = [
-    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>), color: '#4a2d8a', bg: '#f3f1f9', title: 'Persönlichkeitsbildung', subtitle: 'Dein Geld-Mindset, entschlüsselt', topics: ['Checken, warum du kaufst, was du kaufst', 'Deine Geldgeschichte, und was sie über dich verrät', 'Ziele setzen, die du wirklich durchziehst'] },
-    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>), color: '#6b4db0', bg: '#ede9f7', title: 'Basiswissen', subtitle: 'Die Begriffe, die dir sonst niemand erklärt', topics: ['Brutto vs. netto: was wirklich am Konto landet', 'Wohin deine Steuern und SV-Beiträge fließen', 'Warum alles teurer wird: Inflation durchschauen'] },
-    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>), color: '#1E6B5B', bg: '#e6f4f1', title: 'Praxis & Planung', subtitle: 'Dein Geld im Griff: nicht umgekehrt', topics: ['Ein Budget, das bis Monatsende hält', 'Erstes Depot eröffnen: risikofrei in der Simulation', 'Sparziel Führerschein: so lange dauert es wirklich'] },
-    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>), color: '#A84E12', bg: '#fdf0e6', title: 'Schutzwissen', subtitle: 'Die Fallen, die auf dich warten', topics: ['Klarna & Co: was „in 3 Raten“ wirklich kostet', 'Scams und Fake-Deals in Sekunden entlarven', 'Schuldenspirale stoppen, bevor sie startet'] },
-    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>), color: '#4a2d8a', bg: '#f3f1f9', title: 'Investieren & Vorsorge', subtitle: 'Lass dein Geld für dich arbeiten', topics: ['Aktien & ETFs verstehen, ohne Fachchinesisch', 'Krypto: Hype von Substanz trennen', 'Zinseszins: warum früh anfangen alles ändert'] },
-    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>), color: '#1E6B5B', bg: '#e6f4f1', title: 'Versicherungen & Risiko', subtitle: 'Absichern ohne Abzocke', topics: ['Welche Versicherungen du brauchst, und welche nicht', 'Notgroschen: dein Puffer, wenn’s kracht', 'Selbstbehalt & Prämie in zwei Minuten kapiert'] },
+    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>), color: '#4a2d8a', bg: '#f3f1f9', title: 'Persönlichkeitsbildung', subtitle: 'Den eigenen Umgang mit Geld verstehen', topics: ['Kaufentscheidungen hinterfragen', 'Erste Erfahrungen mit Geld besprechen', 'Erreichbare Sparziele setzen'] },
+    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>), color: '#6b4db0', bg: '#ede9f7', title: 'Basiswissen', subtitle: 'Lohnzettel lesen', topics: ['Brutto vs. netto: was wirklich am Konto landet', 'Wohin Steuern und SV-Beiträge fließen', 'Warum alles teurer wird: Inflation durchschauen'] },
+    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>), color: '#1E6B5B', bg: '#e6f4f1', title: 'Praxis & Planung', subtitle: 'Ausgaben planen', topics: ['Ein Budget, das bis Monatsende hält', 'Erstes Depot eröffnen: risikofrei in der Simulation', 'Sparziel Führerschein: so lange dauert es wirklich'] },
+    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>), color: '#A84E12', bg: '#fdf0e6', title: 'Schutzwissen', subtitle: 'Kostenfallen erkennen', topics: ['Klarna & Co: was „in 3 Raten“ wirklich kostet', 'Scams und Fake-Deals in Sekunden entlarven', 'Schuldenspirale stoppen, bevor sie startet'] },
+    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>), color: '#4a2d8a', bg: '#f3f1f9', title: 'Investieren & Vorsorge', subtitle: 'Geld langfristig anlegen', topics: ['Aktien & ETFs verstehen, ohne Fachchinesisch', 'Krypto: Hype von Substanz trennen', 'Zinseszins: warum früh anfangen alles ändert'] },
+    { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>), color: '#1E6B5B', bg: '#e6f4f1', title: 'Versicherungen & Risiko', subtitle: 'Absichern ohne Abzocke', topics: ['Versicherungsbedarf prüfen', 'Notgroschen: Rücklagen für Notfälle', 'Selbstbehalt & Prämie in zwei Minuten kapiert'] },
   ]
 
   const websiteJsonLd = {
@@ -348,14 +347,14 @@ export default function HomePage() {
               className="relative drop-shadow-2xl w-20 md:w-24 h-auto" priority />
           </div>
 
-          <p className="font-heading text-lg md:text-2xl text-white/80 font-600 mb-3 leading-snug">
-            Lehrplankonformes Finanzbildungsprogramm für österreichische Schulen
-          </p>
-
           <h1 id="hero-heading" className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 leading-tight">
-            Finanzbildung für Ihre Klasse.<br />
-            <span className="text-[#e4d4ff]">Fertig. Sofort.</span>
+            Finanzbildung,{' '}
+            <span className="text-[#e4d4ff]">die im Leben ankommt.</span>
           </h1>
+
+          <p className="font-heading text-lg md:text-2xl text-white/80 font-600 mb-3 leading-snug">
+            Mit Skills-UP! lernen Jugendliche, ihr erstes Gehalt einzuteilen, Schuldenfallen zu erkennen und Geld anzulegen.
+          </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-3">
             <Link href="/demo"
@@ -370,7 +369,14 @@ export default function HomePage() {
               Bildungsprogramm entdecken
             </a>
           </div>
-          <p className="text-white/60 text-sm mb-5 font-body">Kostenlos · Keine Anmeldung · Kein automatischer Vertrag</p>
+          <p className="text-white text-sm mb-5 font-body break-words">
+            <strong className="block sm:inline">17 interaktive Simulationen</strong>
+            <span className="hidden sm:inline"> · </span>
+            <strong>Keine Unterrichtsvorbereitung</strong><br />
+            Lehrplankonform ab 15 Jahren
+            <span className="hidden sm:inline"> · </span>
+            <span className="block sm:inline">Direkt im Browser</span>
+          </p>
 
           {/* Zielgruppen-Split */}
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6 mt-1">
@@ -407,9 +413,9 @@ export default function HomePage() {
           <div className="glass rounded-2xl border border-white/15 px-5 py-4 mb-7 max-w-2xl mx-auto">
             <div className="grid sm:grid-cols-3 gap-3 text-left">
               {[
-                { nr: '1', fett: 'Ohne Vorbereitung.', rest: 'Demo öffnen, Klasse loslegen lassen.' },
-                { nr: '2', fett: 'Klick-fertig.', rest: 'Module und Simulationen starten sofort.' },
-                { nr: '3', fett: 'Direkt im Browser.', rest: 'Keine Installation, kein IT-Antrag.' },
+                { nr: '1', fett: 'Demo öffnen.', rest: 'Kostenlos und ohne Anmeldung.' },
+                { nr: '2', fett: 'Parcours starten.', rest: 'Zehn Konsumfallen erkennen.' },
+                { nr: '3', fett: 'Auswertung ansehen.', rest: 'Kein automatischer Vertrag.' },
               ].map((s) => (
                 <div key={s.nr} className="flex items-start gap-2.5">
                   <span className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-heading font-800 text-white"
@@ -428,8 +434,8 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-center gap-6 text-white/75 text-sm font-body">
             {[
               '15 interaktive Module',
-              '17 Simulationen',
-              'Lehrplankonform',
+              'Keine Installation',
+              'Für österreichische Schulen',
               'DSGVO-konform aus Österreich',
             ].map((t) => (
               <div key={t} className="flex items-center gap-1.5">
@@ -572,7 +578,7 @@ export default function HomePage() {
               <span style={{ color: '#4a2d8a' }}>jede Schulform in Österreich.</span>
             </h2>
             <p className="font-body text-text-secondary text-lg max-w-2xl mx-auto mb-4">
-              Skills-UP! ist das lehrplankonforme Finanzbildungsprogramm für Jugendliche ab 15 Jahren: sofort einsetzbar für AHS, HAK, HTL, HLW, BAfEP, BASOP, PTS und Berufsschulen.
+              Finden Sie Aufgaben und Lehrplanbezüge für Ihre Schule.
             </p>
             <Link href="/schulen" className="inline-flex items-center gap-2 font-body font-700 text-sm px-5 py-3 rounded-xl transition-all active:scale-95 btn-primary">
               Alle Schultypen entdecken
@@ -622,7 +628,7 @@ export default function HomePage() {
             Drei Bausteine, die <span className="text-status-teal">wirken.</span>
           </h2>
           <p className="text-text-muted text-lg max-w-2xl mx-auto font-body">
-            Skills-UP! verbindet fundiertes Finanzwissen mit echtem Erleben. Alles fertig aufbereitet, lehrplankonform und ohne Vorbereitungsaufwand für Lehrkräfte.
+            Wählen Sie ein Thema und verfolgen Sie die Ergebnisse Ihrer Klasse.
           </p>
         </div>
 
@@ -683,10 +689,10 @@ export default function HomePage() {
               Was Skills-UP! einzigartig macht
             </div>
             <h2 className="font-heading text-3xl md:text-5xl font-bold mb-5" style={{ color: '#1a1040' }}>
-              So funktioniert<br /><span className="text-primary-medium">lehrplankonforme Finanzbildung.</span>
+              So lernt<br /><span className="text-primary-medium">Ihre Klasse.</span>
             </h2>
             <p className="text-text-muted text-lg max-w-2xl mx-auto font-body">
-              Skills-UP! kombiniert bewährte Didaktik mit moderner Lerntechnologie: Peer-Videos, Microlearning und Gamification, damit Finanzkompetenz bei Jugendlichen wirklich hängen bleibt.
+              Jugendliche treffen Entscheidungen und sehen, was sie bewirken.
             </p>
           </div>
           <Wischreihe name="So funktioniert Skills-UP!" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -722,7 +728,7 @@ export default function HomePage() {
             Was Jugendliche lernen.
           </h2>
           <p className="text-text-muted text-lg max-w-2xl mx-auto font-body">
-            Sechs Themenbereiche, aufgebaut auf dem, was junge Menschen ab 15 für echte Finanzentscheidungen wirklich brauchen.
+            Vom ersten Lohnzettel bis zur eigenen Geldanlage.
           </p>
         </div>
         <Wischreihe name="Themenbereiche" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -954,7 +960,7 @@ export default function HomePage() {
                   <span style={{ color: '#4a2d8a' }}>Skills-UP! ist jetzt bereit.</span>
                 </h2>
                 <p className="font-body text-text-muted text-base leading-relaxed mb-6 max-w-xl">
-                  Ab 2027 verankert Österreich Finanzbildung verbindlich im Lehrplan aller Schultypen (Nationale Finanzbildungsstrategie). Skills-UP! ist bereits heute lehrplankonform dokumentiert und trägt das Gütesiegel Lern-Apps, damit Ihre Schule nicht auf den letzten Drücker vorbereiten muss.
+                  Die Lehrplanbezüge für Ihre Schule sind bereits dokumentiert.
                 </p>
                 <div className="flex flex-wrap gap-3 mb-6">
                   {[
@@ -997,17 +1003,17 @@ export default function HomePage() {
                 Für Unternehmen
               </div>
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-white mb-5 leading-tight">
-                Lehrlingsprogramm Österreich:<br /><span style={{ color: '#9b7ed4' }}>Finanzbildung als Employer Branding.</span>
+                Finanzbildung für Lehrlinge.<br /><span style={{ color: '#9b7ed4' }}>Erprobt bei TGW Logistics.</span>
               </h2>
               <p className="text-white/70 font-body text-lg leading-relaxed mb-8">
-                Investieren Sie in die Finanzkompetenzen Ihrer Lehrlinge und Nachwuchskräfte. Skills-UP! ist erprobt in Lehrlingsprogrammen von TGW Logistics und OVOS und passt sich an Ihre Unternehmenskultur an.
+                Investieren Sie in die Finanzkompetenzen Ihrer Lehrlinge und Nachwuchskräfte. Skills-UP! wurde bei TGW Logistics in der Lehrlingsausbildung erprobt und lässt sich an Ihre Unternehmenskultur anpassen.
               </p>
               <ul className="space-y-3 mb-8">
                 {[
-                  'Lehrlingsprogramme mit praxisnahem Finanzwissen',
-                  'Employer Branding durch gesellschaftlichen Mehrwert',
-                  'Maßgeschneiderte Module für Ihre Branche',
-                  'Corporate-Social-Responsibility nachweisbar machen',
+                  'Mit dem ersten Gehalt planen',
+                  'Als Ausbildungsbetrieb Verantwortung zeigen',
+                  'Aufgaben an Ihre Branche anpassen',
+                  'Gesellschaftliches Engagement dokumentieren',
                 ].map((p) => (
                   <li key={p} className="flex items-start gap-3 text-white/75 font-body text-sm">
                     <svg className="shrink-0 mt-0.5" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1022,10 +1028,9 @@ export default function HomePage() {
               </a>
             </div>
             <div className="space-y-4">
-              <p className="text-white/40 text-xs font-body font-700 uppercase tracking-widest mb-5">Bereits als Partner dabei</p>
+              <p className="text-white/40 text-xs font-body font-700 uppercase tracking-widest mb-5">Referenz und Bildungspartner</p>
               {[
                 { name: 'TGW Logistics', sub: 'Lehrlingsprogramm Finanzkompetenzen', icon: '◈' },
-                { name: 'OVOS', sub: 'Bildungspartnerschaft & Kooperation', icon: '◈' },
                 { name: 'Bildungsdirektion Burgenland', sub: 'Regionale Bildungspartnerschaft', icon: '◈' },
               ].map((r) => (
                 <div key={r.name} className="flex items-center gap-4 p-4 rounded-2xl"
@@ -1184,7 +1189,7 @@ export default function HomePage() {
               Häufige Fragen
             </div>
             <h2 className="font-heading text-4xl font-bold" style={{ color: '#1a1040' }}>
-              Du hast Fragen. Wir haben Antworten.
+              Ihre Fragen zum Unterricht
             </h2>
           </div>
           <FaqAccordion />
@@ -1199,7 +1204,7 @@ export default function HomePage() {
             <p className="text-sm font-body text-text-muted mt-3">
               Oder{' '}
               <a href="#kontakt" className="text-primary-medium font-600 hover:text-primary-dark transition-colors">
-                schreib uns direkt.
+                schreiben Sie uns direkt.
               </a>
             </p>
           </div>
@@ -1238,7 +1243,7 @@ export default function HomePage() {
             Bereit für den nächsten Schritt?
           </h2>
           <p className="text-white/70 font-body text-lg mb-10 leading-relaxed max-w-2xl mx-auto">
-            Skills-UP! an Ihrer Schule einsetzen, eine Kooperation starten oder einfach mehr erfahren? Schreiben Sie uns: Marina antwortet persönlich.
+            Schreiben Sie uns. Marina antwortet persönlich.
           </p>
 
           {/* Eingebettetes Kontaktformular */}

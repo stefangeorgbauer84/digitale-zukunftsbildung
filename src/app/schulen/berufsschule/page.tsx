@@ -40,28 +40,28 @@ export default function BerufsschulePage() {
       schulstufen="Lehre / 9.–12. Schulstufe"
       lehrplanFach="Politische Bildung · Lebenskunde · AWL (Angewandte Wirtschaftslehre)"
       icon={icon}
-      lehrerProblem="Meine Lehrlinge verdienen schon Geld, aber am Ende des Monats weiß die Hälfte nicht mehr, wo es geblieben ist. Und ich hab kaum Zeit und kein fertiges Material, das das wirklich ändert."
-      intro="Lehrlinge stehen nicht kurz vor dem Berufsleben, sie sind bereits mittendrin. Sie verdienen echtes Geld, schließen Verträge ab und treffen täglich finanzielle Entscheidungen. Skills-UP! trifft diese Zielgruppe genau dort: praxisnah, kurz, digital und ohne Vorbereitung für Lehrkräfte. Im Unterschied zur PTS sind Lehrlinge nicht mehr in der Vorbereitung. Sie handeln bereits. Skills-UP! setzt dort an, wo die Fehler schon passieren."
+      lehrerProblem="Was bleibt von meinem Lehrlingseinkommen übrig?"
+      intro="Die Lehrlinge planen mit ihrem eigenen Einkommen. An einem Ratenkauf prüfen sie, wie lange eine Anschaffung ihr Budget belastet."
       lehrplan={['berufsschule'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
-          schritt: 'Wo ist dein Geld geblieben?',
-          was: 'Lehrlinge rekonstruieren ihren letzten Monat in der App: Was haben sie eingenommen, was ausgegeben? Kategorisch aufgelistet. Viele sind überrascht. Das ist der Einstieg, und er braucht keine Vorbereitung.',
+          schritt: 'Monatsbilanz',
+          was: 'Die Lehrlinge vergleichen Einnahmen und Ausgaben des letzten Monats. Wo bleibt Spielraum zum Sparen?',
           zeitMinuten: 10,
         },
         {
           schritt: 'Budget für den nächsten Monat',
-          was: 'Auf Basis des eigenen Einkommens erstellen Lehrlinge in der App einen realistischen Monatsplan. Die App zeigt automatisch, ob er aufgeht, und wo die kritischen Stellen sind.',
+          was: 'Die Lehrlinge planen den nächsten Monat. Die App zeigt, wo das Geld knapp wird.',
           zeitMinuten: 20,
         },
         {
-          schritt: 'Peer-Video: Die Ratenkauf-Geschichte',
-          was: 'Ein Lehrling erzählt, wie er sich ein E-Bike auf Raten gekauft hat, und drei Monate später nicht mehr schlafen konnte. Das ist nicht dramatisiert, das ist authentisch. Und es öffnet das Gespräch über Schulden ohne Moralpredigt.',
+          schritt: 'Video zum Ratenkauf',
+          was: 'Ein Lehrling erzählt im Video von seinem E-Bike auf Raten. Die Klasse bespricht, wie Schulden entstehen.',
           zeitMinuten: 10,
         },
         {
           schritt: 'Notgroschen-Ziel',
-          was: 'Die Lehrlinge legen fest, wie viel sie bis Ende des Lehrjahres ansparen wollen. Die App zeigt den Weg dorthin und schickt optional Erinnerungen. Ein kleiner Abschluss mit großer Wirkung.',
+          was: 'Alle setzen sich ein Sparziel bis zum Ende des Lehrjahres. Auf Wunsch erinnert die App daran.',
           zeitMinuten: 10,
         },
       ]}
@@ -98,32 +98,32 @@ export default function BerufsschulePage() {
       features={[
         {
           titel: 'Kurze Module (10–20 Min.)',
-          nutzenfuerLehrer: 'Berufsschule läuft in Blöcken, Konzentration ist begrenzt. Skills-UP! ist in kurze, selbstständige Einheiten aufgeteilt. Du entscheidest, ob du 20 Minuten oder einen ganzen Block investierst.',
+          nutzenfuerLehrer: 'Sie wählen eine kurze Einheit von 20 Minuten oder füllen einen ganzen Unterrichtsblock.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
         },
         {
-          titel: 'Individuelles Angebot für eure Schule',
-          nutzenfuerLehrer: 'Berufsschulen sind über den Marktplatz Lern-Apps nicht zugänglich. Wir erstellen euch ein individuelles Angebot, das auf eure Schule, euren Lehrplan und eure Lehrlinge zugeschnitten ist. Einfach kurz schreiben.',
+          titel: 'Individuelles Angebot für Ihre Schule',
+          nutzenfuerLehrer: 'Für Berufsschulen ist der Marktplatz Lern-Apps nicht zugänglich. Fragen Sie uns nach einem individuellen Angebot.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/><polyline points="22,6 12,13 2,6"/></svg>,
         },
         {
           titel: 'Lehrlings-spezifische Szenarien',
-          nutzenfuerLehrer: 'Die Inhalte sind nicht allgemein für Jugendliche gedacht, sie sind auf Lehrlinge zugeschnitten: Lehrlingsentschädigung, Berufsschulalltag, Moped-Finanzierung, WG-Zimmer. Das erkennen Lehrlinge sofort.',
+          nutzenfuerLehrer: 'Die Aufgaben greifen typische Kosten für Lehrlinge auf, etwa für ein Moped oder ein WG-Zimmer.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>,
         },
         {
           titel: 'Auch für Lehrbetriebe',
-          nutzenfuerLehrer: 'Lehrbetriebe können Skills-UP! als Onboarding-Modul oder als laufende Begleitung zwischen Berufsschulblöcken einsetzen, ein starkes Signal an Lehrlinge: "Wir nehmen eure finanzielle Entwicklung ernst."',
+          nutzenfuerLehrer: 'Betriebe können Skills-UP! zum Lehrbeginn oder zwischen Berufsschulblöcken einsetzen.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>,
         },
         {
-          titel: 'Gamification & Eigenmotivation',
-          nutzenfuerLehrer: 'Lehrlinge, die nach der Schule schon gearbeitet haben, wollen keine Kindererziehung. Skills-UP! funktioniert wie eine gute App. Punkte, Levels, Fortschritt. Eigenmotivation statt Pflichterfüllung.',
+          titel: 'Punkte sammeln',
+          nutzenfuerLehrer: 'Punkte und erreichte Stufen zeigen den Lehrlingen ihren Fortschritt.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
         },
         {
           titel: 'Dashboard für Lehrkräfte & Betriebe',
-          nutzenfuerLehrer: 'Wer hat welche Module abgeschlossen? Wer zeigt Wissenslücken beim Thema Schulden? Das Dashboard gibt dir und dem Lehrbetrieb einen klaren Überblick, ohne Nachfragen, ohne Aufsätze.',
+          nutzenfuerLehrer: 'Sie und der Lehrbetrieb sehen, welche Module abgeschlossen sind und wo etwa beim Thema Schulden noch Fragen bleiben.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>,
         },
       ]}
@@ -180,7 +180,7 @@ export default function BerufsschulePage() {
           { zeile: 'divider', typ: 'divider' },
           { zeile: 'Status', typ: 'label' },
           { zeile: 'SV-pflichtig ab|551,11 €', typ: 'wert' },
-          { zeile: 'Dein Job|über der Grenze', typ: 'wert' },
+          { zeile: 'Nebenjob|über der Grenze', typ: 'wert' },
           { zeile: 'SV-Abzug Nebenjob|− 115,20 €', typ: 'wert' },
           { zeile: 'divider', typ: 'divider' },
           { zeile: 'Netto-Zugewinn|460,80 €', typ: 'highlight' },
@@ -190,7 +190,7 @@ export default function BerufsschulePage() {
       faqs={[
         { q: 'Eignet sich Skills-UP! für Berufsschulen mit Blockwochen-Unterricht?', a: 'Besonders gut. In Block-Schulwochen fehlt die Zeit für lange Vorbereitung. Skills-UP! ist sofort startbereit: Modul öffnen, Klasse starten lassen, fertig.' },
         { q: 'Gibt es Inhalte speziell für Lehrlinge?', a: 'Ja. Lohnzettel und Sozialversicherung, Geringfügigkeitsgrenze, Lehrlingsentgelt nach KV, Schuldenprävention und Notgroschen, das sind Module, die gezielt auf die Lebenssituation von Lehrlingen ausgerichtet sind.' },
-        { q: 'Können auch Ausbildungsbetriebe Skills-UP! nutzen?', a: 'Ja. Für Unternehmen mit Lehrlingsprogrammen gibt es ein eigenes Angebot. TGW Logistics und OVOS nutzen Skills-UP! bereits im betrieblichen Lehrlingsprogramm.' },
+        { q: 'Können auch Ausbildungsbetriebe Skills-UP! nutzen?', a: 'Ja. Für Unternehmen mit Lehrlingsprogrammen gibt es ein eigenes Angebot. Skills-UP! wurde bei TGW Logistics in der Lehrlingsausbildung erprobt.' },
       ]}
       verwandteSchultypen={[
         { slug: 'pts', label: 'PTS', teaser: 'Ein Jahr Übergang: Berufsorientierung und Finanzbildung für den nächsten Schritt.' },

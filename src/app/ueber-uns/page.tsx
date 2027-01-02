@@ -35,7 +35,7 @@ const auszeichnungen = [
     logoAlt: 'MEGA Bildungsstiftung',
     badge: 'Top-3 Österreich',
     titel: 'MEGA Bildungsmillion 2025',
-    beschreibung: 'Unter hunderten eingereichten Bildungsprojekten aus ganz Österreich zählt Skills-UP! zu den drei besten Projekten der MEGA Bildungsmillion 2025.',
+    beschreibung: 'Unter den drei besten Einreichungen.',
     accent: '#6b4db0',
     bg: '#f3f1f9',
   },
@@ -44,7 +44,7 @@ const auszeichnungen = [
     logoAlt: 'Nationale Finanzbildungsstrategie',
     badge: 'Offiziell anerkannt',
     titel: 'Nationale Finanzbildungsstrategie',
-    beschreibung: 'Skills-UP! ist Teil der Nationalen Finanzbildungsstrategie der österreichischen Bundesregierung. Koordiniert wird sie durch das Bundesministerium für Finanzen.',
+    beschreibung: 'Skills-UP! ist Teil der vom Finanzministerium koordinierten Strategie.',
     accent: '#1E6B5B',
     bg: '#e6f4f1',
   },
@@ -53,7 +53,7 @@ const auszeichnungen = [
     logoAlt: 'Gütesiegel Lern-Apps',
     badge: 'Qualitätszertifiziert',
     titel: 'Gütesiegel Qualitäts-Lern-Apps',
-    beschreibung: 'Skills-UP! trägt das offizielle Gütesiegel für Qualitäts-Lern-Apps. Geprüft nach pädagogischen, didaktischen und technischen Qualitätskriterien.',
+    beschreibung: 'Pädagogisch, didaktisch und technisch geprüft.',
     accent: '#4a2d8a',
     bg: '#f3f1f9',
   },
@@ -62,7 +62,7 @@ const auszeichnungen = [
     logoAlt: 'Hochschule Burgenland',
     badge: 'Wissenschaftlich begleitet',
     titel: 'Hochschule Burgenland',
-    beschreibung: 'Die Hochschule Burgenland begleitet Skills-UP! wissenschaftlich und bestätigt den pädagogischen Ansatz und die Wirksamkeit des Programms.',
+    beschreibung: 'Die Hochschule begleitet Skills-UP! wissenschaftlich.',
     accent: '#1a5c4e',
     bg: '#e6f4f1',
   },
@@ -245,16 +245,16 @@ export default function UeberUns() {
               Was uns antreibt
             </div>
             <h2 className="font-heading text-3xl md:text-4xl font-bold mb-6" style={{ color: '#1a1040' }}>
-              Diese Geschichte beginnt<br />in Ihrem Klassenzimmer.
+              Wie Skills-UP! entstand
             </h2>
             <p className="text-text-muted font-body text-lg leading-relaxed mb-4">
-              Sie kennen den Moment vielleicht: Die Klasse fragt nach Krypto, Klarna und dem ersten Gehalt, und Sie wissen: wie wichtig diese Fragen sind. Aber zwischen Korrekturen, Konferenzen und Supplierstunden bleibt keine Zeit, aus Broschüren und PDFs echten Unterricht zu bauen. Und vielleicht auch daran, dass Sie selbst nie ausreichend über das Thema gelernt haben.
+              Bei Teach For Austria erlebte Marina Winkler, wie viele Jugendliche Fragen zum ersten Gehalt oder zum Ratenkauf hatten.
             </p>
             <p className="text-text-muted font-body text-lg leading-relaxed mb-4">
-              Während ihrer Zeit bei Teach For Austria hat Marina immer wieder dasselbe erlebt: Lernende, die kaum etwas über Geld wussten, nicht aus Desinteresse, sondern weil es ihnen nie jemand erklärt hatte. Und Lehrpersonen, die das gerne ändern wollten, aber keine Zeit hatten, selbst Materialien zu entwickeln.
+              Lehrkräfte wollten diese Fragen aufgreifen. Oft fehlte ihnen die Zeit, dafür Unterrichtsmaterial zu entwickeln.
             </p>
             <p className="text-text-muted font-body text-lg leading-relaxed mb-4">
-              Genau diese Erfahrung steckt heute in <strong className="text-primary-dark">Skills-UP!</strong>: Ihr Verbündeter an Ihrer Seite. Sie öffnen den Browser, die Klasse legt los.
+              So entstand <strong className="text-primary-dark">Skills-UP!</strong> mit fertigen Aufgaben für den Unterricht im Browser.
             </p>
             <p className="text-text-muted font-body text-lg leading-relaxed">
               <strong className="text-primary-dark">Unsere Vision:</strong> Geld und Finanzen gehören in den Schulalltag. Niemand soll die Schule ohne ein gewisses Basisgrundwissen verlassen. Jugendliche sollen gestärkt ins &bdquo;echte Leben&ldquo; starten.
@@ -369,7 +369,7 @@ export default function UeberUns() {
               <span style={{ color: '#4a2d8a' }}>Von unabhängigen Stellen bestätigt.</span>
             </h2>
             <p className="text-text-muted font-body text-lg max-w-2xl mx-auto">
-              Skills-UP! wurde von österreichischen Bildungsinstitutionen, Bundesministerien und unabhängigen Qualitätsstellen geprüft und ausgezeichnet.
+              Wer Skills-UP! prüft und begleitet.
             </p>
           </div>
 

@@ -40,28 +40,28 @@ export default function PtsPage() {
       schulstufen="9. Schulstufe"
       lehrplanFach="Berufsorientierung · Lebenskunde · Klassenvorstand · Soziales Lernen"
       icon={icon}
-      lehrerProblem="Viele in meiner Klasse fangen in wenigen Monaten eine Lehre an. Aber sie haben keine Ahnung, was sie mit ihrem ersten Lehrlingsgeld machen sollen, und ich hab kein fertiges Material dafür."
-      intro="Die PTS ist die letzte Station vor dem Berufsleben. Genau hier sitzt Skills-UP! perfekt: Die Module treffen Jugendliche in dem Moment, wo Finanzkompetenz plötzlich keine Schulübung mehr ist, sondern echte Lebensrealität, die in Wochen beginnt. Der Unterschied zur Berufsschule: Die Jugendlichen an der PTS stehen noch davor. Skills-UP! gibt ihnen einen Vorsprung, bevor das erste Lehrlingsgeld ankommt."
+      lehrerProblem="Was verdiene ich in meinem Wunschberuf?"
+      intro="Die Jugendlichen vergleichen Lehrberufe und planen mit dem ersten Einkommen. Sie berechnen, wie lange sie etwa für den Führerschein sparen müssen."
       lehrplan={['pts'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
-          schritt: 'Einstieg: Was verdienst du als Lehrling?',
-          was: 'Die Jugendlichen wählen in der App ihren Wunschberuf und sehen sofort das realistische Lehrlingseinkommen im 1. Lehrjahr. Der erste Schock ist meistens lehrreich, und erzeugt sofort echte Diskussion.',
+          schritt: 'Einstieg: Was bringt die Lehre?',
+          was: 'Die Jugendlichen wählen ihren Wunschberuf und prüfen das Einkommen im ersten Lehrjahr.',
           zeitMinuten: 10,
         },
         {
           schritt: 'Simulation: Erster Monat',
-          was: 'Mit dem Lehrlingseinkommen planen die Jugendlichen ihren ersten Monat: Handy, Öffis oder Moped, Mittagessen, Freizeitausgaben, eventuell Miete. Die App zeigt, was am Ende des Monats übrig bleibt.',
+          was: 'Sie planen Handy, Fahrten, Essen, Freizeit und gegebenenfalls Miete. Was bleibt am Monatsende?',
           zeitMinuten: 20,
         },
         {
           schritt: 'Ratenkauf und die Handy-Falle',
-          was: 'Ein kurzes Peer-Video zeigt einen Lehrling, der sich auf Raten ein neues Handy gekauft hat, und jetzt nicht mehr weiß, wie die Rechnung bezahlt werden soll. Das kennen viele.',
+          was: 'Ein Lehrling berichtet im Video, warum die Raten fürs neue Handy zum Problem werden.',
           zeitMinuten: 10,
         },
         {
           schritt: 'Sparziel setzen',
-          was: 'Führerschein, Urlaub, eigene Wohnung. Die Jugendlichen definieren ihr persönliches Sparziel und die App berechnet, wie lange sie mit welchem monatlichen Betrag dafür brauchen. Konkret und motivierend.',
+          was: 'Für ein eigenes Sparziel berechnet die App, wie lange es mit verschiedenen Monatsbeträgen dauert.',
           zeitMinuten: 10,
         },
       ]}
@@ -74,7 +74,7 @@ export default function PtsPage() {
         { titel: 'Risiko & Krisen', lernziel: 'Notgroschen aufbauen: Was ist ein Notgroschen? Warum braucht man ihn? Wie baut man ihn realistisch mit einem Lehrlingslohn auf?', level: 'Einstieg', kategorie: 'Krisenvorsorge', icon: piggyIcon },
       ]}
       simulationen={[
-        { titel: 'Gehaltsverhandlung', untertitel: 'KV-Mindestlohn für 50+ Lehrberufe recherchieren, Argumente formulieren, dein Gehalt als Lehrling ist verhandelbar.', dauer: '15–20 Min', icon: moneyIcon },
+        { titel: 'Gehaltsverhandlung', untertitel: 'KV-Mindestlohn für 50+ Lehrberufe recherchieren, Argumente formulieren, das Lehrlingseinkommen verhandeln.', dauer: '15–20 Min', icon: moneyIcon },
         { titel: 'Konsumfallen-Parcours', untertitel: 'FOMO, Dark Patterns, Abo-Fallen und BNPL-Versuchungen, in 15 Minuten erkennen was vorher unsichtbar war.', dauer: '15–20 Min', icon: playIcon },
         { titel: 'Bank-Simulation', untertitel: 'Girokonto eröffnen, Dauerauftrag einrichten, erste Überweisung. Bankalltag in der Simulation.', dauer: '20–30 Min', icon: homeIcon },
         { titel: 'Erste eigene Wohnung', untertitel: 'Was kostet Wohnen wirklich? Kaution, Provision, Betriebskosten, alles mit realen Zahlen durchsimuliert.', dauer: '20–30 Min', icon: homeIcon },
@@ -98,22 +98,22 @@ export default function PtsPage() {
       features={[
         {
           titel: 'Lehrlings-Einkommens-Simulation',
-          nutzenfuerLehrer: 'Die Jugendlichen sehen das reale Lehrlingseinkommen für über 50 Lehrberufe, inklusive Abzüge. Das ist sachlich, konkret und startet sofort echte Gespräche über Berufswahl und Lebensplanung. Du brauchst keine Zahlen selbst recherchieren.',
+          nutzenfuerLehrer: 'Die Klasse vergleicht Einkommen und Abzüge für über 50 Lehrberufe. Die Zahlen stehen bereit.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>,
         },
         {
           titel: 'Modul: Erste Wohnung & Eigenständigkeit',
-          nutzenfuerLehrer: 'Was kostet eine WG-Zimmer in der Nähe der Berufsschule? Was kostet Wohnen alleine? Skills-UP! macht das konkret und berechenbar, ideal für Jugendliche, die kurz vor dem Auszug stehen.',
+          nutzenfuerLehrer: 'Die Jugendlichen prüfen, ob sie sich ein WG-Zimmer nahe der Berufsschule leisten können.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>,
         },
         {
-          titel: 'Gamification für wenig motivierte Klassen',
-          nutzenfuerLehrer: 'Jugendliche an der PTS sind oft schwer zu motivieren. Punkte, Levels und kurze Challenges ändern das. Skills-UP! ist so gestaltet, dass auch Jugendliche, die sonst wenig mitmachen, aktiv dabei sind.',
+          titel: 'Punkte sammeln',
+          nutzenfuerLehrer: 'Punkte machen den eigenen Lernfortschritt sichtbar.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
         },
         {
           titel: 'Kurze Einheiten (15–20 Minuten)',
-          nutzenfuerLehrer: 'Skills-UP! ist modular aufgebaut, einzelne Einheiten sind 15 bis 20 Minuten kurz. Ideal für die PTS, wo längere Konzentrationsphasen herausfordernd sein können. Du kannst flexibel einsetzen.',
+          nutzenfuerLehrer: 'Einheiten von 15 bis 20 Minuten lassen sich flexibel in die Stunde einbauen.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
         },
       ]}

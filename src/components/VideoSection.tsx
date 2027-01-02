@@ -62,7 +62,7 @@ export default function VideoSection({ variant = 'light', farbe = '#4a2d8a' }: V
             Skills-UP! in Aktion
           </div>
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
-            Sieh selbst, wie es funktioniert.
+            Sehen Sie Skills-UP! im Unterricht.
           </h2>
           <p className="font-body text-white/60 text-lg max-w-xl mx-auto">
             Ein echter Einblick in die Module, Simulationen und das Lehrkräfte-Dashboard, in weniger als 2 Minuten.

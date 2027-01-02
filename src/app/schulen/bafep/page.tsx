@@ -42,28 +42,28 @@ export default function BafepPage() {
       schulstufen="9.–13. Schulstufe"
       lehrplanFach="Persönlichkeitsbildung · Pädagogik · Praktikum · Projektarbeit"
       icon={icon}
-      lehrerProblem="Ich bilde Fachkräfte der Elementarpädagogik und Sozialpädagogik aus. Geld ist in ihrem späteren Berufsfeld ständig ein Thema, aber in der Ausbildung kommt Finanzkompetenz kaum vor."
-      intro="BAfEP und BASOP bilden Menschen aus, die später mit Kindern, Jugendlichen und Familien arbeiten. Skills-UP! ist hier doppelt wirksam: Die angehenden Fachkräfte stärken ihre eigene Finanzkompetenz, und lernen gleichzeitig, wie man über Geld spricht und Finanzkompetenz weitervermittelt."
+      lehrerProblem="Wie spreche ich mit Kindern über Geld?"
+      intro="Die Jugendlichen untersuchen, wie eigene Erfahrungen den Umgang mit Geld prägen. Anschließend erproben sie Gespräche mit Kindern und Familien."
       lehrplan={['bafep'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Geldbiografie',
-          was: '"Was war deine erste Erinnerung an Geld?". Die Jugendlichen reflektieren kurz in der App, dann teilen sie in Kleingruppen. Du moderierst. Kein Wissen nötig, nur ein offenes Setting.',
+          was: 'Die Klasse hält erste Erinnerungen an Geld fest und tauscht sich in Kleingruppen aus.',
           zeitMinuten: 10,
         },
         {
           schritt: 'Modul: Konsumdruck bei Jugendlichen',
-          was: 'Wie wirkt Werbung? Was löst Social Media bei Kaufentscheidungen aus? Die Klasse erlebt das in der Simulation, und reflektiert dann aus pädagogischer Perspektive: Wie würde man das mit Jugendlichen besprechen?',
+          was: 'Wie beeinflusst Werbung in sozialen Medien den Einkauf? Die Klasse bespricht die Simulation aus pädagogischer Sicht.',
           zeitMinuten: 20,
         },
         {
           schritt: 'Methodenwerkzeug: Finanzbildung mit Kindern',
-          was: 'Skills-UP! zeigt einfache Methoden, wie man mit Kindern über Geld spricht. Rollenspiele, Geschichten, Alltagssituationen. Die Klasse erprobt diese Methoden direkt im Unterricht.',
+          was: 'Die Jugendlichen erklären Kindern den Umgang mit Geld in Rollenspielen und Geschichten.',
           zeitMinuten: 15,
         },
         {
           schritt: 'Fallarbeit: Familie mit Geldproblemen',
-          was: 'Ein Fallbeispiel aus dem Berufsalltag: Eine Familie kommt zur Beratung, Geldprobleme spielen eine Rolle. Wie reagierst du? Die Klasse erarbeitet in Gruppen Gesprächsstrategien.',
+          was: 'In Gruppen bereiten sie ein Beratungsgespräch mit einer Familie vor, die Geldsorgen hat.',
           zeitMinuten: 5,
         },
       ]}
@@ -100,22 +100,22 @@ export default function BafepPage() {
       features={[
         {
           titel: 'Reflexions-Module',
-          nutzenfuerLehrer: 'Skills-UP! bietet strukturierte Reflexionsaufgaben: eigene Geldbiografie, finanzielle Überzeugungen, Konsumgewohnheiten. Das ist ideal für Persönlichkeitsbildungs-Stunden, du musst die Fragen nicht selbst entwickeln.',
+          nutzenfuerLehrer: 'Fertige Fragen helfen der Klasse, eigene Erfahrungen mit Geld und Kaufgewohnheiten zu reflektieren.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>,
         },
         {
           titel: 'Pädagogisches Methodenmodul',
-          nutzenfuerLehrer: 'Ein eigener Bereich zeigt, wie man Finanzkompetenz an Kinder und Jugendliche vermittelt, mit einfachen Methoden, Geschichten und Spielen. Das ist Fachdidaktik für einen Bereich, der sonst kaum Materialien hat.',
+          nutzenfuerLehrer: 'Die Klasse erprobt, wie sie Kindern den Umgang mit Geld vermittelt.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>,
         },
         {
-          titel: 'Peer-Videos, echte Gespräche',
-          nutzenfuerLehrer: 'Gleichaltrige sprechen über ihre Erfahrungen mit Geld, Schulden, Konsumdruck, offen und authentisch. Ideal für BAfEP, weil diese Offenheit im pädagogischen Kontext besonders wertvoll ist.',
+          titel: 'Von Gleichaltrigen lernen',
+          nutzenfuerLehrer: 'Videos über Geld und Schulden eröffnen Gespräche über eigene Erfahrungen.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>,
         },
         {
           titel: 'Dashboard für Lernbegleitung',
-          nutzenfuerLehrer: 'Du siehst, wo die Jugendlichen stehen, inhaltlich und persönlich. Das ist in einem Ausbildungskontext wichtig: Du erkennst früh, wenn jemand Unsicherheiten hat, die später in den Beruf mitwandern.',
+          nutzenfuerLehrer: 'Sie erkennen, welche Themen die angehenden Fachkräfte noch verunsichern.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>,
         },
       ]}
