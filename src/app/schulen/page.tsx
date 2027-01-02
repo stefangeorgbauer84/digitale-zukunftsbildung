@@ -33,7 +33,7 @@ const schultypen = [
     gradient: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 60%, #6b4db0 100%)',
     schulstufen: '9.–12. Schulstufe',
     fokus: 'Allgemeinbildung & Persönlichkeit',
-    teaser: 'Finanzielle Selbstständigkeit, Konsumreflexion und Vorbereitung auf Studium, Beruf und eigenes Leben.',
+    teaser: 'Das erste eigene Budget fürs Studium planen.',
     highlights: ['Budgetplanung', 'Konsumverhalten', 'Sparziele', 'Krypto-Mythen'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -51,7 +51,7 @@ const schultypen = [
     gradient: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 60%, #6b4db0 100%)',
     schulstufen: '9.–13. Schulstufe',
     fokus: 'Wirtschaft & persönliche Finanzen',
-    teaser: 'Betriebswirtschaftliche Inhalte als persönliche Finanzbildung erleben, vom Lohnzettel bis zum Haushaltsbudget.',
+    teaser: 'Mit dem Nettolohn ein Haushaltsbudget erstellen.',
     highlights: ['Lohnabrechnung', 'Haushaltsbudget', 'Investieren', 'Schuldenprävention'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -71,7 +71,7 @@ const schultypen = [
     gradient: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 60%, #6b4db0 100%)',
     schulstufen: '9.–13. Schulstufe',
     fokus: 'Technik & Berufseinstieg',
-    teaser: 'Technische Karrierechancen finanziell klug nutzen, von der Gehaltsverhandlung bis zum Vermögensaufbau.',
+    teaser: 'Das Einstiegsgehalt verhandeln und Rücklagen planen.',
     highlights: ['Gehaltsverhandlung', 'Sparen & Investieren', 'Digitale Finanztools', 'Versicherungen'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -88,7 +88,7 @@ const schultypen = [
     gradient: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 60%, #6b4db0 100%)',
     schulstufen: '9.–13. Schulstufe',
     fokus: 'Alltag, Konsum & Lebensführung',
-    teaser: 'Finanzbildung trifft Alltag: Konsum, Haushalt, nachhaltige Lebensführung und bewusste Geldentscheidungen.',
+    teaser: 'Beim Einkauf Preise und Nachhaltigkeit vergleichen.',
     highlights: ['Konsum & Haushalt', 'Nachhaltig wirtschaften', 'Schuldenfallen', 'Sparziele'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -106,7 +106,7 @@ const schultypen = [
     gradient: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 60%, #6b4db0 100%)',
     schulstufen: '9.–13. Schulstufe',
     fokus: 'Pädagogik & Wissen weitergeben',
-    teaser: 'Eigene Finanzkompetenz stärken und Finanzbildung weitergeben, in Schule, Familie und Beruf.',
+    teaser: 'Mit Kindern über Geld sprechen.',
     highlights: ['Geldbiografie', 'Konsumdruck', 'Pädagogische Methoden', 'Soziale Folgen'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -126,7 +126,7 @@ const schultypen = [
     gradient: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 60%, #6b4db0 100%)',
     schulstufen: '9. Schulstufe',
     fokus: 'Berufsorientierung & Übergang',
-    teaser: 'An der Schwelle zwischen Schule und Beruf: erstes Einkommen verstehen, Konsumfallen erkennen, Ziele setzen.',
+    teaser: 'Das erste Lehrlingseinkommen einteilen.',
     highlights: ['Erstes Einkommen', 'Berufsorientierung', 'Konsumfallen', 'Sparziele'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -144,7 +144,7 @@ const schultypen = [
     gradient: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 60%, #6b4db0 100%)',
     schulstufen: '9.–13. Schulstufe',
     fokus: 'Saisoneinkommen & Selbstständigkeit',
-    teaser: 'Betriebswirtschaftliches Denken aufs eigene Leben übertragen: schwankendes Saisoneinkommen, Trinkgeld und der Weg zum eigenen Betrieb.',
+    teaser: 'Trinkgeld und Saisonlohn für ruhigere Monate einplanen.',
     highlights: ['Saisoneinkommen', 'Trinkgeld', 'Rücklagen bilden', 'Selbstständigkeit'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -163,7 +163,7 @@ const schultypen = [
     gradient: 'linear-gradient(135deg, #2d1b69 0%, #4a2d8a 60%, #6b4db0 100%)',
     schulstufen: 'Lehre / 9.–12. Schulstufe',
     fokus: 'Reale Geldentscheidungen',
-    teaser: 'Lehrlinge stehen mitten im Finanzleben. Skills-UP! begleitet sie beim Umgang mit Einkommen, Verträgen und echten Entscheidungen.',
+    teaser: 'Raten prüfen und einen Notgroschen aufbauen.',
     highlights: ['Lehrlingseinkommen', 'Ratenkauf', 'Notgroschen', 'Schuldenprävention'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -256,10 +256,10 @@ export default function SchulenUebersicht() {
             <span className="text-[#e4d4ff]">jede Schulform in Österreich.</span>
           </h1>
           <p className="text-white/85 font-body text-xl max-w-2xl mx-auto mb-6 leading-relaxed">
-            Skills-UP! unterstützt Schulen dabei, Jugendliche ab 15 Jahren auf reale Finanzentscheidungen vorzubereiten. Praxisnah, digital und sofort einsetzbar.
+            Mit Skills-UP! üben Jugendliche ab 15 Jahren, ihr Geld einzuteilen.
           </p>
           <p className="text-white/80 font-body text-base max-w-xl mx-auto mb-12">
-            Ob AHS, HAK, HTL, HLW, BAfEP, BASOP, Tourismusschule, PTS oder Berufsschule, für jede Zielgruppe gibt es passende Inhalte.
+            Die Aufgaben passen zum Alltag der jeweiligen Schulform.
           </p>
 
           {/* Quick jump chips */}
@@ -286,10 +286,10 @@ export default function SchulenUebersicht() {
           <div className="text-center mb-14">
             <p className="text-xs font-body font-700 uppercase tracking-widest mb-3" style={{ color: '#6b4db0' }}>Zielgruppen</p>
             <h2 className="font-heading text-4xl font-bold mb-4" style={{ color: '#1a1040' }}>
-              Wähle deinen Schultyp.
+              Wählen Sie Ihren Schultyp.
             </h2>
             <p className="font-body text-text-muted text-lg max-w-xl mx-auto">
-              Jede Schulform hat eigene Schwerpunkte. Hier findest du, was Skills-UP! konkret für deine Schule bedeutet.
+              Entdecken Sie passende Unterrichtsbeispiele und Lehrplanbezüge.
             </p>
           </div>
 
@@ -371,7 +371,7 @@ export default function SchulenUebersicht() {
               Warum die 9. bis 12. Schulstufe entscheidend ist.
             </h2>
             <p className="font-body text-text-muted max-w-xl mx-auto">
-              Ab etwa 15 Jahren verändert sich die Lebensrealität junger Menschen grundlegend. Sie treffen zunehmend eigene finanzielle Entscheidungen.
+              Ab etwa 15 Jahren entscheiden Jugendliche zunehmend selbst über ihr Geld.
             </p>
           </div>
 
@@ -454,7 +454,7 @@ export default function SchulenUebersicht() {
               Was hat die Schule davon?
             </h2>
             <p className="font-body text-text-muted text-lg max-w-2xl mx-auto">
-              Drei Gründe, warum sich Skills-UP! für die Schule als Ganzes rechnet: nicht nur für die einzelne Klasse.
+              Drei Vorteile für Ihre Schule.
             </p>
           </div>
 
@@ -504,7 +504,7 @@ export default function SchulenUebersicht() {
       </section>
 
       {/* Vorstellungsvideos */}
-      <WillkommenVideos anrede="du" />
+      <WillkommenVideos anrede="sie" />
 
       {/* IT & DSGVO: FAQ für die Schul-IT */}
       <section className="py-20 bg-gray-50">
@@ -520,7 +520,7 @@ export default function SchulenUebersicht() {
               Antworten für die Schul-IT.
             </h2>
             <p className="font-body text-text-muted text-lg max-w-xl mx-auto">
-              Die Fragen, die das IT-Kustodiat und die Direktionen vor der Freigabe stellen: hier vorab beantwortet.
+              Antworten für IT-Verantwortliche und Schulleitungen.
             </p>
           </div>
           <ItDsgvoFaq />

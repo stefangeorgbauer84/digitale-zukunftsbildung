@@ -40,28 +40,28 @@ export default function HtlPage() {
       schulstufen="9.–13. Schulstufe"
       lehrplanFach="ITPR · Allgemeinbildung · Projektunterricht · Klassenvorstand"
       icon={icon}
-      lehrerProblem="Nach der HTL kriegen meine Jugendlichen 3.500 € brutto, und viele wissen nicht, was das bedeutet. Nicht was übrig bleibt, nicht wie sie damit bauen."
-      intro="Wer die HTL abschließt, startet in technische Berufe mit überdurchschnittlichen Gehältern, oft direkt nach der Matura. Skills-UP! bereitet die Jugendlichen darauf vor, diesen Vorteil finanziell klug zu nutzen: klar strukturiert, datenbasiert und ohne Finanzmärchen."
+      lehrerProblem="Was kann ich mir nach der HTL leisten?"
+      intro="Die Klasse rechnet das erste Berufsjahr durch. Neben Wohnung und Auto berücksichtigt sie Rücklagen und prüft die Risiken von Geldanlagen."
       lehrplan={['htl'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Einstieg: Gehaltscheck',
-          was: '"Du fängst nach der HTL an, 3.400 € brutto. Was bleibt dir?". Die Jugendlichen schätzen zuerst selbst. Dann öffnen sie die Simulation. Die Unterschiede zu den eigenen Schätzungen lösen sofort Diskussionen aus.',
+          was: 'Wie viel bleibt von 3.400 € brutto? Die Jugendlichen vergleichen ihre Schätzung mit der Simulation.',
           zeitMinuten: 10,
         },
         {
           schritt: 'Simulation Berufseinstieg',
-          was: 'Die App führt die Jugendlichen durch ein vollständiges Einstiegsjahr: Gehalt, Wohnung, Auto, Versicherungen, Notgroschen, Altersvorsorge. Finanzwissen brauchst du dafür keines, die App erklärt alles.',
+          was: 'Sie kalkulieren Wohnung, Auto, Versicherungen, Notgroschen und Altersvorsorge für das erste Berufsjahr.',
           zeitMinuten: 20,
         },
         {
           schritt: 'Krypto und Spekulation',
-          was: 'Ein eigenes Modul zu Krypto-Versprechen und schnellen Gewinnen, besonders relevant für technikbegeisterte Jugendliche an der HTL. Die Simulation zeigt realistische Szenarien ohne Panikmache.',
+          was: 'Die Klasse prüft in der Simulation, wie realistisch schnelle Gewinne mit Kryptowährungen sind.',
           zeitMinuten: 15,
         },
         {
           schritt: 'Finanzplan präsentieren',
-          was: 'Optional: Die Jugendlichen präsentieren ihren persönlichen Finanzplan in Kurzform. Das trainiert Präsentationskompetenz und gibt dir einen direkten Einblick ins Verständnis, ohne schriftliche Prüfung.',
+          was: 'Wer möchte, stellt den eigenen Finanzplan kurz vor und begründet die Entscheidungen.',
           zeitMinuten: 5,
         },
       ]}
@@ -74,7 +74,7 @@ export default function HtlPage() {
         { titel: 'Risiko & Krisen', lernziel: 'Notgroschen aufbauen (3 Monatsgehälter), Eskalationskette von Verzug bis Pfändung kennen. Krisenbudget für den Ernstfall erstellen.', level: 'Einstieg', kategorie: 'Krisenmanagement', icon: chartIcon },
       ]}
       simulationen={[
-        { titel: 'Gehaltsverhandlung', untertitel: 'Marktwert recherchieren, KV-Grenzen kennen, Argumente formulieren, dein Gehalt nach der HTL ist verhandelbar.', dauer: '15–20 Min', icon: moneyIcon },
+        { titel: 'Gehaltsverhandlung', untertitel: 'Marktwert recherchieren, KV-Grenzen kennen, Argumente formulieren, das Einstiegsgehalt verhandeln.', dauer: '15–20 Min', icon: moneyIcon },
         { titel: 'Aktienmarkt-Langläufer', untertitel: 'Simulation eines 20-Jahres-Portfolios: ETF-Sparplan, Zinseszins und Marktvolatilität hautnah erleben.', dauer: '25–35 Min', icon: chartIcon },
         { titel: 'Krypto-Handel', untertitel: 'Bitcoin/ETH kaufen und verkaufen, Wallet-Verwaltung, Portfoliorisiko einschätzen. MiCA-Regulierung und FMA-Warnliste kennenlernen.', dauer: '30–45 Min', icon: starIcon },
         { titel: 'Auto-Kauf-Kalkulator', untertitel: 'Gesamtkosten eines Fahrzeugs berechnen: Kaufpreis, Versicherung, Steuer, Service, Wertverlust. Kauf vs. Leasing vs. Kredit.', dauer: '15–20 Min', icon: carIcon },
@@ -98,22 +98,22 @@ export default function HtlPage() {
       features={[
         {
           titel: 'Berufseinstieg-Simulation',
-          nutzenfuerLehrer: 'Die Jugendlichen erleben virtuell ihr erstes Berufsjahr. Gehalt, Miete, Ausgaben, unerwartete Kosten. Das ist realistischer als jedes Fallbeispiel aus dem Lehrbuch, und du hast es in 2 Minuten gestartet.',
+          nutzenfuerLehrer: 'In zwei Minuten starten Sie die Simulation zum ersten Berufsjahr mit Miete und unerwarteten Kosten.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>,
         },
         {
           titel: 'Krypto & Spekulations-Modul',
-          nutzenfuerLehrer: 'Gerade Jugendliche an der HTL interessieren sich für Blockchain, Krypto und Tech-Investments. Das Modul behandelt das sachlich. Chancen, Risiken, Fakten. Vorwissen zu Krypto brauchst du keines.',
+          nutzenfuerLehrer: 'Die Klasse prüft Chancen und Risiken von Kryptowährungen. Sie brauchen dafür kein Vorwissen.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>,
         },
         {
           titel: 'Datenbasiertes Lerndesign',
-          nutzenfuerLehrer: 'An der HTL zählen Logik und Daten. Skills-UP! arbeitet mit realen Zahlen, echten Szenarien und messbaren Ergebnissen, kein Motivationsgeschwätz, keine leeren Versprechen.',
+          nutzenfuerLehrer: 'Die Klasse begründet finanzielle Entscheidungen mit Zahlen.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
         },
         {
           titel: 'Selbstständige Module',
-          nutzenfuerLehrer: 'Die Jugendlichen arbeiten eigenständig und im eigenen Tempo. Das passt perfekt zu technischen Schulen, wo Selbstorganisation ohnehin ein Ziel ist, und spart dir Moderationszeit.',
+          nutzenfuerLehrer: 'Die Jugendlichen bearbeiten die Aufgaben selbstständig im eigenen Tempo.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
         },
       ]}

@@ -231,7 +231,7 @@ export default function SchulPage({
                   { text: '0 Minuten Vorbereitung pro Einheit', detail: 'Fertige Module, Aufgaben und Simulationen. Alles startklar.' },
                   { text: 'Klassen-Dashboard live im Blick', detail: 'Wer ist wo? Wer braucht Unterstützung? Ein Klick genügt.' },
                   { text: 'Passt in bestehende Stunden', detail: lehrplanFach + '. Kein Extra-Fach nötig.' },
-                  { text: 'Jugendliche machen freiwillig weiter', detail: 'Gamification und Peer-Videos erzeugen echte Eigenmotivation.' },
+                  { text: 'Jugendliche machen freiwillig weiter', detail: 'Quizfragen und Videos von Gleichaltrigen regen zum Üben an.' },
                   { text: 'DSGVO-konform, kein IT-Aufwand', detail: 'Kein Antrag, keine Installation, kein Elternbrief zur Datenweitergabe.' },
                 ].map((item) => (
                   <li key={item.text} className="flex items-start gap-3">
@@ -265,14 +265,14 @@ export default function SchulPage({
       {/* ── Video 16.1: Willkommen für Lehrkräfte ───────────── */}
       <BunnyVideoSektion
         eyebrow="Für Lehrkräfte"
-        headline="So funktioniert Skills-UP! in deiner Klasse."
-        lead="Kein Installationsaufwand, kein Vorbereitungsaufwand: einfach einloggen und loslegen. Hier siehst du, wie es geht."
+        headline="So funktioniert Skills-UP! in Ihrer Klasse."
+        lead="Im Video sehen Sie, wie Sie mit der Klasse starten."
         variante="hell"
         videos={[{
           guid: 'a214e3cf-15b9-4aa2-979b-7b84d18ded51',
           badge: 'Für Lehrkräfte',
           titel: 'Willkommen bei Skills-UP!',
-          beschreibung: '15 Module, fix und fertig, flexibel über das ganze Jahr. Dazu didaktische Materialien und Simulationen für deine Klasse.',
+          beschreibung: '15 Module, Unterrichtsmaterialien und Simulationen für Ihre Klasse.',
           sekunden: 23,
           akzent: '#4a2d8a',
           poster: '/willkommen/lehrkraft.jpg',
@@ -355,7 +355,7 @@ export default function SchulPage({
                 </div>
                 <div>
                   <p className="font-heading font-700 text-white text-lg leading-tight">Uns kontaktieren für ein individuelles Angebot</p>
-                  <p className="font-body text-white/80 text-sm mt-0.5">Kein Marktplatz · Direkte Absprache · Individuell auf eure Schule zugeschnitten</p>
+                  <p className="font-body text-white/80 text-sm mt-0.5">Kein Marktplatz · Direkte Absprache · Individuell auf Ihre Schule zugeschnitten</p>
                 </div>
               </div>
               <span className="shrink-0 inline-flex items-center gap-2 font-body font-700 text-sm px-6 py-3 rounded-xl btn-gold">
@@ -394,10 +394,10 @@ export default function SchulPage({
           <div className="text-center mb-12">
             <p className="text-xs font-body font-700 uppercase tracking-widest mb-2" style={{ color: farbe }}>Praxisbeispiel</p>
             <h2 className="font-heading text-3xl md:text-4xl font-bold mb-3" style={{ color: '#1a1040' }}>
-              Eine echte Unterrichtseinheit mit Skills-UP!.
+              Eine Unterrichtsstunde mit Skills-UP!
             </h2>
             <p className="font-body text-text-muted max-w-lg mx-auto">
-              So sieht eine typische Unterrichtsstunde aus. Gesamtdauer: {totalMinuten} Minuten. Deine Vorbereitung: 0 Minuten.
+              {totalMinuten} Minuten Unterricht ohne Vorbereitung.
             </p>
           </div>
 
@@ -435,11 +435,11 @@ export default function SchulPage({
           <div className="text-center mb-14">
             <p className="text-xs font-body font-700 uppercase tracking-widest mb-3" style={{ color: farbe }}>Für Lehrkräfte gemacht</p>
             <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4" style={{ color: '#1a1040' }}>
-              Alles, was du brauchst.<br />
-              <span style={{ color: farbe }}>Nichts, was du nicht brauchst.</span>
+              Ihre Materialien<br />
+              <span style={{ color: farbe }}>für den Unterricht.</span>
             </h2>
             <p className="font-body text-text-muted text-lg max-w-xl mx-auto">
-              Skills-UP! ist so gebaut, dass du in wenigen Minuten startklar bist. Ohne Schulung, ohne IT-Ticket, ohne Vorbereitung.
+              Melden Sie sich an und wählen Sie ein Thema.
             </p>
           </div>
 
@@ -455,7 +455,7 @@ export default function SchulPage({
               <div>
                 <p className="font-heading font-700 text-base mb-2" style={{ color: '#1a1040' }}>15 fertige Module</p>
                 <p className="font-body text-sm text-text-muted leading-relaxed">
-                  Jedes Modul ist eine komplett ausgearbeitete Unterrichtseinheit: Lernziele, Aufgaben, Reflexionsfragen und Hinweise für Lehrkräfte sind dabei. Ein Modul je Thema, passend für eine Unterrichtsstunde.
+                  Jedes Modul enthält Lernziele, Aufgaben, Reflexionsfragen und Hinweise für eine Unterrichtsstunde.
                 </p>
               </div>
               <ul className="space-y-1.5 mt-auto">
@@ -478,7 +478,7 @@ export default function SchulPage({
               <div>
                 <p className="font-heading font-700 text-base mb-2" style={{ color: '#1a1040' }}>17 Simulationen</p>
                 <p className="font-body text-sm text-text-muted leading-relaxed">
-                  Jugendliche erleben echte Finanzentscheidungen in sicherer Umgebung: vom Gehaltszettel lesen bis zur Gehaltsverhandlung. Du startest die Simulation, der Rest läuft von allein.
+                  Jugendliche lesen Gehaltszettel und üben, ihr Gehalt zu verhandeln.
                 </p>
               </div>
               <ul className="space-y-1.5 mt-auto">
@@ -501,7 +501,7 @@ export default function SchulPage({
               <div>
                 <p className="font-heading font-700 text-base mb-2" style={{ color: '#1a1040' }}>Automatische Quizze</p>
                 <p className="font-body text-sm text-text-muted leading-relaxed">
-                  Nach jedem Modul folgt ein kurzes Quiz, automatisch ausgewertet, ohne Korrektur durch dich. Du siehst sofort, wer was verstanden hat, ohne einen einzigen Test einzusammeln.
+                  Nach jedem Modul zeigt ein automatisch ausgewertetes Quiz, was die Klasse verstanden hat.
                 </p>
               </div>
               <ul className="space-y-1.5 mt-auto">
@@ -528,7 +528,7 @@ export default function SchulPage({
                 <span className="inline-block text-xs font-body font-700 px-2.5 py-1 rounded-full mb-3 text-white" style={{ background: farbe }}>Analytics-Dashboard</span>
                 <p className="font-heading font-700 text-lg mb-2" style={{ color: '#1a1040' }}>Lernfortschritt auf einen Blick.</p>
                 <p className="font-body text-sm text-text-muted leading-relaxed mb-4">
-                  Dein Dashboard zeigt dir den Lernfortschritt deiner ganzen Klasse, Person für Person, in Echtzeit. Welches Modul wurde abgeschlossen? Welches Quiz hat wer nicht bestanden? Einfach öffnen und sehen, ohne Excel, ohne Rückfragen.
+                  Sie sehen live, wer welche Module und Quizfragen abgeschlossen hat.
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   {[
@@ -556,9 +556,9 @@ export default function SchulPage({
                   </svg>
                 </div>
                 <div>
-                  <p className="font-heading font-700 text-base text-white mb-1">Setup in unter 5 Minuten</p>
+                  <p className="font-heading font-700 text-base text-white mb-1">Start in unter 5 Minuten</p>
                   <p className="font-body text-sm text-white/65 leading-relaxed">
-                    Kein IT-Ticket, keine Installation, kein Antrag. Du meldest deine Klasse an, schickst den Link. Am nächsten Tag kann der erste Unterricht starten. Wirklich.
+                    Melden Sie die Klasse an und teilen Sie den Link. Eine Installation entfällt.
                   </p>
                   <div className="flex flex-wrap gap-2 mt-3">
                     {['Browser öffnen', 'Klasse anlegen', 'Loslegen'].map((s, i) => (
@@ -583,7 +583,7 @@ export default function SchulPage({
                 <div>
                   <p className="font-heading font-700 text-base text-white mb-1">Persönlicher Support, immer erreichbar</p>
                   <p className="font-body text-sm text-white/65 leading-relaxed">
-                    Fragen zur Lehrplanintegration, zum Rollout oder zu einem bestimmten Modul? Du bekommst eine Antwort von einem Menschen, innerhalb von 24 Stunden. Kein Helpdesk-Ticket, kein Chatbot.
+                    Bei Fragen zum Lehrplan oder zu Modulen erhalten Sie innerhalb von 24 Stunden eine persönliche Antwort.
                   </p>
                   <a href="#kontakt" className="inline-flex items-center gap-1.5 mt-3 text-xs font-body font-700 transition-colors hover:opacity-80" style={{ color: '#9b7ed4' }}>
                     Jetzt anfragen
@@ -605,7 +605,7 @@ export default function SchulPage({
               Module &amp; Simulationen für {name}
             </h2>
             <p className="font-body text-text-muted text-sm max-w-md mx-auto">
-              Alle Inhalte sind fertig aufbereitet: Lernmodule mit Quiz, Checklisten und Reflexion, dazu interaktive Simulationen mit österreichischen Alltagsszenarien.
+              Zu den Modulen gehören Quizfragen, Checklisten und Aufgaben zum Nachdenken.
             </p>
           </div>
 
@@ -638,7 +638,7 @@ export default function SchulPage({
           {/* Simulationen */}
           <div>
             <p className="font-heading font-700 text-sm uppercase tracking-widest mb-5" style={{ color: farbe }}>
-              Interaktive Simulationen mit österreichischen Alltagsszenarien
+              Alltagssituationen in Österreich
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               {simulationen.map((s) => (
@@ -819,11 +819,11 @@ export default function SchulPage({
                 Lernpfad
               </span>
               <h2 className="font-heading text-3xl md:text-4xl font-bold mb-3" style={{ color: '#1a1040' }}>
-                Von Null zum Finanzprofi.<br />
-                <span style={{ color: farbe }}>In deinem eigenen Tempo.</span>
+                Schritt für Schritt<br />
+                <span style={{ color: farbe }}>im eigenen Tempo.</span>
               </h2>
               <p className="font-body text-text-muted text-lg max-w-xl mx-auto">
-                Jugendliche starten dort, wo sie stehen, und arbeiten sich Schritt für Schritt vor. Jede Stufe baut auf der vorherigen auf.
+                Die Stufen bauen aufeinander auf.
               </p>
             </div>
 
@@ -947,7 +947,7 @@ export default function SchulPage({
             <h2 className="font-heading text-3xl md:text-4xl font-bold" style={{ color: '#1a1040' }}>
               Kein Aufwand. Mehr Wirkung im Unterricht.
             </h2>
-            <p className="font-body text-text-muted text-sm mt-2 max-w-md mx-auto">Alles, was du brauchst, ist bereits fertig. Du bringst die Klasse mit.</p>
+            <p className="font-body text-text-muted text-sm mt-2 max-w-md mx-auto">Wählen Sie, was zu Ihrer Klasse passt.</p>
           </div>
           <Wischreihe name="Vorteile für Lehrkräfte" className="grid md:grid-cols-2 gap-6">
             {features.map((f) => (
@@ -982,7 +982,7 @@ export default function SchulPage({
               <span style={{ color: farbe }}>Ohne Kompromisse.</span>
             </h2>
             <p className="font-body text-text-muted text-lg max-w-xl mx-auto">
-              Skills-UP! wurde so entwickelt, dass alle drei Gruppen profitieren: Jugendliche, Lehrkräfte und die Schule als Institution.
+              So nutzen Klasse, Lehrkräfte und Schule das Programm.
             </p>
           </div>
 
@@ -1003,12 +1003,12 @@ export default function SchulPage({
               <div className="p-6 bg-white">
                 <ul className="space-y-4">
                   {[
-                    { titel: 'Eigenes Tempo', text: 'Ein Modul je Thema: du entscheidest, wann du wie viel lernst.' },
+                    { titel: 'Eigenes Tempo', text: 'Die Jugendlichen wählen ihr Lerntempo.' },
                     { titel: 'Echte Szenarien', text: 'Nur österreichische Zahlen, Gesetze und Alltagssituationen, keine Theorie aus dem Lehrbuch.' },
                     { titel: 'Sicher scheitern', text: 'Fehler machen ohne echtes Geld zu riskieren. Die Simulation zeigt, was im echten Leben passiert wäre.' },
-                    { titel: 'Sofort sichtbarer Fortschritt', text: 'Nach jedem Quiz siehst du direkt, was du kannst und was noch fehlt.' },
-                    { titel: 'Zertifikat', text: 'Nach Abschluss bekommst du ein Zertifikat: für Lebenslauf, Portfolio und Bewerbung.' },
-                    { titel: 'Freiwillig weitermachen', text: 'Gamification und Peer-Videos machen Weitermachen attraktiver als Aufhören.' },
+                    { titel: 'Sofort sichtbarer Fortschritt', text: 'Quizfragen zeigen, wo noch Übung fehlt.' },
+                    { titel: 'Zertifikat', text: 'Der Abschluss zählt fürs Portfolio und die Bewerbung.' },
+                    { titel: 'Freiwillig weitermachen', text: 'Nach dem Video können Jugendliche weitere Quizfragen lösen.' },
                   ].map((v) => (
                     <li key={v.titel} className="flex items-start gap-3">
                       <div className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center mt-0.5" style={{ background: `${farbe}18` }}>
@@ -1048,10 +1048,10 @@ export default function SchulPage({
                   {[
                     { titel: '0 Minuten Vorbereitung', text: 'Jedes Modul ist vollständig ausgearbeitet: Lernziele, Aufgaben, Reflexionsfragen und Hinweise für Lehrkräfte inklusive.' },
                     { titel: 'Kein IT-Aufwand', text: 'Kein Ticket, keine Installation, kein Elternbrief. Klasse anmelden, Link schicken, fertig.' },
-                    { titel: 'Live-Dashboard', text: 'Du siehst auf einen Blick, wer wo steht, welche Themen Probleme machen und wer Unterstützung braucht.' },
+                    { titel: 'Live-Dashboard', text: 'Sie erkennen, wer Unterstützung braucht.' },
                     { titel: 'Keine Korrektur', text: 'Quizze werden automatisch ausgewertet. Kein einziger Test zum Einsammeln oder Korrigieren.' },
                     { titel: 'Lernziele & Lehrplanbezug', text: 'Jedes Modul hat klare, messbare Lernziele: für Schulberichte, Elterngespräche und den Lehrplannachweis.' },
-                    { titel: 'Persönlicher Support', text: 'Bei Fragen erreichst du einen Menschen, innerhalb von 24 Stunden, kein Chatbot.' },
+                    { titel: 'Persönlicher Support', text: 'Sie erhalten innerhalb von 24 Stunden eine persönliche Antwort.' },
                   ].map((v) => (
                     <li key={v.titel} className="flex items-start gap-3">
                       <div className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center mt-0.5" style={{ background: `${farbe}18` }}>
@@ -1087,7 +1087,7 @@ export default function SchulPage({
                   {[
                     { titel: 'DSGVO-konform', text: 'Entwickelt in Österreich, Daten bleiben in der EU. Kein Datenschutz-Risiko für die Schule.' },
                     { titel: 'Offiziell geprüft', text: 'Gütesiegel für digitale Qualitäts-Lern-Apps, Teil der nationalen Finanzbildungsstrategie.' },
-                    { titel: 'Ausgezeichnet', text: 'Top-3 Projekt der MEGA Bildungsmillion 2025, unter hunderten Einreichungen österreichweit.' },
+                    { titel: 'Ausgezeichnet', text: 'Top 3 der MEGA Bildungsmillion 2025.' },
                     { titel: 'Kein Extra-Fach', text: 'Skills-UP! ergänzt bestehende Stunden, braucht keine eigene Stunde im Stundenplan.' },
                     { titel: 'Nachweisbare Wirkung', text: 'Zertifikate für Jugendliche, Dashboard-Auswertungen für die Schule, alles dokumentierbar.' },
                     { titel: 'Skalierbar', text: 'Ob eine Klasse oder der ganze Jahrgang: Setup-Aufwand bleibt gleich, egal wie viele mitmachen.' },
@@ -1137,7 +1137,7 @@ export default function SchulPage({
                 <ul className="space-y-3">
                   {[
                     'Simulation startet, Jugendliche rechnen selbst',
-                    'Engagement durch Peer-Videos und Gamification',
+                    'Von Gleichaltrigen lernen und Punkte sammeln',
                     '15 messbare Lernziele + Lehrplanbezug bereits dokumentiert',
                     'Zertifikat für Jugendliche als sichtbares Ergebnis',
                     'Dashboard zeigt live, wer was wirklich gelernt hat',
@@ -1196,7 +1196,7 @@ export default function SchulPage({
               </div>
               <div>
                 <span className="inline-block text-xs font-body font-700 px-3 py-1 rounded-full mb-2" style={{ background: '#4a2d8a', color: '#fff' }}>Qualitätszertifiziert</span>
-                <p className="font-body text-sm text-text-muted leading-relaxed">Gütesiegel für digitale Qualitäts-Lern-Apps. Geprüft nach pädagogischen und technischen Qualitätskriterien.</p>
+                <p className="font-body text-sm text-text-muted leading-relaxed">Gütesiegel Lern-Apps – pädagogisch und technisch geprüft.</p>
               </div>
             </div>
             <div className="bg-white rounded-3xl p-6 flex flex-col items-center text-center gap-4 shadow-card hover:shadow-card-hover transition-all">
@@ -1205,7 +1205,7 @@ export default function SchulPage({
               </div>
               <div>
                 <span className="inline-block text-xs font-body font-700 px-3 py-1 rounded-full mb-2" style={{ background: '#1E6B5B', color: '#fff' }}>Bundesministerium</span>
-                <p className="font-body text-sm text-text-muted leading-relaxed">Teil der Nationalen Finanzbildungsstrategie der österreichischen Bundesregierung.</p>
+                <p className="font-body text-sm text-text-muted leading-relaxed">Teil der Nationalen Finanzbildungsstrategie Österreichs.</p>
               </div>
             </div>
             <div className="bg-white rounded-3xl p-6 flex flex-col items-center text-center gap-4 shadow-card hover:shadow-card-hover transition-all">
@@ -1214,7 +1214,7 @@ export default function SchulPage({
               </div>
               <div>
                 <span className="inline-block text-xs font-body font-700 px-3 py-1 rounded-full mb-2" style={{ background: '#A84E12', color: '#fff' }}>Top-3 Österreich</span>
-                <p className="font-body text-sm text-text-muted leading-relaxed">Top-3 Projekt der MEGA Bildungsmillion 2025, unter hunderten Einreichungen österreichweit.</p>
+                <p className="font-body text-sm text-text-muted leading-relaxed">MEGA Bildungsmillion 2025</p>
               </div>
             </div>
           </div>
@@ -1240,7 +1240,7 @@ export default function SchulPage({
                 <span className="text-white/80 text-xs font-body">MEGA Bildungsmillion 2025</span>
               </div>
               <p className="font-heading text-white text-xl md:text-2xl font-bold leading-snug max-w-xl">
-                Skills-UP! überzeugt die Jury: Top-3 unter hunderten Bildungsprojekten österreichweit.
+                Das Team bei der Preisverleihung.
               </p>
             </div>
           </div>
@@ -1387,15 +1387,15 @@ export default function SchulPage({
         </div>
       </section>
 
-      {/* ── Video 16.3: Für deine Klasse ────────────────────── */}
+      {/* ── Video 16.3: Für Ihre Klasse ────────────────────── */}
       <BunnyVideoSektion
-        eyebrow="Für deine Klasse"
+        eyebrow="Für Ihre Klasse"
         headline="Was Jugendliche über Skills-UP! sagen."
         lead="Echte Stimmen, echte Reaktionen, so erlebt die Klasse Skills-UP!."
         variante="dunkel"
         videos={[{
           guid: '1c0ebf68-0799-42f2-a324-cbbbd936b333',
-          badge: 'Für deine Klasse',
+          badge: 'Für Ihre Klasse',
           titel: 'Skills-UP! aus Sicht der Jugendlichen',
           beschreibung: 'Wie Jugendliche über Skills-UP! und Finanzbildung sprechen.',
           sekunden: 54,
@@ -1413,7 +1413,7 @@ export default function SchulPage({
               Diese Themen deckt Skills-UP! ab.
             </h2>
             <p className="font-body text-text-muted text-sm max-w-md mx-auto">
-              Alle Module sind fertig aufbereitet. Du wählst, welche du wann einsetzen möchtest.
+              Sie bestimmen die Reihenfolge der Module.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
@@ -1447,10 +1447,10 @@ export default function SchulPage({
             </div>
           </div>
           <h2 className="font-heading text-3xl font-bold text-white mb-4">
-            Bereit für Skills-UP! an deiner Schule?
+            Bereit für Skills-UP! an Ihrer Schule?
           </h2>
           <p className="font-body text-white/80 text-lg mb-8 max-w-xl mx-auto">
-            Kein Ausfüllen langer Formulare. Ein kurzes Gespräch reicht, um zu wissen, ob Skills-UP! zu deiner Schule passt.
+            In einem kurzen Gespräch klären wir, was zu Ihrer Schule passt.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             {kontaktStattMarktplatz ? (
@@ -1581,7 +1581,7 @@ export default function SchulPage({
               Skills-UP! für {name} starten?
             </h2>
             <p className="font-body text-white/60 text-base max-w-md mx-auto mb-6">
-              Meld dich direkt bei uns: wir antworten innerhalb von 24 Stunden. Kein Chatbot, kein Helpdesk.
+              Schreiben Sie uns. Wir antworten innerhalb von 24 Stunden.
             </p>
             <a
               href={demoHref}

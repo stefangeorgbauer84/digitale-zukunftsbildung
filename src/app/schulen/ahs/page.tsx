@@ -42,28 +42,28 @@ export default function AhsPage() {
       schulstufen="9.–12. Schulstufe"
       lehrplanFach="GWK · PuG · Wahlpflichtfach · Projektunterricht"
       icon={icon}
-      lehrerProblem="Ich bringe meiner Klasse Demokratie, Geschichte und Wirtschaft bei, aber niemand erklärt den Jugendlichen, wie sie nächsten Monat ihr Geld einteilen sollen."
-      intro="Die AHS bildet hervorragend, aber Finanzkompetenz ist keine Selbstverständlichkeit im Lehrplan. Skills-UP! schließt diese Lücke, ohne dass du ein neues Fach erfinden musst. Die Module passen in GWK, PuG oder als Wahlpflichtfach, du entscheidest."
+      lehrerProblem="Wie teile ich mein erstes Gehalt ein?"
+      intro="Die Klasse plant den Übergang von der Schule ins Studium oder Berufsleben. Dabei wägt sie laufende Kosten und Sparziele ab."
       lehrplan={['ahs', 'ahs-us'].map(kurzfassung)}
       unterrichtsEinheiten={[
         {
           schritt: 'Einstieg mit Simulation',
-          was: 'Du startest die Stunde. Die Jugendlichen öffnen die App und starten direkt eine kurze Simulation. Kein Erklärvideo von dir nötig. Das Szenario heute: "Du bekommst dein erstes Gehalt. Was jetzt?"',
+          was: 'Die Jugendlichen entscheiden in der Simulation, wie sie ihr erstes Gehalt verwenden.',
           zeitMinuten: 10,
         },
         {
           schritt: 'Selbstständige Bearbeitung',
-          was: 'Die Jugendlichen durchlaufen interaktive Module, Quizze und Entscheidungsszenarien. Du gehst durch die Klasse, das Dashboard zeigt dir live, wer wo steht.',
+          was: 'Die Klasse löst Aufgaben und Quizfragen. Sie verfolgen den Fortschritt live.',
           zeitMinuten: 25,
         },
         {
-          schritt: 'Peer-Video und Diskussion',
-          was: 'Ein kurzes Peer-Video zeigt, wie jemand im gleichen Alter dieselbe Entscheidung getroffen hat, und was dabei schiefgelaufen ist. Das löst echte Diskussionen aus, ohne dass du moderieren musst.',
+          schritt: 'Video und Diskussion',
+          was: 'Im Video erzählt eine gleichaltrige Person von einer Fehlentscheidung. Die Klasse diskutiert Alternativen.',
           zeitMinuten: 10,
         },
         {
           schritt: 'Reflexion und Abschluss',
-          was: 'Jede Person in der Klasse beantwortet eine Reflexionsfrage in der App. Du siehst die Antworten im Dashboard, idealer Einstieg für die nächste Stunde.',
+          was: 'Alle beantworten eine Frage in der App. Die Antworten bilden den Einstieg in die nächste Stunde.',
           zeitMinuten: 5,
         },
       ]}
@@ -100,32 +100,32 @@ export default function AhsPage() {
       features={[
         {
           titel: 'Lehrkräfte-Dashboard',
-          nutzenfuerLehrer: 'Du siehst auf einen Blick: Wer hat welches Modul abgeschlossen? Wer ist beim Thema Ratenkauf besonders unsicher? Das Dashboard zeigt Lernfortschritt in Echtzeit, ohne dass du selbst etwas nachverfolgen musst.',
+          nutzenfuerLehrer: 'Sie sehen live, wer Module abgeschlossen hat und wo etwa beim Ratenkauf noch Fragen offen sind.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>,
         },
         {
           titel: 'Fertige Module & Aufgaben',
-          nutzenfuerLehrer: 'Jedes Modul ist komplett fertig: Einstieg, Inhalt, Übungen, Reflexion. Du musst nichts vorbereiten, nichts ausdrucken, nichts erklären. Stunde öffnen, App starten, loslegen.',
+          nutzenfuerLehrer: 'Jedes Modul enthält Einstieg, Übungen und Reflexionsfragen. Sie können ohne Ausdrucke beginnen.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>,
         },
         {
           titel: 'Simulationen',
-          nutzenfuerLehrer: 'Die Jugendlichen treffen echte Entscheidungen in sicherer Umgebung, und erleben die Konsequenzen. Das erzeugt Lernerlebnisse, die du mit Frontalunterricht nicht erreichst. Und du musst dabei nichts erklären.',
+          nutzenfuerLehrer: 'Jugendliche testen Entscheidungen und erleben die Folgen, ohne eigenes Geld zu riskieren.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>,
         },
         {
-          titel: 'Gamification & Punktesystem',
-          nutzenfuerLehrer: 'Die Jugendlichen sammeln Punkte, vergleichen sich mit der Klasse und machen Module freiwillig weiter, auch zuhause. Das ist kein Trick, das ist gutes Lerndesign. Und es spart dir Motivationsarbeit.',
+          titel: 'Punkte sammeln',
+          nutzenfuerLehrer: 'Die Klasse sammelt Punkte und kann zu Hause an den Modulen weiterarbeiten.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
         },
         {
           titel: 'Peer-Videos',
-          nutzenfuerLehrer: 'Gleichaltrige erklären Gleichaltrigen, das funktioniert besser als jede Erklärung von Erwachsenen. Die Videos sind kurz, authentisch und lösen Diskussionen aus. Du moderierst, du erklärst nicht.',
+          nutzenfuerLehrer: 'Kurze Videos von Gleichaltrigen liefern Gesprächsstoff. Sie moderieren die Diskussion.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>,
         },
         {
           titel: 'Zertifikat für Jugendliche',
-          nutzenfuerLehrer: 'Nach Abschluss erhalten die Jugendlichen ein Zertifikat, das motiviert und gibt dir etwas Dokumentierbares für Zeugnisbemerkungen, Portfolios oder Bewerbungsunterlagen.',
+          nutzenfuerLehrer: 'Das Zertifikat dokumentiert den Abschluss für Portfolios oder Bewerbungen.',
           icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>,
         },
       ]}
