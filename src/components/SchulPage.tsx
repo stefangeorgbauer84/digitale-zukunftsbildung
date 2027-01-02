@@ -1254,7 +1254,7 @@ export default function SchulPage({
         </div>
         {/* Screen-reader-only partner list */}
         <ul className="sr-only">
-          {['Hochschule Burgenland','MEGA Bildungsstiftung','Nationale Finanzbildungsstrategie','Gütesiegel Lern-Apps','Ovos','TGW Future Wings','TGW Logistics','Bildungsdirektion Burgenland'].map((n) => <li key={n}>{n}</li>)}
+          {['Hochschule Burgenland','MEGA Bildungsstiftung','Nationale Finanzbildungsstrategie','Gütesiegel Lern-Apps','TGW Future Wings','TGW Logistics','Bildungsdirektion Burgenland'].map((n) => <li key={n}>{n}</li>)}
         </ul>
         <div className="relative marquee-track" aria-hidden="true">
           <div className="flex animate-marquee gap-20 items-center">
@@ -1263,7 +1263,6 @@ export default function SchulPage({
               { src: '/fotos/MEGA%20Bildungsstiftung%20Logo.jpeg', alt: 'MEGA Bildungsstiftung' },
               { src: '/fotos/logo-finanzbildungsstrategie.png', alt: 'Nationale Finanzbildungsstrategie' },
               { src: '/fotos/logo-guetesiegel.png', alt: 'Gütesiegel Lern-Apps', highlight: true },
-              { src: '/fotos/Logo%20Ovos.jpeg', alt: 'Ovos' },
               { src: '/fotos/TGW%20Future%20Wings.png', alt: 'TGW Future Wings' },
               { src: '/fotos/TGW%20Logistics%20Logo.png', alt: 'TGW Logistics' },
               { src: '/fotos/Bildungsdirketion%20Burgenland.jpg', alt: 'Bildungsdirektion Burgenland' },

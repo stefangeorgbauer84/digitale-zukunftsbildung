@@ -190,7 +190,7 @@ export default function BerufsschulePage() {
       faqs={[
         { q: 'Eignet sich Skills-UP! für Berufsschulen mit Blockwochen-Unterricht?', a: 'Besonders gut. In Block-Schulwochen fehlt die Zeit für lange Vorbereitung. Skills-UP! ist sofort startbereit: Modul öffnen, Klasse starten lassen, fertig.' },
         { q: 'Gibt es Inhalte speziell für Lehrlinge?', a: 'Ja. Lohnzettel und Sozialversicherung, Geringfügigkeitsgrenze, Lehrlingsentgelt nach KV, Schuldenprävention und Notgroschen, das sind Module, die gezielt auf die Lebenssituation von Lehrlingen ausgerichtet sind.' },
-        { q: 'Können auch Ausbildungsbetriebe Skills-UP! nutzen?', a: 'Ja. Für Unternehmen mit Lehrlingsprogrammen gibt es ein eigenes Angebot. TGW Logistics und OVOS nutzen Skills-UP! bereits im betrieblichen Lehrlingsprogramm.' },
+        { q: 'Können auch Ausbildungsbetriebe Skills-UP! nutzen?', a: 'Ja. Für Unternehmen mit Lehrlingsprogrammen gibt es ein eigenes Angebot. Skills-UP! wurde bei TGW Logistics in der Lehrlingsausbildung erprobt.' },
       ]}
       verwandteSchultypen={[
         { slug: 'pts', label: 'PTS', teaser: 'Ein Jahr Übergang: Berufsorientierung und Finanzbildung für den nächsten Schritt.' },

@@ -33,7 +33,6 @@ const partnerLogos = [
   { src: '/fotos/MEGA%20Bildungsstiftung%20Logo.jpeg', alt: 'MEGA Bildungsstiftung' },
   { src: '/fotos/logo-finanzbildungsstrategie.png', alt: 'Nationale Finanzbildungsstrategie' },
   { src: '/fotos/logo-guetesiegel.png', alt: 'Gütesiegel Lern-Apps' },
-  { src: '/fotos/Logo%20Ovos.jpeg', alt: 'Ovos' },
   { src: '/fotos/TGW%20Future%20Wings.png', alt: 'TGW Future Wings' },
   { src: '/fotos/TGW%20Logistics%20Logo.png', alt: 'TGW Logistics' },
   { src: '/fotos/Bildungsdirketion%20Burgenland.jpg', alt: 'Bildungsdirektion Burgenland' },
@@ -1000,7 +999,7 @@ export default function HomePage() {
                 Lehrlingsprogramm Österreich:<br /><span style={{ color: '#9b7ed4' }}>Finanzbildung als Employer Branding.</span>
               </h2>
               <p className="text-white/70 font-body text-lg leading-relaxed mb-8">
-                Investieren Sie in die Finanzkompetenzen Ihrer Lehrlinge und Nachwuchskräfte. Skills-UP! ist erprobt in Lehrlingsprogrammen von TGW Logistics und OVOS und passt sich an Ihre Unternehmenskultur an.
+                Investieren Sie in die Finanzkompetenzen Ihrer Lehrlinge und Nachwuchskräfte. Skills-UP! wurde bei TGW Logistics in der Lehrlingsausbildung erprobt und lässt sich an Ihre Unternehmenskultur anpassen.
               </p>
               <ul className="space-y-3 mb-8">
                 {[
@@ -1025,7 +1024,6 @@ export default function HomePage() {
               <p className="text-white/40 text-xs font-body font-700 uppercase tracking-widest mb-5">Bereits als Partner dabei</p>
               {[
                 { name: 'TGW Logistics', sub: 'Lehrlingsprogramm Finanzkompetenzen', icon: '◈' },
-                { name: 'OVOS', sub: 'Bildungspartnerschaft & Kooperation', icon: '◈' },
                 { name: 'Bildungsdirektion Burgenland', sub: 'Regionale Bildungspartnerschaft', icon: '◈' },
               ].map((r) => (
                 <div key={r.name} className="flex items-center gap-4 p-4 rounded-2xl"
