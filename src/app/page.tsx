@@ -369,7 +369,14 @@ export default function HomePage() {
               Bildungsprogramm entdecken
             </a>
           </div>
-          <p className="text-white text-sm mb-5 font-body break-words"><strong>17 interaktive Simulationen</strong> · <strong>Keine Unterrichtsvorbereitung</strong><br />Lehrplankonform ab 15 Jahren · Direkt im Browser</p>
+          <p className="text-white text-sm mb-5 font-body break-words">
+            <strong className="block sm:inline">17 interaktive Simulationen</strong>
+            <span className="hidden sm:inline"> · </span>
+            <strong>Keine Unterrichtsvorbereitung</strong><br />
+            Lehrplankonform ab 15 Jahren
+            <span className="hidden sm:inline"> · </span>
+            <span className="block sm:inline">Direkt im Browser</span>
+          </p>
 
           {/* Zielgruppen-Split */}
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6 mt-1">
@@ -407,8 +414,8 @@ export default function HomePage() {
             <div className="grid sm:grid-cols-3 gap-3 text-left">
               {[
                 { nr: '1', fett: 'Demo öffnen.', rest: 'Kostenlos und ohne Anmeldung.' },
-                { nr: '2', fett: 'Aufgabe wählen.', rest: 'Etwa ein Budget planen.' },
-                { nr: '3', fett: 'Ausprobieren.', rest: 'Kein automatischer Vertrag.' },
+                { nr: '2', fett: 'Parcours starten.', rest: 'Zehn Konsumfallen erkennen.' },
+                { nr: '3', fett: 'Auswertung ansehen.', rest: 'Kein automatischer Vertrag.' },
               ].map((s) => (
                 <div key={s.nr} className="flex items-start gap-2.5">
                   <span className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-heading font-800 text-white"
